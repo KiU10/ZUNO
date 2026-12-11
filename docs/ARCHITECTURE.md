@@ -66,7 +66,8 @@ The data files contain only data. They fill `window.ZUNO_DATA.en`,
   `data/fr-units.js` (re-running it is harmless), keeps only example
   sentences marked as self-written (book sentences stay out, the repo is
   public) and skips entries marked `"unsicher": true`. Units and sections
-  appear in the app automatically.
+  appear in the app automatically. Step-by-step guide (German): section
+  „Neue Unité in die App übernehmen“ in the prompt file.
 
 German example sentences: `extraExamples` in `data/de.js` take precedence;
 `examples` fills in the words `extraExamples` does not cover.

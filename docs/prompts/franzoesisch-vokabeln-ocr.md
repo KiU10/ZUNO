@@ -2,9 +2,8 @@
 
 Für einen KI-Chat mit Bildeingabe (z. B. Claude). Fotos der Vokabelseiten
 einer Unité hochladen, den Prompt unten einfügen und in der ersten Zeile die
-Unité eintragen. Das Ergebnis (JSON) danach in die Code-Session geben bzw.
-als `vocab-import/<unite>.json` speichern – dort wird es geprüft und in
-`data/fr.js` übernommen.
+Unité eintragen. Das Ergebnis (JSON) als Datei speichern und wie unten unter
+„Neue Unité in die App übernehmen“ beschrieben importieren.
 
 Tipps für die Fotos: gerade von oben, ganze Seite im Bild, kein Schatten,
 eine Seite pro Foto, Seiten in Buchreihenfolge hochladen.
@@ -109,18 +108,47 @@ Nach dem JSON-Block, außerhalb davon, kurz auf Deutsch:
 
 ---
 
-## Was danach in der Code-Session passiert
+## Neue Unité in die App übernehmen
 
-1. JSON prüfen: Format, Pflichtfelder, doppelte Einträge, Zeichen
-   (Apostrophe, Leerzeichen), unsichere Einträge auflisten.
-2. Unsichere Einträge mit dem Buch abgleichen (Mensch).
-3. Übernehmen mit `node tools/import-vocab.mjs datei.json` nach
-   `data/fr-units.js`. Neue Unités und Abschnitte erscheinen automatisch in
-   der Auswahl „Nach Unités üben“. Beispielsätze aus dem Buch werden dabei
-   ausgelassen, nur selbst formulierte übernommen.
-4. Datenprüfung mit `--allow-additions`: Alle bisherigen Vokabeln müssen
-   unverändert bleiben.
+1. **JSON speichern**, z. B. als `unite3.json`. Die Datei **nicht ins Repo**
+   legen: Sie enthält Beispielsätze und Hinweise aus dem Buch, und das Repo
+   ist öffentlich.
+2. **Unsichere Einträge klären.** Die KI listet sie nach dem JSON auf. Mit dem
+   Buch abgleichen, im JSON korrigieren und `"unsicher"` auf `false` setzen.
+   Einträge, die `"unsicher": true` bleiben, übernimmt der Import nicht.
+3. **Importieren:**
 
-Wichtig für später: Der Lernfortschritt hängt an der Position eines Worts
-in seinem Abschnitt. Neue Vokabeln werden deshalb ans Ende eines Abschnitts
-angehängt, bestehende nicht umsortiert oder gelöscht.
+   ```bash
+   node tools/import-vocab.mjs unite3.json
+   ```
+
+   Das ergänzt `data/fr-units.js`. Am einfachsten in einer Claude-Code-Session:
+   Datei hochladen und „Importiere die französischen Vokabeln“ schreiben.
+   - Der Import **hängt nur an**: Vorhandene Wörter, Abschnitte und Units
+     bleiben unverändert und in ihrer Reihenfolge. Neue Abschnitte und Wörter
+     kommen ans Ende.
+   - Wörter, die schon da sind (gleiches Französisch und Deutsch), werden
+     übersprungen. Ein erneuter Import derselben Datei ist harmlos.
+   - **Unsichere Einträge** meldet der Import am Ende, statt sie zu übernehmen.
+   - **Beispielsätze** übernimmt er nur, wenn sie selbst formuliert sind
+     (`"pruefung"` enthält „selbst formuliert“). Sätze aus dem Buch bleiben
+     draußen.
+   - Hinweise (`"hinweis"`) und Seitenzahlen werden nicht übernommen.
+4. **Prüfen**, dass keine bisherige Vokabel verloren ging:
+
+   ```bash
+   node baseline/snapshot-static-app.mjs /tmp/zuno-candidate.json
+   ```
+
+   ```bash
+   node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions
+   ```
+
+   Erwartet: `PASS` und „units has additions (allowed)“.
+5. **Committen und als Pull Request einreichen.** Neue Units und Bereiche
+   erscheinen nach dem Veröffentlichen automatisch unter „Nach Unités üben“.
+   Am Code muss dafür nichts geändert werden.
+
+Wichtig: Der Lernfortschritt hängt an der Position eines Worts in seinem
+Abschnitt. Deshalb Wörter in `data/fr-units.js` nicht umsortieren oder
+löschen, auch nicht von Hand.

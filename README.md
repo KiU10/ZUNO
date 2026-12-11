@@ -18,3 +18,6 @@ ZUNO läuft im Browser, auch offline, und speichert den Lernfortschritt nur
 lokal auf dem eigenen Gerät.
 
 Aufbau, Vokabeln ergänzen und Prüfung der Daten: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
+Neue französische Unité aus Fotos der Vokabelseiten übernehmen:
+[docs/prompts/franzoesisch-vokabeln-ocr.md](docs/prompts/franzoesisch-vokabeln-ocr.md)
