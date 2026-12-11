@@ -100,7 +100,33 @@ function verifyBaseline(baseline) {
   return process.exitCode !== 1;
 }
 
-function compareInventory(baseline, candidate) {
+/* With --ignore-code-assets, .html and .js files may differ from the
+   baseline (they are expected to change when the app is restructured);
+   images and stylesheets must still match byte for byte. */
+const CODE_ASSET = /\.(html|js)$/;
+
+function compareAssets(expected, actual, ignoreCode) {
+  if (!ignoreCode) {
+    return JSON.stringify(actual) === JSON.stringify(expected);
+  }
+
+  const relevant = list => (list || []).filter(asset => !CODE_ASSET.test(asset.path));
+  const changedCode = expected
+    .filter(asset => CODE_ASSET.test(asset.path))
+    .filter(asset => {
+      const current = (actual || []).find(item => item.path === asset.path);
+      return !current || current.sha256 !== asset.sha256;
+    })
+    .map(asset => asset.path);
+
+  if (changedCode.length) {
+    console.log(`Note: code files changed (ignored): ${changedCode.join(", ")}`);
+  }
+
+  return JSON.stringify(relevant(actual)) === JSON.stringify(relevant(expected));
+}
+
+function compareInventory(baseline, candidate, ignoreCodeAssets) {
   const categories = [
     "vocabulary",
     "units",
@@ -114,7 +140,11 @@ function compareInventory(baseline, candidate) {
     const expected = baseline.inventories[category];
     const actual = candidate.inventories?.[category];
 
-    if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    const same = category === "assets"
+      ? compareAssets(expected, actual, ignoreCodeAssets)
+      : JSON.stringify(actual) === JSON.stringify(expected);
+
+    if (!same) {
       fail(`${category} differs from the baseline.`);
     }
   }
@@ -147,7 +177,7 @@ if (!candidate) {
   process.exit(1);
 }
 
-compareInventory(baseline, candidate);
+compareInventory(baseline, candidate, args.includes("--ignore-code-assets"));
 
 if (process.exitCode === 1) {
   process.exit(1);

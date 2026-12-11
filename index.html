@@ -1,1198 +1,424 @@
-
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#7d69e8">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#7d69e8" />
   <title>ZUNO</title>
-  <link rel="icon" type="image/png" href="app-icon.png">
-  <link rel="apple-touch-icon" href="app-icon.png">
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
 
-  <style>
-    :root {
-      font-family: Inter, "Segoe UI", sans-serif;
-      color: #20212a;
-      background: #f7f7fa;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-    }
-
-    .logo {
-      color: #6351c7;
-      font-weight: 900;
-      font-size: 26px;
-      letter-spacing: -.08em;
-    }
-
-    .muted {
-      color: #6d7283;
-      line-height: 1.55;
-    }
-
-    .error {
-      background: #ffeceb;
-      color: #9d3b33;
-      padding: 14px;
-      border-radius: 12px;
-      line-height: 1.5;
-    }
-
-    .track {
-      height: 5px;
-      border-radius: 9px;
-      background: #eceaf5;
-      overflow: hidden;
-      margin: 20px 0 12px;
-    }
-
-    .track span {
-      display: block;
-      width: 40%;
-      height: 100%;
-      background: #7d69e8;
-      border-radius: inherit;
-      animation: load 1s ease-in-out infinite alternate;
-    }
-
-    @keyframes load {
-      to { transform: translateX(150%); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="games.css" />
+  <link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="css/navigation.css" />
 </head>
-
 <body>
-  <main id="loader" aria-live="polite" style="
-    width:min(440px,calc(100% - 32px));
-    margin:15vh auto;
-    background:white;
-    border:1px solid #ecebf2;
-    border-radius:22px;
-    padding:26px;
-    box-shadow:0 18px 42px #20212a12;
-  ">
-    <div class="logo">ZUNO.</div>
-    <p id="status">Lerninhalte werden geladen …</p>
-    <div class="track" aria-hidden="true"><span></span></div>
-    <p class="muted">
-      Deine Vokabeln, Beispiele, Fortschritte und Maskottchen bleiben erhalten.
-    </p>
+  <aside id="zunoSidebar">
+    <div class="zuno-sidebar-logo">ZUNO.</div>
+    <div class="zuno-nav-label">WORKSPACE</div>
+
+    <nav class="zuno-nav" aria-label="Hauptnavigation">
+      <button type="button" onclick="zunoNavigate('menu')" data-zuno-nav="menu">
+        <span class="zuno-nav-icon">⌂</span><span>Menü</span>
+      </button>
+
+      <button type="button" onclick="zunoNavigate('learning')" data-zuno-nav="learning">
+        <span class="zuno-nav-icon">📚</span><span>Lernen</span>
+      </button>
+
+      <button type="button" onclick="zunoNavigate('stats')" data-zuno-nav="stats">
+        <span class="zuno-nav-icon">▥</span><span>Stats</span>
+      </button>
+
+      <button type="button" onclick="zunoNavigate('arcade')" data-zuno-nav="arcade">
+        <span class="zuno-nav-icon">🎮</span><span>Arcade</span>
+      </button>
+
+      <button type="button" onclick="zunoNavigate('admin')" data-zuno-nav="admin">
+        <span class="zuno-nav-icon">⚙</span><span>Admin</span>
+      </button>
+    </nav>
+
+    <div class="zuno-sidebar-bottom">ZUNO · Learn something new.</div>
+  </aside>
+
+  <header>
+    <div class="logo">ZUNO<span aria-hidden="true">.</span></div>
+    <div class="header-stats">
+      <button class="pill zuno-xp-trigger" type="button" onclick="showXPPage()" aria-label="XP-Übersicht öffnen">⚡ <span id="headerXP">0</span> XP</button>
+      <span class="pill">🔥 <span id="headerStreak">0</span></span>
+      <button class="secondary-btn" type="button" onclick="showStats()" aria-label="Statistiken anzeigen">📊</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="dashboard">
+      <p class="muted" id="greeting">Schön, dass du da bist!</p>
+      <div class="hero">
+        <div>
+          <h1>Bereit für eine neue Runde?</h1>
+          <p>Ein paar Wörter. Ein bisschen Fortschritt. Jeden Tag.</p>
+          <button class="primary-btn" type="button" onclick="zunoNavigate('learning')">Jetzt lernen</button>
+        </div>
+        <img id="dashboardMascot" src="IMG_2557.png" alt="ZUNO Welcome Mascot" />
+      </div>
+
+      <div class="panel">
+        <div class="topline">
+          <h2>Dein Fortschritt</h2>
+          <strong id="learnedCount">0 Wörter</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="dashboardProgress"></div></div>
+        <p class="small">Gelernte Schulvokabeln insgesamt</p>
+      </div>
+
+    </section>
+
+    <section id="settings" class="hidden">
+      <button class="secondary-btn" type="button" onclick="showDashboard()">← Zurück</button>
+      <div class="panel">
+        <h1>Allgemein üben</h1>
+        <p class="muted">Wähle deine Sprache und dein Niveau.</p>
+        <select id="generalLanguage">
+          <option value="en">🇬🇧 Englisch</option>
+          <option value="fr">🇫🇷 Französisch</option>
+        </select>
+        <label for="generalLevel" style="display:block;font-weight:700;margin:18px 0 8px;">Niveau</label>
+        <select id="generalLevel">
+          <option>A1</option>
+          <option>A2</option>
+          <option selected>B1</option>
+          <option>B2</option>
+          <option>C1</option>
+          <option>C2</option>
+        </select>
+        <button class="primary-btn" type="button" onclick="startGeneral()" style="margin-top:18px;">Lesson starten</button>
+      </div>
+    </section>
+
+    <section id="unitSettings" class="hidden">
+      <button class="secondary-btn" type="button" onclick="showDashboard()">← Zurück</button>
+      <div class="panel">
+        <h1>Nach Unit üben</h1>
+        <p class="muted">Schulvokabeln. Aktuell ist Englisch verfügbar.</p>
+        <label for="unitSelect" style="display:block;font-weight:700;margin:18px 0 8px;">Bereich auswählen</label>
+        <select id="unitSelect">
+          <option value="acrossCultures">Across cultures 1: The world speaks English</option>
+          <option value="unit1">Unit 1: G'day Australia!</option>
+        </select>
+        <label for="unitSection" style="display:block;font-weight:700;margin:18px 0 8px;">Abschnitt</label>
+        <select id="unitSection"><option value="all">Alle Abschnitte</option></select>
+        <button class="primary-btn" type="button" onclick="startUnit()" style="margin-top:18px;">Lesson starten</button>
+      </div>
+    </section>
+
+    <section id="exercise" class="hidden">
+      <div class="topline">
+        <button class="secondary-btn" type="button" onclick="leaveExercise()">✕ Beenden</button>
+        <strong id="questionCounter">1 / 10</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="lessonProgress"></div></div>
+      <div class="word-card">
+        <div id="modeLabel" class="small" style="color:white;">Übersetze das Wort</div>
+        <div class="target" id="targetWord">word</div>
+        <div class="mascot-row"><img id="exerciseMascot" src="IMG_2558.png" alt="ZUNO studying" /></div>
+        <button class="secondary-btn" id="audioButton" type="button" onclick="speakCurrentWord()">🔊 Anhören</button>
+        <div class="example hidden" id="exampleSentence"></div>
+      </div>
+      <div id="answerArea"></div>
+      <div id="feedbackArea"></div>
+      <button class="primary-btn hidden" id="nextButton" type="button" onclick="nextQuestion()">Weiter →</button>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="panel" style="text-align:center;">
+        <h1 id="resultTitle">Lesson geschafft!</h1>
+        <img id="resultMascot" src="IMG_2559.png" alt="ZUNO feiert" style="width:145px;height:145px;object-fit:contain;margin:0 auto 10px;" />
+        <p id="resultEmoji" style="font-size:34px;margin:0;">🎉</p>
+        <h2 id="resultScore">0 / 0 richtig</h2>
+        <p id="resultPercent" class="muted"></p>
+        <div class="stat-grid">
+          <div class="stat"><span>Richtig</span><strong id="resultCorrect">0</strong></div>
+          <div class="stat"><span>Falsch</span><strong id="resultWrong">0</strong></div>
+          <div class="stat"><span>XP verdient</span><strong id="resultXP">0</strong></div>
+        </div>
+        <button class="primary-btn" type="button" onclick="showDashboard()" style="margin-top:20px;">Zur Übersicht</button>
+      </div>
+    </section>
+
+    <section id="statsPage" class="hidden">
+      <button class="secondary-btn" type="button" onclick="showDashboard()">← Zurück</button>
+      <h1>All-Time Stats</h1>
+      <p class="muted">Nur deine Schulvokabeln zählen in diese Statistiken.</p>
+      <div class="panel">
+        <div class="topline">
+          <div>
+            <div class="muted">Deine aktuelle Schulnote</div>
+            <div class="grade" id="overallGrade">–</div>
+          </div>
+          <div>
+            <div class="muted">Trefferquote gesamt</div>
+            <strong style="font-size:28px;" id="overallAccuracy">–</strong>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="overallAccuracyBar"></div></div>
+        <p class="small" id="overallTotals"></p>
+      </div>
+      <div class="panel">
+        <h3>📚 Alle Schulvokabeln</h3>
+        <div class="stat-grid" id="allSchoolStats"></div>
+      </div>
+      <div class="panel">
+        <h3>🇬🇧 Englische Schulvokabeln</h3>
+        <div class="stat-grid" id="englishSchoolStats"></div>
+      </div>
+      <div class="panel">
+        <h3>🇫🇷 Französische Schulvokabeln</h3>
+        <div class="stat-grid" id="frenchSchoolStats"></div>
+      </div>
+      <div class="panel">
+        <h3>🏆 Weitere Statistiken</h3>
+        <div class="stat-grid" id="extraStats"></div>
+      </div>
+      <p class="small">Die Trefferquote berechnet sich aus allen beantworteten Schulvokabel-Fragen. Allgemeine Übungen werden nicht mitgezählt. Die Note folgt deinem angegebenen Notenschlüssel.</p>
+    </section>
+
+    <section id="xpPage" class="hidden zuno-page">
+      <div class="zuno-page-heading">
+        <span class="zuno-eyebrow">DEIN FORTSCHRITT</span>
+        <h1>Deine XP.</h1>
+        <p>Verdiene Erfahrung, bleib aktiv und schalte neue Dinge frei.</p>
+      </div>
+
+      <div class="zuno-xp-balance">
+        <span class="zuno-xp-symbol">⚡</span>
+        <div>
+          <span class="zuno-xp-label">Dein Kontostand</span>
+          <strong><span id="zunoXPBalance">0</span> XP</strong>
+        </div>
+      </div>
+
+      <div class="zuno-info-grid">
+        <article class="zuno-info-card">
+          <span>📚</span>
+          <h3>XP verdienen</h3>
+          <p>Für jede richtige Antwort erhältst du 10 XP.</p>
+        </article>
+
+        <article class="zuno-info-card">
+          <span>🎮</span>
+          <h3>XP ausgeben</h3>
+          <p>Eine neue Spielrunde kostet 50 XP.</p>
+        </article>
+      </div>
+
+      <div class="zuno-streak-card">
+        🔥 <strong><span id="zunoXPStreak">0</span>-Tage-Streak</strong>
+        <p>Bleib täglich dran, um deinen Fortschritt aufzubauen.</p>
+      </div>
+
+      <button class="zuno-wide-button" onclick="showArcadePage()">
+        🎮 Zur ZUNO Arcade <span>→</span>
+      </button>
+    </section>
+
+    <section id="arcadePage" class="hidden zuno-page">
+      <div class="zuno-page-heading">
+        <span class="zuno-eyebrow">ZEIT FÜR EINE RUNDE?</span>
+        <h1>🎮 ZUNO Arcade</h1>
+        <p>Spiele kleine Games und sammle XP.</p>
+      </div>
+
+      <div id="zunoArcade">
+        <div class="zuno-game-grid" id="zunoGameGrid"></div>
+      </div>
+    </section>
+
+    <section id="learningPage" class="hidden zuno-page">
+      <div class="zuno-page-heading">
+        <span class="zuno-eyebrow">DEIN TRAINING</span>
+        <h1>Lernen.</h1>
+        <p>Wähle eine Sprache, um loszulegen.</p>
+      </div>
+
+      <div class="zuno-language-grid">
+        <button class="zuno-language-card" onclick="zunoChooseLanguage('en')">
+          <span class="zuno-language-flag">🇬🇧</span>
+          <span class="zuno-language-name">Englisch</span>
+          <span class="zuno-language-description">English vocabulary</span>
+          <span class="zuno-language-arrow">→</span>
+        </button>
+
+        <button class="zuno-language-card" onclick="zunoChooseLanguage('fr')">
+          <span class="zuno-language-flag">🇫🇷</span>
+          <span class="zuno-language-name">Französisch</span>
+          <span class="zuno-language-description">Vocabulaire français</span>
+          <span class="zuno-language-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="englishLearningPage" class="hidden zuno-page">
+      <button class="zuno-back-button" onclick="zunoNavigate('learning')">
+        ← Sprachauswahl
+      </button>
+
+      <div class="zuno-page-heading">
+        <span class="zuno-eyebrow">ENGLISH</span>
+        <h1>Englisch.</h1>
+        <p>Wie möchtest du deinen Wortschatz trainieren?</p>
+      </div>
+
+      <div class="zuno-info-grid">
+        <article class="zuno-info-card">
+          <span>🌍</span>
+          <h3>Allgemein üben</h3>
+          <p>Trainiere deinen allgemeinen englischen Wortschatz.</p>
+          <button class="zuno-card-button" onclick="zunoStartGeneral('en')">
+            Allgemein üben
+          </button>
+        </article>
+
+        <article class="zuno-info-card">
+          <span>📚</span>
+          <h3>Nach Units üben</h3>
+          <p>Übe die Vokabeln aus deinem Englischbuch.</p>
+          <button class="zuno-card-button" onclick="zunoStartUnits('en')">
+            Units öffnen
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section id="frenchLearningPage" class="hidden zuno-page">
+      <button class="zuno-back-button" onclick="zunoNavigate('learning')">
+        ← Sprachauswahl
+      </button>
+
+      <div class="zuno-page-heading">
+        <span class="zuno-eyebrow">FRANÇAIS</span>
+        <h1>Französisch.</h1>
+        <p>Comment veux-tu t'entraîner aujourd'hui?</p>
+      </div>
+
+      <div class="zuno-info-grid">
+        <article class="zuno-info-card">
+          <span>🌍</span>
+          <h3>Allgemein üben</h3>
+          <p>Trainiere deinen allgemeinen französischen Wortschatz.</p>
+          <button class="zuno-card-button" onclick="zunoStartGeneral('fr')">
+            Allgemein üben
+          </button>
+        </article>
+
+        <article class="zuno-info-card">
+          <span>📚</span>
+          <h3>Nach Unités üben</h3>
+          <p>Übe die Vokabeln aus deinem Französischbuch.</p>
+          <button class="zuno-card-button" onclick="zunoStartUnits('fr')">
+            Unités öffnen
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section id="frenchUnitSettings" class="hidden zuno-page">
+      <button class="zuno-back-button" onclick="zunoNavigate('french')">
+        ← Französisch
+      </button>
+
+      <div class="zuno-page-heading">
+        <span class="zuno-eyebrow">FRANÇAIS · VOCABULAIRE SCOLAIRE</span>
+        <h1>Nach Unités üben.</h1>
+        <p>Wähle eine Unité und anschließend einen Atelier-Bereich.</p>
+      </div>
+
+      <div class="zuno-selection-panel">
+        <label for="zunoFrenchUnit">Unité</label>
+        <select id="zunoFrenchUnit">
+          <option value="unite1">Unité 1 · De l'ouest à l'est dans le Grand Est</option>
+          <option value="unite2">Unité 2 · France - Allemagne: quelle histoire!</option>
+        </select>
+
+        <label for="zunoFrenchAtelier">Atelier / Bereich</label>
+        <select id="zunoFrenchAtelier">
+          <option value="all">Alle Bereiche</option>
+          <option value="rappelles">Tu te rappelles?</option>
+          <option value="atelierA">Atelier A</option>
+          <option value="atelierB">Atelier B</option>
+          <option value="atelierC">Atelier C</option>
+          <option value="atelierD">Atelier D</option>
+          <option value="dico">Mon dico personnel</option>
+        </select>
+
+        <button class="zuno-card-button" onclick="startFrenchUnit()">
+          Training starten
+        </button>
+      </div>
+    </section>
+
+    <section id="adminPage" class="hidden zuno-page">
+      <div class="zuno-page-heading">
+        <span class="zuno-eyebrow">ZUNO CONTROL CENTER</span>
+        <h1>Admin.</h1>
+        <p>Verwalte Vorschläge und teste Funktionen der App.</p>
+      </div>
+
+      <div class="zuno-admin-card">
+        <h2>🔥 Streak-Test</h2>
+        <p>
+          Der ursprüngliche Streak wird beim ersten Test gespeichert.
+          Mit Reset stellst du ihn wieder her.
+        </p>
+
+        <div class="zuno-admin-actions">
+          <button class="zuno-admin-button" onclick="zunoTestStreak()">
+            +1 Streak
+          </button>
+
+          <button class="zuno-admin-button secondary" onclick="zunoResetTestStreak()">
+            Reset Streak
+          </button>
+        </div>
+
+        <p id="zunoStreakTestStatus" class="zuno-admin-status">
+          Aktueller Streak: wird geladen ...
+        </p>
+      </div>
+
+      <div class="zuno-admin-card">
+        <h2>🧠 ZUNO AI</h2>
+        <p>Synonym-Vorschläge und Antwortalternativen prüfen.</p>
+        <div id="zunoAIAdminPanel"></div>
+      </div>
+
+      <div class="zuno-admin-card">
+        <h2>🧪 System</h2>
+        <p>Diese Seite ist für Tests und die Verwaltung der App gedacht.</p>
+        <button class="zuno-admin-button secondary" onclick="showDashboard()">
+          Zurück zum Menü
+        </button>
+      </div>
+    </section>
   </main>
 
-  <script>
-  (async function loadZuno() {
-    const oldLoader =
-      "https://raw.githubusercontent.com/KiU10/ZUNO/e91adbeb9ffd118ca3eeccee2fc6db094dbb6bad/index.html";
-
-    const source =
-      "https://raw.githubusercontent.com/KiU10/ZUNO/3ade70981b096db00dd74d30e5eaf067d50263bc/index.html";
-
-    const moduleBase = "./";
-    const version = "?v=14";
-    const status = document.getElementById("status");
-
-    async function fetchText(url) {
-      const response = await fetch(url, { cache: "no-store" });
-
-      if (!response.ok) {
-        throw new Error("GitHub antwortet mit HTTP " + response.status);
-      }
-
-      return response.text();
-    }
-
-    try {
-      status.textContent = "Lade deine bisherigen Lerninhalte ...";
-
-      /* BISHERIGEN ZUNO-PATCH LADEN */
-      const previousLoader = await fetchText(oldLoader);
-      const startMarker = "const patch = String.raw";
-      const patchStart = previousLoader.indexOf(startMarker);
-
-      if (patchStart === -1) {
-        throw new Error("Der bisherige Vokabel-Patch wurde nicht gefunden.");
-      }
-
-      const contentStart = patchStart + startMarker.length;
-      const openingBacktick = previousLoader.indexOf("`", contentStart);
-      const tryMarker = "\n    try {";
-
-      const tryPosition = previousLoader.indexOf(
-        tryMarker,
-        openingBacktick + 1
-      );
-
-      const closingBacktick = previousLoader.lastIndexOf(
-        "`",
-        tryPosition
-      );
-
-      if (
-        openingBacktick === -1 ||
-        tryPosition === -1 ||
-        closingBacktick <= openingBacktick
-      ) {
-        throw new Error("Der bisherige Vokabel-Patch konnte nicht gelesen werden.");
-      }
-
-      let patch = previousLoader.slice(
-        openingBacktick + 1,
-        closingBacktick
-      );
-
-      patch = patch.replace(/<\/script/gi, "<\\/script");
-
-      status.textContent = "Verbinde mit der ZUNO-App ...";
-
-      let page = await fetchText(source);
-
-      /* PATCH: JETZT LERNEN ZUR SPRACHAUSWAHL */
-      const oldLearningButton =
-        'onclick="showGeneralSettings()">Jetzt lernen</button>';
-
-      if (!page.includes(oldLearningButton)) {
-        throw new Error("Der Button 'Jetzt lernen' wurde nicht gefunden.");
-      }
-
-      page = page.replace(
-        oldLearningButton,
-        'onclick="zunoNavigate(\'learning\')">Jetzt lernen</button>'
-      );
-
-      if (!page.includes("</body>") || !page.includes("</head>")) {
-        throw new Error("Die geladene ZUNO-Datei ist unvollständig.");
-      }
-
-      /* LETZTE FRAGE AUTOMATISCH ABSCHLIESSEN */
-      const answerPattern =
-        /      updateDashboard\(\);\n\n      if \(isCorrect\) \{[\s\S]*?\n      \}\n    \}\n\n    function recordSchoolAnswer/;
-
-      const fixedAnswerFlow = `      updateDashboard();
-
-      const isLastQuestion =
-        state.index === state.session.length - 1;
-
-      if (isLastQuestion) {
-        document.getElementById('nextButton').classList.add('hidden');
-
-        window.setTimeout(() => {
-          if (
-            state.answered &&
-            !state.sessionFinished &&
-            state.index === state.session.length - 1
-          ) {
-            finishSession();
-          }
-        }, 1500);
-
-      } else if (isCorrect) {
-        document.getElementById('nextButton').classList.add('hidden');
-
-        window.setTimeout(() => {
-          if (state.answered && state.index < state.session.length - 1) {
-            nextQuestion();
-          }
-        }, 1500);
-
-      } else {
-        document.getElementById('nextButton').classList.remove('hidden');
-        document.getElementById('nextButton').focus();
-      }
-    }
-
-    function recordSchoolAnswer`;
-
-      if (!answerPattern.test(page)) {
-        throw new Error("Der Antwortablauf wurde in der Original-App nicht gefunden.");
-      }
-
-      page = page.replace(answerPattern, fixedAnswerFlow);
-
-      /* XP-BUTTON */
-      const oldXPButton =
-        '<span class="pill">⚡ <span id="headerXP">0</span> XP</span>';
-
-      const newXPButton =
-        '<button class="pill zuno-xp-trigger" type="button" ' +
-        'onclick="showXPPage()" aria-label="XP-Übersicht öffnen">' +
-        '⚡ <span id="headerXP">0</span> XP</button>';
-
-      if (!page.includes(oldXPButton)) {
-        throw new Error("Der XP-Button wurde in der Original-App nicht gefunden.");
-      }
-
-      page = page.replace(oldXPButton, newXPButton);
-
-      /* DASHBOARD: LERNKARTEN ENTFERNEN */
-      const dashboardCardsPattern =
-        /      <h2>Was möchtest du üben\?<\/h2>\s*<div class="card-grid">[\s\S]*?<\/div>\s*<\/section>/;
-
-      if (!dashboardCardsPattern.test(page)) {
-        throw new Error("Der alte Lernbereich auf dem Dashboard wurde nicht gefunden.");
-      }
-
-      page = page.replace(
-        dashboardCardsPattern,
-        "    </section>"
-      );
-
-      /* SEITEN FÜR DIE NEUE NAVIGATION */
-      const newPages = `
-        <section id="xpPage" class="hidden zuno-page">
-          <div class="zuno-page-heading">
-            <span class="zuno-eyebrow">DEIN FORTSCHRITT</span>
-            <h1>Deine XP.</h1>
-            <p>Verdiene Erfahrung, bleib aktiv und schalte neue Dinge frei.</p>
-          </div>
-
-          <div class="zuno-xp-balance">
-            <span class="zuno-xp-symbol">⚡</span>
-            <div>
-              <span class="zuno-xp-label">Dein Kontostand</span>
-              <strong><span id="zunoXPBalance">0</span> XP</strong>
-            </div>
-          </div>
-
-          <div class="zuno-info-grid">
-            <article class="zuno-info-card">
-              <span>📚</span>
-              <h3>XP verdienen</h3>
-              <p>Für jede richtige Antwort erhältst du 10 XP.</p>
-            </article>
-
-            <article class="zuno-info-card">
-              <span>🎮</span>
-              <h3>XP ausgeben</h3>
-              <p>Eine neue Spielrunde kostet 50 XP.</p>
-            </article>
-          </div>
-
-          <div class="zuno-streak-card">
-            🔥 <strong><span id="zunoXPStreak">0</span>-Tage-Streak</strong>
-            <p>Bleib täglich dran, um deinen Fortschritt aufzubauen.</p>
-          </div>
-
-          <button class="zuno-wide-button" onclick="showArcadePage()">
-            🎮 Zur ZUNO Arcade <span>→</span>
-          </button>
-        </section>
-
-        <section id="arcadePage" class="hidden zuno-page">
-          <div class="zuno-page-heading">
-            <span class="zuno-eyebrow">ZEIT FÜR EINE RUNDE?</span>
-            <h1>🎮 ZUNO Arcade</h1>
-            <p>Spiele kleine Games und sammle XP.</p>
-          </div>
-
-          <div id="zunoArcade">
-            <div class="zuno-game-grid" id="zunoGameGrid"></div>
-          </div>
-        </section>
-
-        <section id="learningPage" class="hidden zuno-page">
-          <div class="zuno-page-heading">
-            <span class="zuno-eyebrow">DEIN TRAINING</span>
-            <h1>Lernen.</h1>
-            <p>Wähle eine Sprache, um loszulegen.</p>
-          </div>
-
-          <div class="zuno-language-grid">
-            <button class="zuno-language-card" onclick="zunoChooseLanguage('en')">
-              <span class="zuno-language-flag">🇬🇧</span>
-              <span class="zuno-language-name">Englisch</span>
-              <span class="zuno-language-description">English vocabulary</span>
-              <span class="zuno-language-arrow">→</span>
-            </button>
-
-            <button class="zuno-language-card" onclick="zunoChooseLanguage('fr')">
-              <span class="zuno-language-flag">🇫🇷</span>
-              <span class="zuno-language-name">Französisch</span>
-              <span class="zuno-language-description">Vocabulaire français</span>
-              <span class="zuno-language-arrow">→</span>
-            </button>
-          </div>
-        </section>
-
-        <section id="englishLearningPage" class="hidden zuno-page">
-          <button class="zuno-back-button" onclick="zunoNavigate('learning')">
-            ← Sprachauswahl
-          </button>
-
-          <div class="zuno-page-heading">
-            <span class="zuno-eyebrow">ENGLISH</span>
-            <h1>Englisch.</h1>
-            <p>Wie möchtest du deinen Wortschatz trainieren?</p>
-          </div>
-
-          <div class="zuno-info-grid">
-            <article class="zuno-info-card">
-              <span>🌍</span>
-              <h3>Allgemein üben</h3>
-              <p>Trainiere deinen allgemeinen englischen Wortschatz.</p>
-              <button class="zuno-card-button" onclick="zunoStartGeneral('en')">
-                Allgemein üben
-              </button>
-            </article>
-
-            <article class="zuno-info-card">
-              <span>📚</span>
-              <h3>Nach Units üben</h3>
-              <p>Übe die Vokabeln aus deinem Englischbuch.</p>
-              <button class="zuno-card-button" onclick="zunoStartUnits('en')">
-                Units öffnen
-              </button>
-            </article>
-          </div>
-        </section>
-
-        <section id="frenchLearningPage" class="hidden zuno-page">
-          <button class="zuno-back-button" onclick="zunoNavigate('learning')">
-            ← Sprachauswahl
-          </button>
-
-          <div class="zuno-page-heading">
-            <span class="zuno-eyebrow">FRANÇAIS</span>
-            <h1>Französisch.</h1>
-            <p>Comment veux-tu t'entraîner aujourd'hui?</p>
-          </div>
-
-          <div class="zuno-info-grid">
-            <article class="zuno-info-card">
-              <span>🌍</span>
-              <h3>Allgemein üben</h3>
-              <p>Trainiere deinen allgemeinen französischen Wortschatz.</p>
-              <button class="zuno-card-button" onclick="zunoStartGeneral('fr')">
-                Allgemein üben
-              </button>
-            </article>
-
-            <article class="zuno-info-card">
-              <span>📚</span>
-              <h3>Nach Unités üben</h3>
-              <p>Übe die Vokabeln aus deinem Französischbuch.</p>
-              <button class="zuno-card-button" onclick="zunoStartUnits('fr')">
-                Unités öffnen
-              </button>
-            </article>
-          </div>
-        </section>
-
-        <section id="frenchUnitSettings" class="hidden zuno-page">
-          <button class="zuno-back-button" onclick="zunoNavigate('french')">
-            ← Französisch
-          </button>
-
-          <div class="zuno-page-heading">
-            <span class="zuno-eyebrow">FRANÇAIS · VOCABULAIRE SCOLAIRE</span>
-            <h1>Nach Unités üben.</h1>
-            <p>Wähle eine Unité und anschließend einen Atelier-Bereich.</p>
-          </div>
-
-          <div class="zuno-selection-panel">
-            <label for="zunoFrenchUnit">Unité</label>
-            <select id="zunoFrenchUnit">
-              <option value="unite1">Unité 1 · De l'ouest à l'est dans le Grand Est</option>
-              <option value="unite2">Unité 2 · France - Allemagne: quelle histoire!</option>
-            </select>
-
-            <label for="zunoFrenchAtelier">Atelier / Bereich</label>
-            <select id="zunoFrenchAtelier">
-              <option value="all">Alle Bereiche</option>
-              <option value="rappelles">Tu te rappelles?</option>
-              <option value="atelierA">Atelier A</option>
-              <option value="atelierB">Atelier B</option>
-              <option value="atelierC">Atelier C</option>
-              <option value="atelierD">Atelier D</option>
-              <option value="dico">Mon dico personnel</option>
-            </select>
-
-            <button class="zuno-card-button" onclick="startFrenchUnit()">
-              Training starten
-            </button>
-          </div>
-        </section>
-
-        <section id="adminPage" class="hidden zuno-page">
-          <div class="zuno-page-heading">
-            <span class="zuno-eyebrow">ZUNO CONTROL CENTER</span>
-            <h1>Admin.</h1>
-            <p>Verwalte Vorschläge und teste Funktionen der App.</p>
-          </div>
-
-          <div class="zuno-admin-card">
-            <h2>🔥 Streak-Test</h2>
-            <p>
-              Der ursprüngliche Streak wird beim ersten Test gespeichert.
-              Mit Reset stellst du ihn wieder her.
-            </p>
-
-            <div class="zuno-admin-actions">
-              <button class="zuno-admin-button" onclick="zunoTestStreak()">
-                +1 Streak
-              </button>
-
-              <button class="zuno-admin-button secondary" onclick="zunoResetTestStreak()">
-                Reset Streak
-              </button>
-            </div>
-
-            <p id="zunoStreakTestStatus" class="zuno-admin-status">
-              Aktueller Streak: wird geladen ...
-            </p>
-          </div>
-
-          <div class="zuno-admin-card">
-            <h2>🧠 ZUNO AI</h2>
-            <p>Synonym-Vorschläge und Antwortalternativen prüfen.</p>
-            <div id="zunoAIAdminPanel"></div>
-          </div>
-
-          <div class="zuno-admin-card">
-            <h2>🧪 System</h2>
-            <p>Diese Seite ist für Tests und die Verwaltung der App gedacht.</p>
-            <button class="zuno-admin-button secondary" onclick="showDashboard()">
-              Zurück zum Menü
-            </button>
-          </div>
-        </section>
-      `;
-
-      if (!page.includes("</main>")) {
-        throw new Error("Der Hauptbereich der App wurde nicht gefunden.");
-      }
-
-      page = page.replace("</main>", newPages + "</main>");
-
-      /* NEUE SEITEN IN DIE SEITENNAVIGATION AUFNEHMEN */
-      const oldPageList =
-        "['dashboard', 'settings', 'unitSettings', 'exercise', 'result', 'statsPage']";
-
-      const newPageList =
-        "['dashboard', 'settings', 'unitSettings', 'exercise', 'result', 'statsPage', 'xpPage', 'arcadePage', 'learningPage', 'englishLearningPage', 'frenchLearningPage', 'frenchUnitSettings', 'adminPage']";
-
-      if (!page.includes(oldPageList)) {
-        throw new Error("Die Seitennavigation der App wurde nicht gefunden.");
-      }
-
-      page = page.replace(oldPageList, newPageList);
-
-      /* FIX: LABEL ENTFERNEN, SELECT BEIBEHALTEN */
-      const languageLabelPattern =
-        /        <label for="generalLanguage"[^>]*>[\s\S]*?<\/label>\s*/;
-
-      if (!languageLabelPattern.test(page)) {
-        throw new Error("Das Sprachlabel in den allgemeinen Einstellungen wurde nicht gefunden.");
-      }
-
-      page = page.replace(languageLabelPattern, "");
-
-      /* NEUE STYLES */
-      const styles = `
-        <link rel="stylesheet" href="${moduleBase}games.css${version}">
-        <link rel="stylesheet" href="${moduleBase}animations.css${version}">
-
-        <style>
-          :root {
-            --zuno-purple: #7d69e8;
-            --zuno-dark: #20212a;
-            --zuno-muted: #777b8b;
-            --zuno-line: #eceaf3;
-          }
-
-          body { padding-left: 250px; }
-
-          /* Select bleibt für startGeneral() erhalten */
-          #generalLanguage { display: none !important; }
-
-          #zunoSidebar {
-            position: fixed;
-            inset: 0 auto 0 0;
-            z-index: 100;
-            width: 230px;
-            padding: 26px 16px;
-            display: flex;
-            flex-direction: column;
-            background: #fff;
-            border-right: 1px solid var(--zuno-line);
-          }
-
-          .zuno-sidebar-logo {
-            padding: 0 12px 28px;
-            color: #6351c7;
-            font-size: 29px;
-            font-weight: 950;
-            letter-spacing: -.09em;
-          }
-
-          .zuno-nav-label {
-            padding: 0 12px;
-            margin: 8px 0 10px;
-            color: #a1a2ad;
-            font-size: 10px;
-            font-weight: 900;
-            letter-spacing: .14em;
-          }
-
-          .zuno-nav {
-            display: grid;
-            gap: 6px;
-          }
-
-          .zuno-nav button {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 13px;
-            background: transparent;
-            color: #676b7a;
-            font-size: 14px;
-            font-weight: 750;
-            text-align: left;
-          }
-
-          .zuno-nav button:hover,
-          .zuno-nav button.active {
-            background: #f0edff;
-            color: #6351c7;
-          }
-
-          .zuno-nav-icon {
-            width: 23px;
-            text-align: center;
-            font-size: 17px;
-          }
-
-          .zuno-sidebar-bottom {
-            margin-top: auto;
-            padding: 14px 12px 0;
-            color: #a0a1ac;
-            font-size: 11px;
-          }
-
-          body > header { padding-left: 34px; }
-
-          body > main {
-            max-width: 1120px;
-            margin: 28px auto 72px;
-            padding: 0 28px;
-          }
-
-          .zuno-page {
-            min-height: 60vh;
-            padding-bottom: 50px;
-          }
-
-          .zuno-page-heading { margin: 10px 0 25px; }
-          .zuno-page-heading h1 { margin: 8px 0; }
-          .zuno-page-heading p { max-width: 620px; }
-
-          .zuno-eyebrow {
-            color: #7d69e8;
-            font-size: 11px;
-            font-weight: 900;
-            letter-spacing: .14em;
-          }
-
-          .zuno-xp-balance {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            padding: 24px;
-            margin: 20px 0;
-            border-radius: 22px;
-            background: linear-gradient(135deg,#7d69e8,#6351c7);
-            color: white;
-          }
-
-          .zuno-xp-symbol { font-size: 38px; }
-          .zuno-xp-label { display:block; opacity:.8; font-size:12px; }
-          .zuno-xp-balance strong { font-size:30px; }
-
-          .zuno-info-grid {
-            display: grid;
-            grid-template-columns: repeat(2,minmax(0,1fr));
-            gap: 16px;
-            margin: 20px 0;
-          }
-
-          .zuno-info-card,
-          .zuno-admin-card {
-            padding: 22px;
-            border: 1px solid var(--zuno-line);
-            border-radius: 20px;
-            background: white;
-            box-shadow: 0 8px 24px #20212a08;
-          }
-
-          .zuno-info-card > span { font-size: 26px; }
-          .zuno-info-card h3 { margin: 10px 0 6px; }
-          .zuno-info-card p { font-size: 14px; }
-
-          .zuno-streak-card {
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 18px;
-            background: #fff7e9;
-          }
-
-          .zuno-streak-card p {
-            margin: 5px 0 0 28px;
-            font-size: 13px;
-          }
-
-          .zuno-wide-button,
-          .zuno-card-button {
-            padding: 13px 17px;
-            border-radius: 13px;
-            background: #7d69e8;
-            color: white;
-            font-weight: 800;
-            cursor: pointer;
-          }
-
-          .zuno-wide-button {
-            display: flex;
-            justify-content: space-between;
-            width: 100%;
-            margin-top: 20px;
-            padding: 17px 20px;
-          }
-
-          .zuno-card-button { margin-top: 8px; }
-
-          .zuno-language-grid {
-            display: grid;
-            grid-template-columns: repeat(2,minmax(0,1fr));
-            gap: 18px;
-            margin-top: 25px;
-          }
-
-          .zuno-language-card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            min-height: 190px;
-            padding: 25px;
-            border: 1px solid var(--zuno-line);
-            border-radius: 22px;
-            background: white;
-            text-align: left;
-            cursor: pointer;
-            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-          }
-
-          .zuno-language-card:hover {
-            transform: translateY(-3px);
-            border-color: #c9bfff;
-            box-shadow: 0 14px 30px #6351c71a;
-          }
-
-          .zuno-language-flag { font-size: 35px; }
-          .zuno-language-name {
-            margin-top: 17px;
-            font-size: 21px;
-            font-weight: 850;
-            color: var(--zuno-dark);
-          }
-
-          .zuno-language-description {
-            margin-top: 5px;
-            color: var(--zuno-muted);
-            font-size: 13px;
-          }
-
-          .zuno-language-arrow {
-            position: absolute;
-            right: 23px;
-            bottom: 23px;
-            color: #7d69e8;
-            font-size: 22px;
-          }
-
-          .zuno-back-button {
-            margin: 0 0 20px;
-            padding: 9px 0;
-            background: transparent;
-            color: #6d7283;
-            font-weight: 750;
-            cursor: pointer;
-          }
-
-          .zuno-selection-panel {
-            max-width: 650px;
-            padding: 24px;
-            border: 1px solid var(--zuno-line);
-            border-radius: 20px;
-            background: white;
-          }
-
-          .zuno-selection-panel label {
-            display: block;
-            margin: 15px 0 8px;
-            font-size: 13px;
-            font-weight: 800;
-          }
-
-          .zuno-selection-panel select {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid var(--zuno-line);
-            border-radius: 11px;
-            background: #fff;
-            color: var(--zuno-dark);
-            font: inherit;
-          }
-
-          .zuno-selection-panel button {
-            width: 100%;
-            margin-top: 20px;
-          }
-
-          .zuno-admin-card { margin: 18px 0; }
-          .zuno-admin-card h2 { margin-bottom: 8px; }
-
-          .zuno-admin-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-          }
-
-          .zuno-admin-button {
-            padding: 12px 16px;
-            border-radius: 12px;
-            background: #7d69e8;
-            color: white;
-            font-weight: 800;
-            cursor: pointer;
-          }
-
-          .zuno-admin-button.secondary {
-            background: #f0edff;
-            color: #6351c7;
-          }
-
-          .zuno-admin-status {
-            margin: 14px 0 0;
-            font-size: 13px;
-          }
-
-          .zuno-xp-trigger {
-            border: 0;
-            cursor: pointer;
-          }
-
-          @media (max-width: 760px) {
-            body { padding-left: 0; padding-bottom: 74px; }
-
-            #zunoSidebar {
-              inset: auto 0 0 0;
-              width: 100%;
-              height: 68px;
-              padding: 6px 5px;
-              border-right: 0;
-              border-top: 1px solid var(--zuno-line);
-              display: block;
-              background: rgba(255,255,255,.97);
-              backdrop-filter: blur(12px);
-            }
-
-            .zuno-sidebar-logo,
-            .zuno-nav-label,
-            .zuno-sidebar-bottom { display: none; }
-
-            .zuno-nav {
-              height: 100%;
-              display: grid;
-              grid-template-columns: repeat(5,minmax(0,1fr));
-              gap: 2px;
-            }
-
-            .zuno-nav button {
-              min-width: 0;
-              height: 100%;
-              padding: 5px 1px;
-              display: flex;
-              flex-direction: column;
-              justify-content: center;
-              gap: 3px;
-              border-radius: 10px;
-              font-size: 9px;
-            }
-
-            .zuno-nav-icon {
-              width: auto;
-              font-size: 18px;
-            }
-
-            body > header { padding: 13px 15px; }
-            body > main { padding: 0 15px; margin-top: 20px; }
-            .zuno-info-grid,
-            .zuno-language-grid { grid-template-columns: 1fr; }
-          }
-
-          @media (max-width: 390px) {
-            .zuno-nav button { font-size: 8px; }
-            .zuno-nav-icon { font-size: 16px; }
-          }
-        </style>
-      `;
-
-      page = page.replace("</head>", styles + "</head>");
-
-      /* SIDEBAR */
-      const sidebar = `
-        <aside id="zunoSidebar">
-          <div class="zuno-sidebar-logo">ZUNO.</div>
-          <div class="zuno-nav-label">WORKSPACE</div>
-
-          <nav class="zuno-nav" aria-label="Hauptnavigation">
-            <button type="button" onclick="zunoNavigate('menu')" data-zuno-nav="menu">
-              <span class="zuno-nav-icon">⌂</span><span>Menü</span>
-            </button>
-
-            <button type="button" onclick="zunoNavigate('learning')" data-zuno-nav="learning">
-              <span class="zuno-nav-icon">📚</span><span>Lernen</span>
-            </button>
-
-            <button type="button" onclick="zunoNavigate('stats')" data-zuno-nav="stats">
-              <span class="zuno-nav-icon">▥</span><span>Stats</span>
-            </button>
-
-            <button type="button" onclick="zunoNavigate('arcade')" data-zuno-nav="arcade">
-              <span class="zuno-nav-icon">🎮</span><span>Arcade</span>
-            </button>
-
-            <button type="button" onclick="zunoNavigate('admin')" data-zuno-nav="admin">
-              <span class="zuno-nav-icon">⚙</span><span>Admin</span>
-            </button>
-          </nav>
-
-          <div class="zuno-sidebar-bottom">ZUNO · Learn something new.</div>
-        </aside>
-      `;
-
-      page = page.replace("<body>", "<body>\n" + sidebar);
-
-      /* SPRACHAUSGABE */
-      const speechFixScript = `
-        <script>
-        (function() {
-          window.speakCurrentWord = function() {
-            if (
-              !('speechSynthesis' in window) ||
-              typeof SpeechSynthesisUtterance === 'undefined'
-            ) {
-              const feedback = document.getElementById('feedbackArea');
-
-              if (feedback) {
-                feedback.innerHTML =
-                  '<div class="feedback bad" role="status">' +
-                  'Die Sprachausgabe wird von diesem Browser nicht unterstützt.' +
-                  '</div>';
-              }
-
-              return;
-            }
-
-            const word = state.session[state.index];
-            if (!word) return;
-
-            const isReverse = state.currentMode === 'reverse';
-            const text = isReverse ? word.translation : word.word;
-
-            const languageCode = isReverse
-              ? 'de-DE'
-              : word.language === 'fr'
-                ? 'fr-FR'
-                : 'en-AU';
-
-            try {
-              window.speechSynthesis.cancel();
-
-              const utterance = new SpeechSynthesisUtterance(text);
-              utterance.lang = languageCode;
-              utterance.rate = 0.88;
-              utterance.pitch = 1;
-
-              const voices = window.speechSynthesis.getVoices();
-              const prefix = languageCode.slice(0, 2).toLowerCase();
-
-              const matching = voices.filter(voice =>
-                voice.lang && voice.lang.toLowerCase().startsWith(prefix)
-              );
-
-              const preferred =
-                matching.find(voice =>
-                  voice.lang.toLowerCase() === languageCode.toLowerCase()
-                ) || matching[0];
-
-              if (preferred) utterance.voice = preferred;
-              window.speechSynthesis.speak(utterance);
-
-            } catch (error) {
-              console.error('ZUNO speech error:', error);
-            }
-          };
-        })();
-        <\/script>
-      `;
-
-      /* NAVIGATION, XP UND ADMIN */
-      const appEnhancements = `
-        <script>
-        (() => {
-          "use strict";
-
-          const ADMIN_PASSWORD = "iLoveKiU";
-          const STREAK_SNAPSHOT_KEY = "zuno_admin_streak_snapshot_v1";
-
-          let adminUnlocked = false;
-          let selectedLanguage = "en";
-
-          function refreshXPDisplays() {
-            const xp = Number(state.xp) || 0;
-
-            const balance = document.getElementById("zunoXPBalance");
-            if (balance) balance.textContent = xp;
-
-            const streak = Number(state.streak) || 0;
-            const streakElement = document.getElementById("zunoXPStreak");
-
-            if (streakElement) streakElement.textContent = streak;
-          }
-
-          function updateStreakStatus() {
-            const status = document.getElementById("zunoStreakTestStatus");
-            if (!status) return;
-
-            status.textContent = "Aktueller Streak: " + state.streak + " Tage";
-          }
-
-          window.zunoTestStreak = function() {
-            let snapshot = localStorage.getItem(STREAK_SNAPSHOT_KEY);
-
-            if (snapshot === null) {
-              snapshot = String(Number(state.streak) || 0);
-              localStorage.setItem(STREAK_SNAPSHOT_KEY, snapshot);
-            }
-
-            state.streak = (Number(state.streak) || 0) + 1;
-            saveState();
-            refreshXPDisplays();
-            updateStreakStatus();
-          };
-
-          window.zunoResetTestStreak = function() {
-            const snapshot = localStorage.getItem(STREAK_SNAPSHOT_KEY);
-
-            if (snapshot === null) {
-              alert("Es gibt keinen gespeicherten Test-Streak.");
-              return;
-            }
-
-            state.streak = Math.max(0, Number(snapshot) || 0);
-            saveState();
-            localStorage.removeItem(STREAK_SNAPSHOT_KEY);
-
-            refreshXPDisplays();
-            updateStreakStatus();
-
-            alert("Dein ursprünglicher Streak wurde wiederhergestellt.");
-          };
-
-          function setActiveNavigation(destination) {
-            document.querySelectorAll("[data-zuno-nav]").forEach(button => {
-              button.classList.toggle(
-                "active",
-                button.dataset.zunoNav === destination
-              );
-            });
-          }
-
-          window.zunoNavigate = function(destination) {
-            setActiveNavigation(destination);
-
-            switch (destination) {
-              case "menu":
-                showDashboard();
-                break;
-
-              case "learning":
-                showOnly("learningPage");
-                break;
-
-              case "stats":
-                showStats();
-                break;
-
-              case "arcade":
-                showArcadePage();
-                break;
-
-              case "admin":
-                showAdminPage();
-                break;
-
-              case "french":
-                showOnly("frenchLearningPage");
-                break;
-            }
-          };
-
-          window.zunoChooseLanguage = function(language) {
-            selectedLanguage = language;
-
-            if (language === "fr") {
-              showOnly("frenchLearningPage");
-            } else {
-              showOnly("englishLearningPage");
-            }
-          };
-
-          window.zunoStartGeneral = function(language) {
-            selectedLanguage = language;
-
-            const languageSelect = document.getElementById("generalLanguage");
-
-            if (languageSelect) {
-              languageSelect.value = language;
-            }
-
-            state.sessionLanguage = language;
-            showGeneralSettings();
-          };
-
-          window.zunoStartUnits = function(language) {
-            selectedLanguage = language;
-
-            if (language === "fr") {
-              showOnly("frenchUnitSettings");
-              return;
-            }
-
-            showUnitSettings();
-          };
-
-          window.startFrenchUnit = function() {
-            const unit = document.getElementById("zunoFrenchUnit").value;
-            const atelier = document.getElementById("zunoFrenchAtelier").value;
-
-            if (window.ZUNOFrench && typeof window.ZUNOFrench.startUnit === "function") {
-              window.ZUNOFrench.startUnit(unit, atelier);
-              return;
-            }
-
-            alert("Die französischen Vokabeln werden im nächsten Schritt eingebunden.");
-          };
-
-          window.showXPPage = function() {
-            showOnly("xpPage");
-            refreshXPDisplays();
-          };
-
-          window.showArcadePage = function() {
-            showOnly("arcadePage");
-            refreshXPDisplays();
-
-            if (typeof renderArcade === "function") {
-              renderArcade();
-            }
-          };
-
-          window.showAdminPage = function() {
-            if (!adminUnlocked) {
-              const entered = prompt("Admin-Passwort:");
-
-              if (entered !== ADMIN_PASSWORD) {
-                if (entered !== null) alert("Falsches Passwort.");
-                return;
-              }
-
-              adminUnlocked = true;
-            }
-
-            showOnly("adminPage");
-            updateStreakStatus();
-
-            if (
-              window.ZUNOAI &&
-              typeof window.ZUNOAI.updateSuggestionPanel === "function"
-            ) {
-              window.ZUNOAI.updateSuggestionPanel();
-            }
-          };
-
-          /* ENGLISCH UND FRANZÖSISCH AUSWAHL IN DEN EINSTELLUNGEN */
-          const originalShowGeneralSettings = window.showGeneralSettings;
-
-          window.showGeneralSettings = function() {
-            const languageSelect = document.getElementById("generalLanguage");
-
-            if (languageSelect) {
-              languageSelect.value = selectedLanguage;
-            }
-
-            if (typeof originalShowGeneralSettings === "function") {
-              originalShowGeneralSettings();
-            }
-          };
-
-          const originalShowUnitSettings = window.showUnitSettings;
-
-          window.showUnitSettings = function() {
-            if (selectedLanguage === "fr") {
-              showOnly("frenchUnitSettings");
-              return;
-            }
-
-            if (typeof originalShowUnitSettings === "function") {
-              originalShowUnitSettings();
-            }
-          };
-
-          document.addEventListener("DOMContentLoaded", refreshXPDisplays);
-          window.addEventListener("load", refreshXPDisplays);
-        })();
-        <\/script>
-      `;
-
-      const scripts =
-        "<script>\n" + patch + "\n<\/script>" +
-        speechFixScript +
-        appEnhancements +
-        '<script src="' + moduleBase + "zuno-ai.js" + version + '"><\/script>' +
-        '<script src="' + moduleBase + "zuno-examples.js" + version + '"><\/script>' +
-        '<script src="' + moduleBase + "progress.js" + version + '"><\/script>' +
-        '<script src="' + moduleBase + "games.js" + version + '"><\/script>';
-
-      page = page.replace("</body>", scripts + "</body>");
-
-      status.textContent = "ZUNO geladen. Starte App ...";
-      document.open();
-      document.write(page);
-      document.close();
-
-    } catch (error) {
-      status.className = "error";
-      status.textContent = "Fehler beim Laden: " + error.message;
-      console.error("ZUNO loading error:", error);
-    }
-  })();
-  </script>
+  <!-- Lerninhalte (reine Daten) -->
+  <script src="data/en.js"></script>
+  <script src="data/fr.js"></script>
+  <script src="data/de.js"></script>
+
+  <!-- App -->
+  <script src="js/core.js"></script>
+  <script src="js/enhancements.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="zuno-ai.js"></script>
+  <script src="zuno-examples.js"></script>
+  <script src="progress.js"></script>
+  <script src="games.js"></script>
+
+  <!-- Offline-Unterstützung -->
+  <script src="js/offline.js"></script>
 </body>
 </html>

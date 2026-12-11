@@ -9,12 +9,28 @@ architecture migration.
   pinned historical HTML commits and the current local modules.
 - `zuno-data-integrity.json` contains the exact inventories, source hashes,
   category hashes, complete hash, and duplicate/inconsistency report.
+- `snapshot-static-app.mjs` builds a candidate snapshot from the unpacked,
+  static app (`data/`, `js/`, root modules), offline.
 - `validate-data-integrity.mjs` verifies the baseline and can compare a future
   candidate snapshot with:
 
   ```text
   node baseline/validate-data-integrity.mjs --candidate path/to/candidate.json
   ```
+
+## Checking the static app
+
+```text
+node baseline/snapshot-static-app.mjs /tmp/zuno-candidate.json
+node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets
+```
+
+The snapshot script runs the data and logic files in the order `index.html`
+loads them and builds the same inventories as the generator.
+`--ignore-code-assets` lets `.html` and `.js` files differ from the baseline
+(they changed when the app was unpacked); vocabulary, units, examples,
+accepted answers, localStorage keys, duplicates, images and stylesheets must
+still match exactly.
 
 ## Reproducibility
 

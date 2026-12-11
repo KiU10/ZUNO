@@ -1,0 +1,345 @@
+:root {
+  --zuno-purple: #7d69e8;
+  --zuno-dark: #20212a;
+  --zuno-muted: #777b8b;
+  --zuno-line: #eceaf3;
+}
+
+body { padding-left: 250px; }
+
+/* Select bleibt für startGeneral() erhalten */
+#generalLanguage { display: none !important; }
+
+#zunoSidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  width: 230px;
+  padding: 26px 16px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-right: 1px solid var(--zuno-line);
+}
+
+.zuno-sidebar-logo {
+  padding: 0 12px 28px;
+  color: #6351c7;
+  font-size: 29px;
+  font-weight: 950;
+  letter-spacing: -.09em;
+}
+
+.zuno-nav-label {
+  padding: 0 12px;
+  margin: 8px 0 10px;
+  color: #a1a2ad;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.zuno-nav {
+  display: grid;
+  gap: 6px;
+}
+
+.zuno-nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: transparent;
+  color: #676b7a;
+  font-size: 14px;
+  font-weight: 750;
+  text-align: left;
+}
+
+.zuno-nav button:hover,
+.zuno-nav button.active {
+  background: #f0edff;
+  color: #6351c7;
+}
+
+.zuno-nav-icon {
+  width: 23px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.zuno-sidebar-bottom {
+  margin-top: auto;
+  padding: 14px 12px 0;
+  color: #a0a1ac;
+  font-size: 11px;
+}
+
+body > header { padding-left: 34px; }
+
+body > main {
+  max-width: 1120px;
+  margin: 28px auto 72px;
+  padding: 0 28px;
+}
+
+.zuno-page {
+  min-height: 60vh;
+  padding-bottom: 50px;
+}
+
+.zuno-page-heading { margin: 10px 0 25px; }
+.zuno-page-heading h1 { margin: 8px 0; }
+.zuno-page-heading p { max-width: 620px; }
+
+.zuno-eyebrow {
+  color: #7d69e8;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.zuno-xp-balance {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  margin: 20px 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#7d69e8,#6351c7);
+  color: white;
+}
+
+.zuno-xp-symbol { font-size: 38px; }
+.zuno-xp-label { display:block; opacity:.8; font-size:12px; }
+.zuno-xp-balance strong { font-size:30px; }
+
+.zuno-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.zuno-info-card,
+.zuno-admin-card {
+  padding: 22px;
+  border: 1px solid var(--zuno-line);
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 8px 24px #20212a08;
+}
+
+.zuno-info-card > span { font-size: 26px; }
+.zuno-info-card h3 { margin: 10px 0 6px; }
+.zuno-info-card p { font-size: 14px; }
+
+.zuno-streak-card {
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 18px;
+  background: #fff7e9;
+}
+
+.zuno-streak-card p {
+  margin: 5px 0 0 28px;
+  font-size: 13px;
+}
+
+.zuno-wide-button,
+.zuno-card-button {
+  padding: 13px 17px;
+  border-radius: 13px;
+  background: #7d69e8;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.zuno-wide-button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 20px;
+  padding: 17px 20px;
+}
+
+.zuno-card-button { margin-top: 8px; }
+
+.zuno-language-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.zuno-language-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 190px;
+  padding: 25px;
+  border: 1px solid var(--zuno-line);
+  border-radius: 22px;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.zuno-language-card:hover {
+  transform: translateY(-3px);
+  border-color: #c9bfff;
+  box-shadow: 0 14px 30px #6351c71a;
+}
+
+.zuno-language-flag { font-size: 35px; }
+.zuno-language-name {
+  margin-top: 17px;
+  font-size: 21px;
+  font-weight: 850;
+  color: var(--zuno-dark);
+}
+
+.zuno-language-description {
+  margin-top: 5px;
+  color: var(--zuno-muted);
+  font-size: 13px;
+}
+
+.zuno-language-arrow {
+  position: absolute;
+  right: 23px;
+  bottom: 23px;
+  color: #7d69e8;
+  font-size: 22px;
+}
+
+.zuno-back-button {
+  margin: 0 0 20px;
+  padding: 9px 0;
+  background: transparent;
+  color: #6d7283;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.zuno-selection-panel {
+  max-width: 650px;
+  padding: 24px;
+  border: 1px solid var(--zuno-line);
+  border-radius: 20px;
+  background: white;
+}
+
+.zuno-selection-panel label {
+  display: block;
+  margin: 15px 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.zuno-selection-panel select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--zuno-line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--zuno-dark);
+  font: inherit;
+}
+
+.zuno-selection-panel button {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.zuno-admin-card { margin: 18px 0; }
+.zuno-admin-card h2 { margin-bottom: 8px; }
+
+.zuno-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zuno-admin-button {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #7d69e8;
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.zuno-admin-button.secondary {
+  background: #f0edff;
+  color: #6351c7;
+}
+
+.zuno-admin-status {
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+
+.zuno-xp-trigger {
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  body { padding-left: 0; padding-bottom: 74px; }
+
+  #zunoSidebar {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 68px;
+    padding: 6px 5px;
+    border-right: 0;
+    border-top: 1px solid var(--zuno-line);
+    display: block;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(12px);
+  }
+
+  .zuno-sidebar-logo,
+  .zuno-nav-label,
+  .zuno-sidebar-bottom { display: none; }
+
+  .zuno-nav {
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 2px;
+  }
+
+  .zuno-nav button {
+    min-width: 0;
+    height: 100%;
+    padding: 5px 1px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 10px;
+    font-size: 9px;
+  }
+
+  .zuno-nav-icon {
+    width: auto;
+    font-size: 18px;
+  }
+
+  body > header { padding: 13px 15px; }
+  body > main { padding: 0 15px; margin-top: 20px; }
+  .zuno-info-grid,
+  .zuno-language-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 390px) {
+  .zuno-nav button { font-size: 8px; }
+  .zuno-nav-icon { font-size: 16px; }
+}
