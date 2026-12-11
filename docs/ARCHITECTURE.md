@@ -20,13 +20,12 @@ data/fr.js              French: general vocabulary, examples, accepted answers
 data/fr-units.js        French textbook vocabulary by unité (written by tools/import-vocab.mjs)
 data/de.js              German example sentences (used when asking German → English)
 
-js/core.js              app state, progress (localStorage), lessons, stats
-js/enhancements.js      improved questions/answer checking, extra units; overrides parts of core.js
+js/core.js              app state, progress (localStorage), lessons, questions, answer checking, stats
 js/speech.js            audio button (speech synthesis)
 js/navigation.js        sidebar navigation, language choice, XP page, admin
 js/actions.js           connects buttons (data-call="…") to their functions
 js/french-units.js      practising French by unité, accepted spelling variants
-js/zuno-ai.js           answer checking with synonyms and typo tolerance, shared suggestions (Supabase)
+js/zuno-ai.js           finer answer checking (synonyms, typos), shared suggestions (Supabase)
 js/zuno-examples.js     example-sentence lookup and generation
 js/progress.js          XP, streak, lesson completion
 js/games.js             ZUNO Arcade
@@ -51,13 +50,20 @@ forbid inline scripts.
 The data files contain only data. They fill `window.ZUNO_DATA.en`,
 `.fr` and `.de` and must be loaded before `js/core.js`.
 
+No script overrides a function of another one. `js/core.js` owns the
+question flow and calls the optional modules where they add something:
+`window.ZUNOAI.matches()` / `.afterAnswer()` (`js/zuno-ai.js`) and
+`window.ZUNOProgress.onDashboardUpdate()` / `.onAnswer()` /
+`.onLessonFinished()` (`js/progress.js`). Without them the app still works
+with the basic checking.
+
 ## Adding vocabulary
 
 - General vocabulary: one line per word in `general` in `data/en.js` or
   `data/fr.js`, format `word|translation|level`.
-- A new English unit: add an entry like `unitAcrossCultures2` to
-  `data/en.js`, register it in the `Object.assign(unitVocabulary, …)` call
-  and the unit list at the end of `js/enhancements.js`.
+- A new English unit: add an entry at the end of `units` in `data/en.js`.
+  It appears in the unit list automatically. Use a neutral title of our
+  own (e.g. `Unit 2 · Thema`), not the textbook's chapter titles.
 - Accepted alternative answers: `answerAlternatives`, `synonyms` or
   `translations` in the language file.
 - French textbook vocabulary: read the pages with the prompt in
@@ -78,7 +84,8 @@ Word IDs are derived from the position of a word (`general-en-12`,
 the middle shifts the IDs of the words after it.
 
 After changing data, run the data check (see `baseline/README.md`) with
-`--allow-additions`: new words pass, removed or changed ones fail.
+`--allow-additions --allow-reworded-examples --allow-renamed-titles`: new
+words pass, removed or changed ones fail.
 
 ## Publishing and version
 

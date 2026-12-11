@@ -168,33 +168,20 @@
     }
   };
 
-  /* ENGLISCH UND FRANZÖSISCH AUSWAHL IN DEN EINSTELLUNGEN */
-  const originalShowGeneralSettings = window.showGeneralSettings;
-
-  window.showGeneralSettings = function() {
+  /* EINSTELLUNGEN: Sprache vorwählen, Französisch hat eigene Unités */
+  function showGeneralSettings() {
     const languageSelect = document.getElementById("generalLanguage");
 
     if (languageSelect) {
       languageSelect.value = selectedLanguage;
     }
 
-    if (typeof originalShowGeneralSettings === "function") {
-      originalShowGeneralSettings();
-    }
-  };
+    showOnly("settings");
+  }
 
-  const originalShowUnitSettings = window.showUnitSettings;
-
-  window.showUnitSettings = function() {
-    if (selectedLanguage === "fr") {
-      showOnly("frenchUnitSettings");
-      return;
-    }
-
-    if (typeof originalShowUnitSettings === "function") {
-      originalShowUnitSettings();
-    }
-  };
+  function showUnitSettings() {
+    showOnly(selectedLanguage === "fr" ? "frenchUnitSettings" : "unitSettings");
+  }
 
   /* VERSION (js/version.js, beim Veröffentlichen erzeugt) */
   function showVersion() {

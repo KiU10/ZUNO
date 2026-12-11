@@ -34,11 +34,24 @@ const scriptOrder = [...read("index.html").matchAll(/<script src="([^"]+)"><\/sc
 
 const snapshotAfter = {
   "js/core.js":
-    "\nglobalThis.__coreSnapshot={languageDatabases,unitVocabulary,exampleSentences,state};" +
-    "\nglobalThis.__coreExamplesAtLoad=JSON.parse(JSON.stringify(exampleSentences));",
-  "js/enhancements.js":
-    "\nglobalThis.__patchSnapshot={zunoCuratedExamples,zunoAnswerAlternatives,zunoNonaVocabulary};"
+    "\nglobalThis.__coreSnapshot={languageDatabases,unitVocabulary,exampleSentences,state};"
 };
+
+/* The baseline still lists what the old patch (commit e91adbe) added as its
+   own source. That data now sits in data/en.js: curatedExamples,
+   answerAlternatives, and the "Nona" words, which were appended to the last
+   section of unit1 after its first 7 words. */
+const PATCH_WORDS_AFTER = 7;
+
+function patchSnapshotFrom(en) {
+  const sections = en.units.unit1.sections;
+
+  return {
+    zunoCuratedExamples: en.curatedExamples,
+    zunoAnswerAlternatives: en.answerAlternatives,
+    zunoNonaVocabulary: sections[sections.length - 1].words.slice(PATCH_WORDS_AFTER)
+  };
+}
 
 const snapshotInsideIife = {
   "js/zuno-ai.js":
@@ -74,7 +87,9 @@ for (const file of scriptOrder) {
   new vm.Script(source, { filename: file }).runInContext(sandbox);
 }
 
-for (const name of ["__coreSnapshot", "__patchSnapshot", "__aiSnapshot", "__examplesSnapshot"]) {
+context.__patchSnapshot = patchSnapshotFrom(context.window.ZUNO_DATA.en);
+
+for (const name of ["__coreSnapshot", "__aiSnapshot", "__examplesSnapshot"]) {
   if (!context[name]) {
     throw new Error(`Snapshot ${name} missing – is the script still loaded by index.html?`);
   }
@@ -95,7 +110,7 @@ const assets = ASSET_FILES.map(baselinePath => {
 
 const { inventories, duplicateReport, hashes } = buildDataInventories({
   coreSnapshot: context.__coreSnapshot,
-  coreExamples: exampleEntriesFrom(context.__coreExamplesAtLoad),
+  coreExamples: exampleEntriesFrom(context.window.ZUNO_DATA.en.examples),
   patchSnapshot: context.__patchSnapshot,
   examplesSnapshot: context.__examplesSnapshot,
   aiSnapshot: context.__aiSnapshot,

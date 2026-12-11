@@ -136,97 +136,46 @@
   };
 
   /* =========================================
-     XP-ANZEIGE BEI DASHBOARD-UPDATES
+     HOOKS (aufgerufen von js/core.js)
   ========================================= */
 
-  const originalUpdateDashboard = window.updateDashboard;
+  /* Nach jedem Dashboard-Update: XP anzeigen und kurz aufploppen. */
+  function onDashboardUpdate() {
+    updateXPDisplay();
 
-  if (typeof originalUpdateDashboard === "function") {
-    window.updateDashboard = function(...args) {
-      const result = originalUpdateDashboard.apply(this, args);
+    const xpButton = document.querySelector(".zuno-xp-trigger");
 
-      updateXPDisplay();
-
-      const xpButton = document.querySelector(".zuno-xp-trigger");
-
-      if (xpButton) {
-        xpButton.classList.remove("zuno-xp-pop");
-        void xpButton.offsetWidth;
-        xpButton.classList.add("zuno-xp-pop");
-      }
-
-      return result;
-    };
+    if (xpButton) {
+      xpButton.classList.remove("zuno-xp-pop");
+      void xpButton.offsetWidth;
+      xpButton.classList.add("zuno-xp-pop");
+    }
   }
 
-  /* =========================================
-     LESSON-START ERKENNEN
-  ========================================= */
+  /* Beim Lesson-Ende: Streak einmal pro Lesson zählen,
+     wenn sie fertig und bestanden ist. */
+  function onLessonFinished() {
+    const completed = isCompletedLesson();
+    const passed = completed && hasPassedLesson();
 
-  const originalStartSession = window.startSession;
+    if (completed && !state._zunoStreakRecorded) {
+      state._zunoStreakRecorded = true;
 
-  if (typeof originalStartSession === "function") {
-    window.startSession = function(...args) {
-      state._zunoStreakRecorded = false;
-      return originalStartSession.apply(this, args);
-    };
+      if (passed) {
+        updateStreak();
+      }
+    }
+
+    updateXPDisplay();
   }
 
-  /* =========================================
-     STREAK NACH ABGESCHLOSSENER LESSON
-  ========================================= */
+  /* Nach jeder Antwort: richtige Antwort animieren. */
+  function onAnswer(isCorrect) {
+    if (isCorrect && window.showCorrectAnimation) {
+      window.showCorrectAnimation();
+    }
 
-  const originalFinishSession = window.finishSession;
-
-  if (typeof originalFinishSession === "function") {
-    window.finishSession = function(...args) {
-      const completed = isCompletedLesson();
-      const passed = completed && hasPassedLesson();
-
-      if (completed && !state._zunoStreakRecorded) {
-        state._zunoStreakRecorded = true;
-
-        if (passed) {
-          updateStreak();
-        }
-      }
-
-      const result = originalFinishSession.apply(this, args);
-
-      updateXPDisplay();
-
-      return result;
-    };
-  }
-
-  /* =========================================
-     RICHTIGE ANTWORT ANIMIEREN
-  ========================================= */
-
-  const originalCheckAnswer = window.checkAnswer;
-
-  if (typeof originalCheckAnswer === "function") {
-    window.checkAnswer = function(answer, word) {
-      const wasAnswered = state.answered;
-
-      const correct =
-        !wasAnswered &&
-        typeof answerMatches === "function" &&
-        answerMatches(answer, word);
-
-      const result =
-        originalCheckAnswer.apply(this, arguments);
-
-      if (correct && state.answered) {
-        if (window.showCorrectAnimation) {
-          window.showCorrectAnimation();
-        }
-      }
-
-      updateXPDisplay();
-
-      return result;
-    };
+    updateXPDisplay();
   }
 
   /* =========================================
@@ -234,6 +183,10 @@
   ========================================= */
 
   window.ZUNOProgress = {
+    onDashboardUpdate,
+    onLessonFinished,
+    onAnswer,
+
     get streak() {
       return getStreak();
     },

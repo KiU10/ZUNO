@@ -365,19 +365,15 @@
     let legacy = [];
 
     if (lang === "en") {
-      try {
-        if (typeof zunoAnswerAlternatives !== "undefined") {
-          const legacyMap = zunoAnswerAlternatives || {};
+      const legacyMap = window.ZUNO_DATA.en.answerAlternatives || {};
 
-          const matchingKey = Object.keys(legacyMap).find(
-            name => normalize(name) === key
-          );
+      const matchingKey = Object.keys(legacyMap).find(
+        name => normalize(name) === key
+      );
 
-          if (matchingKey) {
-            legacy = legacyMap[matchingKey];
-          }
-        }
-      } catch (_) {}
+      if (matchingKey) {
+        legacy = legacyMap[matchingKey];
+      }
     }
 
     return [...new Set([
@@ -1097,126 +1093,61 @@
   }
 
   /* =========================================
-     14. SAFE STATE ACCESS
+     14. ANTWORTPRÜFUNG (aufgerufen von answerMatches in js/core.js)
+     Gibt true/false zurück, oder null, wenn die Grundprüfung in
+     core.js entscheiden soll.
   ========================================= */
 
-  function getCurrentMode() {
-    try {
-      return typeof state !== "undefined"
-        ? state.currentMode
-        : "";
-    } catch (_) {
-      return "";
-    }
-  }
+  function matches(answer, word, mode) {
+    lastTypo = null;
 
-  function getCurrentState() {
-    try {
-      return typeof state !== "undefined"
-        ? state
-        : null;
-    } catch (_) {
-      return null;
-    }
-  }
+    if (!word) return null;
 
-  /* =========================================
-     15. CONNECT ANSWER CHECKER
-  ========================================= */
-
-  const previousChecker = window.answerMatches;
-
-  window.answerMatches = function(answer, word) {
-    if (!word) return false;
-
-    const mode = getCurrentMode();
     const language = getLanguage(word);
 
     if (mode === "reverse") {
-      if (language === "en") {
-        return checkEnglishAnswer(answer, word);
-      }
-
-      if (language === "fr") {
-        return checkFrenchAnswer(answer, word);
-      }
+      if (language === "en") return checkEnglishAnswer(answer, word);
+      if (language === "fr") return checkFrenchAnswer(answer, word);
     }
 
-    if (mode === "input") {
-      if (language === "en" || language === "fr") {
-        return checkGermanTranslation(answer, word);
-      }
+    if (mode === "input" && (language === "en" || language === "fr")) {
+      return checkGermanTranslation(answer, word);
     }
 
-    if (typeof previousChecker === "function") {
-      return previousChecker.apply(this, arguments);
-    }
-
-    return false;
-  };
+    return null;
+  }
 
   /* =========================================
-     16. CONNECT FEEDBACK
+     15. FEEDBACK (aufgerufen von checkAnswer in js/core.js)
   ========================================= */
 
-  const previousCheckAnswer = window.checkAnswer;
+  function afterAnswer(answer, word, mode, isCorrect) {
+    if (isCorrect) {
+      showTypoHint(word, mode);
+      return;
+    }
 
-  if (typeof previousCheckAnswer === "function") {
-    window.checkAnswer = function(answer, word) {
-      const currentState = getCurrentState();
+    lastTypo = null;
 
-      const wasAnswered = currentState
-        ? currentState.answered
-        : false;
-
-      const mode = currentState
-        ? currentState.currentMode
-        : "";
-
-      const wrongBefore = currentState
-        ? Number(currentState.wrong) || 0
-        : 0;
-
-      lastTypo = null;
-
-      const result = previousCheckAnswer.apply(
-        this,
-        arguments
-      );
-
-      showTypoHint(wasAnswered, word, mode);
-
-      const updatedState = getCurrentState();
-
-      const becameWrong =
-        updatedState &&
-        !wasAnswered &&
-        updatedState.answered &&
-        (Number(updatedState.wrong) || 0) > wrongBefore;
-
-      if (
-        becameWrong &&
-        word &&
-        ["en", "fr"].includes(getLanguage(word)) &&
-        (mode === "input" || mode === "reverse") &&
-        String(answer ?? "").trim()
-      ) {
-        addChallengeButton(answer, word, mode);
-      }
-
-      return result;
-    };
+    if (
+      word &&
+      ["en", "fr"].includes(getLanguage(word)) &&
+      (mode === "input" || mode === "reverse") &&
+      String(answer ?? "").trim()
+    ) {
+      addChallengeButton(answer, word, mode);
+    }
   }
 
   /* Richtig, aber mit Tippfehler: richtige Schreibweise anzeigen. */
-  function showTypoHint(wasAnswered, word, mode) {
+  function showTypoHint(word, mode) {
     const hadTypo = lastTypo !== null;
     lastTypo = null;
 
     const feedback = document.getElementById("feedbackArea");
     const good = feedback && feedback.querySelector(".feedback.good");
 
-    if (!hadTypo || wasAnswered || !good || !word) return;
+    if (!hadTypo || !good || !word) return;
 
     const hint = document.createElement("div");
     hint.className = "small";
@@ -1227,13 +1158,15 @@
   }
 
   /* =========================================
-     17. PUBLIC INTERFACE
+     16. PUBLIC INTERFACE
   ========================================= */
 
   window.ZUNOAI = {
     version: "4.0",
 
     normalize,
+    matches,
+    afterAnswer,
 
     checkEnglishAnswer,
     checkFrenchAnswer,
@@ -1256,7 +1189,7 @@
   };
 
   /* =========================================
-     18. INITIALIZE
+     17. INITIALIZE
   ========================================= */
 
   createSuggestionPanel();
