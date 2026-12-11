@@ -61,9 +61,8 @@ The data files contain only data. They fill `window.ZUNO_DATA.en`,
   `docs/prompts/franzoesisch-vokabeln-ocr.md`; the resulting JSON is then
   imported into `data/fr.js`.
 
-Known gap: `examples` in `data/de.js` (German example sentences from the old
-patch) are not shown anywhere; the app only uses `extraExamples`. They are
-kept so no data is lost.
+German example sentences: `extraExamples` in `data/de.js` take precedence;
+`examples` fills in the words `extraExamples` does not cover.
 
 Word IDs are derived from the position of a word (`general-en-12`,
 `school-en-unit1-2-5`). Progress in localStorage is stored by these IDs, so

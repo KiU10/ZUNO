@@ -382,6 +382,17 @@
     germanExamples[normalizeKey(word)] = examples.slice(0, 2);
   });
 
+  /* Handgeschriebene Sätze aus data/de.js (examples) für alle Wörter,
+     die extraGerman noch nicht abdeckt. Ohne sie würde die App für
+     diese Wörter nur Platzhaltersätze erzeugen. */
+  Object.entries(window.ZUNO_DATA.de.examples || {}).forEach(([word, examples]) => {
+    const key = normalizeKey(word);
+
+    if (!germanExamples[key]) {
+      germanExamples[key] = examples.slice();
+    }
+  });
+
   const germanRotations = {};
 
   function generateGermanExamples(word) {

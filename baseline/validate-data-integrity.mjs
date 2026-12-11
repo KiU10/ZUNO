@@ -126,7 +126,71 @@ function compareAssets(expected, actual, ignoreCode) {
   return JSON.stringify(relevant(actual)) === JSON.stringify(relevant(expected));
 }
 
-function compareInventory(baseline, candidate, ignoreCodeAssets) {
+/* --allow-additions: everything in the baseline must still be there,
+   unchanged; new entries may be added.
+   - objects: every baseline key present, values contained recursively
+   - arrays of entries with "id" or "key": matched by that field
+   - other arrays (e.g. words of a section, example sentences): the
+     baseline must be a prefix, because word IDs depend on position */
+function entryId(item) {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return undefined;
+  if (item.id !== undefined && item.id !== null) return "id:" + item.id;
+  if (item.key !== undefined) return "key:" + item.key + "|" + (item.path ?? "");
+  if (item.path !== undefined) return "path:" + item.path;
+  return undefined;
+}
+
+function missingParts(expected, actual, where, out) {
+  if (out.length >= 20) return out;
+
+  if (Array.isArray(expected)) {
+    if (!Array.isArray(actual)) {
+      out.push(where + ": expected a list");
+      return out;
+    }
+
+    const keyed = expected.length > 0 && expected.every(item => entryId(item) !== undefined);
+
+    if (keyed) {
+      const byId = new Map(actual.map(item => [entryId(item), item]));
+
+      expected.forEach(item => {
+        const id = entryId(item);
+        if (!byId.has(id)) out.push(where + ": missing " + id);
+        else missingParts(item, byId.get(id), where + "[" + id + "]", out);
+      });
+    } else {
+      expected.forEach((item, index) => {
+        if (index >= actual.length) out.push(where + "[" + index + "]: missing");
+        else missingParts(item, actual[index], where + "[" + index + "]", out);
+      });
+    }
+
+    return out;
+  }
+
+  if (expected && typeof expected === "object") {
+    if (!actual || typeof actual !== "object") {
+      out.push(where + ": expected an object");
+      return out;
+    }
+
+    Object.keys(expected).forEach(key => {
+      if (!(key in actual)) out.push(where + "." + key + ": missing");
+      else missingParts(expected[key], actual[key], where + "." + key, out);
+    });
+
+    return out;
+  }
+
+  if (expected !== actual) {
+    out.push(where + ": changed " + JSON.stringify(expected) + " -> " + JSON.stringify(actual));
+  }
+
+  return out;
+}
+
+function compareInventory(baseline, candidate, ignoreCodeAssets, allowAdditions) {
   const categories = [
     "vocabulary",
     "units",
@@ -140,16 +204,33 @@ function compareInventory(baseline, candidate, ignoreCodeAssets) {
     const expected = baseline.inventories[category];
     const actual = candidate.inventories?.[category];
 
-    const same = category === "assets"
-      ? compareAssets(expected, actual, ignoreCodeAssets)
-      : JSON.stringify(actual) === JSON.stringify(expected);
+    if (category === "assets") {
+      if (!compareAssets(expected, actual, ignoreCodeAssets)) {
+        fail(`${category} differs from the baseline.`);
+      }
+      continue;
+    }
 
-    if (!same) {
+    if (allowAdditions) {
+      const missing = missingParts(expected, actual, category, []);
+
+      missing.forEach(item => fail(item));
+
+      if (!missing.length && JSON.stringify(actual) !== JSON.stringify(expected)) {
+        console.log(`Note: ${category} has additions (allowed).`);
+      }
+
+      continue;
+    }
+
+    if (JSON.stringify(actual) !== JSON.stringify(expected)) {
       fail(`${category} differs from the baseline.`);
     }
   }
 
-  if (JSON.stringify(candidate.duplicates) !== JSON.stringify(baseline.duplicates)) {
+  /* With additions, new duplicates can appear legitimately. */
+  if (!allowAdditions &&
+      JSON.stringify(candidate.duplicates) !== JSON.stringify(baseline.duplicates)) {
     fail("Duplicate/inconsistency report differs from the baseline.");
   }
 }
@@ -177,7 +258,12 @@ if (!candidate) {
   process.exit(1);
 }
 
-compareInventory(baseline, candidate, args.includes("--ignore-code-assets"));
+compareInventory(
+  baseline,
+  candidate,
+  args.includes("--ignore-code-assets"),
+  args.includes("--allow-additions")
+);
 
 if (process.exitCode === 1) {
   process.exit(1);
