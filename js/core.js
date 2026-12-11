@@ -148,8 +148,8 @@ function updateDashboard() {
   if (hour < 12) greeting.textContent = 'Guten Morgen!';
   else if (hour < 18) greeting.textContent = 'Schön, dass du da bist!';
   else greeting.textContent = 'Guten Abend!';
-  if (hour >= 22 || hour < 6) document.getElementById('dashboardMascot').src = 'IMG_2561.png';
-  else document.getElementById('dashboardMascot').src = 'IMG_2557.png';
+  if (hour >= 22 || hour < 6) document.getElementById('dashboardMascot').src = 'assets/mascot/sleep.png';
+  else document.getElementById('dashboardMascot').src = 'assets/mascot/welcome.png';
 }
 
 function refreshUnitSections() {
@@ -229,21 +229,21 @@ function renderQuestion() {
   const target = document.getElementById('targetWord');
   const example = document.getElementById('exampleSentence');
   const mascot = document.getElementById('exerciseMascot');
-  mascot.src = 'IMG_2558.png';
+  mascot.src = 'assets/mascot/study.png';
 
   if (mode === 'reverse') {
     document.getElementById('modeLabel').textContent = 'Wie heißt das auf Englisch?';
     target.textContent = word.translation;
     example.classList.add('hidden');
     example.textContent = '';
-    mascot.src = 'IMG_2560.png';
+    mascot.src = 'assets/mascot/think.png';
   } else {
     document.getElementById('modeLabel').textContent = mode === 'choice' ? 'Wähle die richtige Übersetzung' : 'Übersetze das Wort';
     target.textContent = word.word;
     const sentence = getExample(word.word);
     example.innerHTML = highlightWord(sentence, word.word);
     example.classList.remove('hidden');
-    if (mode === 'choice') mascot.src = 'IMG_2560.png';
+    if (mode === 'choice') mascot.src = 'assets/mascot/think.png';
   }
 
   renderAnswerArea(word);
@@ -409,7 +409,7 @@ function checkAnswer(answer, word) {
   const feedback = document.getElementById('feedbackArea');
   const correctAnswer = state.currentMode === 'reverse' ? word.word : word.translation;
   feedback.innerHTML = `<div class="feedback ${isCorrect ? 'good' : 'bad'}">${isCorrect ? '✓ Richtig! +10 XP' : `✕ Nicht ganz. Richtig wäre: ${escapeHTML(correctAnswer)}`}</div>`;
-  document.getElementById('exerciseMascot').src = isCorrect ? 'IMG_2562.png' : 'IMG_2560.png';
+  document.getElementById('exerciseMascot').src = isCorrect ? 'assets/mascot/thumbs-up.png' : 'assets/mascot/think.png';
   updateDashboard();
 
   const isLastQuestion =
@@ -466,7 +466,7 @@ function finishSession() {
   document.getElementById('resultCorrect').textContent = state.correct;
   document.getElementById('resultWrong').textContent = state.wrong;
   document.getElementById('resultXP').textContent = state.correct * 10;
-  document.getElementById('resultMascot').src = state.correct === total ? 'IMG_2559.png' : 'IMG_2559.png';
+  document.getElementById('resultMascot').src = state.correct === total ? 'assets/mascot/celebrate.png' : 'assets/mascot/celebrate.png';
   const sessions = Number(localStorage.getItem('zuno_sessions') || 0) + 1;
   localStorage.setItem('zuno_sessions', String(sessions));
   showOnly('result');
@@ -560,7 +560,7 @@ function updateGreeting() {
   if (hour < 12) greeting.textContent = 'Guten Morgen!';
   else if (hour < 18) greeting.textContent = 'Schön, dass du da bist!';
   else greeting.textContent = 'Guten Abend!';
-  if (hour >= 22 || hour < 6) document.getElementById('dashboardMascot').src = 'IMG_2561.png';
+  if (hour >= 22 || hour < 6) document.getElementById('dashboardMascot').src = 'assets/mascot/sleep.png';
 }
 
 updateGreeting();

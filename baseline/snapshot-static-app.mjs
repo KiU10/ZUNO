@@ -17,11 +17,12 @@ import path from "node:path";
 import vm from "node:vm";
 
 import {
+  ASSET_FILES,
   ROOT,
   buildDataInventories,
   createContext,
-  inventoryAssets,
-  instrumentBeforeIifeEnd
+  instrumentBeforeIifeEnd,
+  sha256
 } from "./generate-data-integrity-baseline.mjs";
 
 const output = path.resolve(process.argv[2] || "zuno-candidate.json");
@@ -40,9 +41,9 @@ const snapshotAfter = {
 };
 
 const snapshotInsideIife = {
-  "zuno-ai.js":
+  "js/zuno-ai.js":
     "__aiSnapshot={synonymData,translationData,frenchSynonymData,frenchTranslationData};",
-  "zuno-examples.js":
+  "js/zuno-examples.js":
     "__examplesSnapshot={exampleSentences,frenchExampleSentences,germanExamples,vocabulary};"
 };
 
@@ -54,8 +55,8 @@ const sandbox = vm.createContext(context);
 const uiOnly = new Set([
   "js/speech.js",
   "js/navigation.js",
-  "progress.js",
-  "games.js",
+  "js/progress.js",
+  "js/games.js",
   "js/offline.js"
 ]);
 
@@ -78,12 +79,26 @@ for (const name of ["__coreSnapshot", "__patchSnapshot", "__aiSnapshot", "__exam
   }
 }
 
+/* Assets under their baseline path; moved files are read from their new place. */
+const { moves } = JSON.parse(read("baseline/asset-moves.json"));
+
+const assets = ASSET_FILES.map(baselinePath => {
+  const content = fs.readFileSync(path.join(ROOT, moves[baselinePath] || baselinePath));
+
+  return {
+    path: baselinePath,
+    bytes: content.length,
+    sha256: sha256(content)
+  };
+});
+
 const { inventories, duplicateReport, hashes } = buildDataInventories({
   coreSnapshot: context.__coreSnapshot,
   coreExamples: exampleEntriesFrom(context.__coreExamplesAtLoad),
   patchSnapshot: context.__patchSnapshot,
   examplesSnapshot: context.__examplesSnapshot,
-  aiSnapshot: context.__aiSnapshot
+  aiSnapshot: context.__aiSnapshot,
+  assets
 });
 
 function exampleEntriesFrom(map) {
@@ -118,7 +133,7 @@ if (literalKeys.length) {
   throw new Error(`LocalStorage keys not covered by the baseline: ${literalKeys.join(", ")}`);
 }
 
-inventories.assets = inventoryAssets();
+
 
 fs.writeFileSync(output, JSON.stringify({
   schemaVersion: 1,
