@@ -16,28 +16,7 @@ const unitVocabulary = window.ZUNO_DATA.en.units;
 
 const exampleSentences = window.ZUNO_DATA.en.examples;
 
-const exampleRotations = {};
-function getExample(word) {
-  const key = String(word).toLowerCase();
-  const examples = exampleSentences[key] || [
-    `We learned how to use "${word}" in class.`,
-    `She used the word "${word}" in her sentence.`,
-    `Can you think of an example with "${word}"?`
-  ];
-  const index = exampleRotations[key] || 0;
-  exampleRotations[key] = (index + 1) % examples.length;
-  return examples[index];
-}
-
-function highlightWord(sentence, word) {
-  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  try {
-    const regex = new RegExp(`(${escaped})`, 'i');
-    return escapeHTML(sentence).replace(regex, '<mark>$1</mark>');
-  } catch (error) {
-    return escapeHTML(sentence);
-  }
-}
+/* getExample, highlightWord: siehe js/zuno-examples.js */
 
 const state = {
   xp: Number(localStorage.getItem('zuno_xp') || 0),
@@ -215,39 +194,7 @@ function getModes() {
   return ['input', 'choice', 'reverse'];
 }
 
-function renderQuestion() {
-  const word = state.session[state.index];
-  if (!word) return finishSession();
-  state.answered = false;
-  document.getElementById('questionCounter').textContent = `${state.index + 1} / ${state.session.length}`;
-  document.getElementById('lessonProgress').style.width = `${(state.index / state.session.length) * 100}%`;
-  document.getElementById('feedbackArea').innerHTML = '';
-  document.getElementById('nextButton').classList.add('hidden');
-  const mode = getModes()[state.index % 3];
-  state.currentMode = mode;
-
-  const target = document.getElementById('targetWord');
-  const example = document.getElementById('exampleSentence');
-  const mascot = document.getElementById('exerciseMascot');
-  mascot.src = 'assets/mascot/study.png';
-
-  if (mode === 'reverse') {
-    document.getElementById('modeLabel').textContent = 'Wie heißt das auf Englisch?';
-    target.textContent = word.translation;
-    example.classList.add('hidden');
-    example.textContent = '';
-    mascot.src = 'assets/mascot/think.png';
-  } else {
-    document.getElementById('modeLabel').textContent = mode === 'choice' ? 'Wähle die richtige Übersetzung' : 'Übersetze das Wort';
-    target.textContent = word.word;
-    const sentence = getExample(word.word);
-    example.innerHTML = highlightWord(sentence, word.word);
-    example.classList.remove('hidden');
-    if (mode === 'choice') mascot.src = 'assets/mascot/think.png';
-  }
-
-  renderAnswerArea(word);
-}
+/* renderQuestion: siehe js/enhancements.js */
 
 function renderAnswerArea(word) {
   const area = document.getElementById('answerArea');
@@ -308,23 +255,7 @@ const trickyGroups = [
   ['to resent sb/sth', 'to respect', 'to assist', 'to distract']
 ];
 
-function makeOptions(correctWord) {
-  const correct = correctWord.translation;
-  const word = correctWord.word.toLowerCase();
-  const candidates = [];
-  trickyGroups.forEach((group) => {
-    if (group.includes(word)) {
-      group.forEach((name) => {
-        const match = state.session.find((item) => item.word.toLowerCase() === name.toLowerCase() && item.id !== correctWord.id);
-        if (match) candidates.push(match.translation);
-      });
-    }
-  });
-  const pool = state.session.filter((item) => item.id !== correctWord.id).map((item) => item.translation);
-  const unique = [...new Set([...candidates, ...shuffle(pool)])].filter((item) => normalize(item) !== normalize(correct));
-  const distractors = unique.slice(0, 3);
-  return shuffle([...distractors, correct]);
-}
+/* makeOptions: siehe js/enhancements.js */
 
 function submitTypedAnswer() {
   const input = document.getElementById('answerInput');
@@ -349,34 +280,7 @@ function normalize(text) {
     .replace(/\s+/g, ' ');
 }
 
-function answerMatches(answer, word) {
-  const expected = state.currentMode === 'reverse' ? word.word : word.translation;
-  const normalizedAnswer = normalize(answer);
-  const alternatives = expected.split(';').map((item) => item.trim());
-  if (alternatives.some((item) => normalize(item) === normalizedAnswer)) return true;
-
-  const extra = {
-    'to be short of sth': ['to be short of something', 'to lack something'],
-    'to manage (to do sth)': ['to manage to do something', 'to succeed'],
-    'to apply for': ['to apply', 'to make an application'],
-    'to bump into sb': ['to bump into somebody', 'to meet by chance'],
-    'to learn by heart': ['to memorize', 'to memorise'],
-    'to make progress': ['to improve'],
-    'to be stuck': ['to get stuck'],
-    'to communicate': ['to talk', 'to exchange information'],
-    'to immigrate': ['to move to another country'],
-    'to emigrate': ['to leave one\'s country'],
-    'to succeed (in)': ['to be successful', 'to manage'],
-    vocabulary: ['words', 'lexis'],
-    'to prevent': ['to stop'],
-    'to assist': ['to help']
-  };
-  const key = word.word.toLowerCase();
-  if (state.currentMode === 'reverse' && extra[key]) {
-    if (extra[key].some((item) => normalize(item) === normalizedAnswer)) return true;
-  }
-  return false;
-}
+/* answerMatches: siehe js/enhancements.js (Grundprüfung) und js/zuno-ai.js */
 
 function checkAnswer(answer, word) {
   if (state.answered) return;
@@ -535,24 +439,7 @@ function renderLanguageStats(id, data) {
     statCard('Trefferquote', total ? `${percent}%` : '–');
 }
 
-function speakCurrentWord() {
-  if (!('speechSynthesis' in window)) {
-    alert('Die Audiofunktion wird in diesem Browser nicht unterstützt.');
-    return;
-  }
-  const word = state.session[state.index];
-  if (!word) return;
-  const text = state.currentMode === 'reverse' ? word.word : word.translation;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = state.currentMode === 'reverse' ? 'en-US' : (word.language === 'fr' ? 'fr-FR' : 'en-AU');
-  utterance.rate = 0.88;
-  utterance.pitch = 1.0;
-  const voices = window.speechSynthesis.getVoices();
-  const preferred = voices.find((voice) => voice.lang.toLowerCase().startsWith(word.language === 'fr' ? 'fr' : 'en')) || voices[0];
-  if (preferred) utterance.voice = preferred;
-  window.speechSynthesis.speak(utterance);
-}
+/* speakCurrentWord: siehe js/speech.js */
 
 function updateGreeting() {
   const hour = new Date().getHours();

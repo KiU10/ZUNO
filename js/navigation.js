@@ -152,19 +152,7 @@
     alert("Die französischen Vokabeln werden im nächsten Schritt eingebunden.");
   };
 
-  window.showXPPage = function() {
-    showOnly("xpPage");
-    refreshXPDisplays();
-  };
-
-  window.showArcadePage = function() {
-    showOnly("arcadePage");
-    refreshXPDisplays();
-
-    if (typeof renderArcade === "function") {
-      renderArcade();
-    }
-  };
+  /* showXPPage, showArcadePage: siehe js/progress.js */
 
   window.showAdminPage = function() {
     if (!ADMIN_MODE) return;
