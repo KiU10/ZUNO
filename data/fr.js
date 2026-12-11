@@ -94,92 +94,92 @@ vouloir|wollen|B1`,
   /* Französische Beispielsätze */
   extraExamples: {
     bonjour: [
-      "Je dis bonjour à mes voisins chaque matin.",
-      "Elle entre dans la salle et dit bonjour."
+      "Je dis bonjour à mes voisins tous les matins.",
+      "Il entre dans la classe et dit bonjour."
     ],
     merci: [
-      "Je dis merci quand quelqu'un m'aide.",
-      "Il a répondu merci avec un grand sourire."
+      "Je dis merci quand on m'aide.",
+      "Elle a répondu merci avec un grand sourire."
     ],
     "aujourd'hui": [
-      "Aujourd'hui, nous avons un contrôle de français.",
-      "Je n'ai pas beaucoup de temps aujourd'hui."
+      "Aujourd'hui, nous avons un test d'anglais.",
+      "Je n'ai pas beaucoup de temps libre aujourd'hui."
     ],
     demain: [
-      "Demain, nous allons visiter Strasbourg.",
-      "Je dois apprendre ces mots pour demain."
+      "Demain, nous allons visiter Colmar.",
+      "Je dois réviser ces mots pour demain."
     ],
     toujours: [
-      "Elle arrive toujours à l'heure.",
-      "Nous avons toujours beaucoup de devoirs."
+      "Il arrive toujours à l'heure.",
+      "Nous avons toujours trop de devoirs."
     ],
     jamais: [
-      "Il ne prend jamais le bus.",
-      "Je n'oublie jamais mon anniversaire."
+      "Elle ne prend jamais le métro.",
+      "Je n'oublie jamais l'anniversaire de ma mère."
     ],
     souvent: [
-      "Nous allons souvent au cinéma.",
-      "Elle téléphone souvent à sa grand-mère."
+      "Nous allons souvent à la piscine.",
+      "Il téléphone souvent à son grand-père."
     ],
     parfois: [
-      "Parfois, je fais mes devoirs dans le jardin.",
-      "Il est parfois difficile de comprendre ce texte."
+      "Parfois, je lis dans le jardin.",
+      "Il est parfois difficile de comprendre ce film."
     ],
     "avoir besoin de": [
-      "J'ai besoin de ton aide pour cet exercice.",
-      "Nous avons besoin de plus de temps."
+      "J'ai besoin de ton aide pour ce devoir.",
+      "Nous avons besoin de plus de temps pour finir."
     ],
     "avoir envie de": [
-      "J'ai envie de visiter Paris.",
-      "Elle a envie de manger quelque chose."
+      "J'ai envie de visiter Lyon.",
+      "Il a envie de manger une pizza."
     ],
     "être en train de": [
-      "Je suis en train de faire mes devoirs.",
-      "Ils sont en train de préparer le dîner."
+      "Je suis en train de ranger ma chambre.",
+      "Elles sont en train de préparer le repas."
     ],
     "parce que": [
-      "Je reste à la maison parce que je suis malade.",
-      "Elle apprend le français parce qu'elle aime cette langue."
+      "Je reste au lit parce que je suis malade.",
+      "Il apprend l'allemand parce qu'il aime cette langue."
     ],
     mais: [
-      "Il fait froid, mais le soleil brille.",
-      "Je voudrais venir, mais je n'ai pas le temps."
+      "Il fait froid, mais il y a du soleil.",
+      "Je voudrais venir, mais je dois travailler."
     ],
     donc: [
-      "Il pleut, donc nous restons à l'intérieur.",
-      "J'ai beaucoup travaillé, donc je suis fatigué."
+      "Il neige, donc nous restons à la maison.",
+      "J'ai beaucoup couru, donc je suis fatigué."
     ],
     avec: [
-      "Je vais au cinéma avec mes amis.",
-      "Elle écrit avec un stylo bleu."
+      "Je vais au parc avec mes amis.",
+      "Il écrit avec un crayon rouge."
     ],
     sans: [
-      "Il est sorti sans son manteau.",
-      "Je ne peux pas travailler sans mon ordinateur."
+      "Elle est sortie sans son écharpe.",
+      "Je ne peux pas travailler sans mes lunettes."
     ],
     chez: [
-      "Ce soir, je mange chez mes grands-parents.",
-      "Nous allons chez le médecin."
+      "Ce soir, je dîne chez mes cousins.",
+      "Nous allons chez le dentiste."
     ],
     "à côté de": [
-      "La boulangerie est à côté de la gare.",
-      "Je suis assis à côté de mon frère."
+      "La boulangerie est à côté de la poste.",
+      "Je suis assise à côté de ma sœur."
     ],
     "en face de": [
-      "Le café se trouve en face de l'école.",
-      "La pharmacie est en face de la banque."
+      "Le café se trouve en face de la mairie.",
+      "La pharmacie est en face de la boulangerie."
     ],
     "tout droit": [
-      "Continue tout droit jusqu'au carrefour.",
-      "Pour aller à la gare, allez tout droit."
+      "Continue tout droit jusqu'au rond-point.",
+      "Pour aller au musée, allez tout droit."
     ],
     "à gauche": [
-      "Tournez à gauche après le pont.",
-      "La bibliothèque est à gauche de la mairie."
+      "Tournez à gauche après l'église.",
+      "La bibliothèque est à gauche de l'école."
     ],
     "à droite": [
-      "La poste se trouve à droite.",
-      "Tournez à droite au prochain feu."
+      "La gare se trouve à droite.",
+      "Tournez à droite au prochain carrefour."
     ]
   }
 };

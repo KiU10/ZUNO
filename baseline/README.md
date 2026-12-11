@@ -46,6 +46,12 @@ inserted-in-the-middle entry still fails, because word IDs depend on position.
 node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions
 ```
 
+`--allow-reworded-examples` is for intentionally reworded example
+sentences (as in the copyright rewording). Sentence texts may then differ,
+but every word must keep as many sentences as before; vocabulary, units and
+accepted answers are still checked as usual. It can be combined with
+`--allow-additions`.
+
 ## Reproducibility
 
 The generator uses no packages or installation. It reads the pinned historical
