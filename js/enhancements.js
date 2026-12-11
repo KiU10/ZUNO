@@ -262,7 +262,7 @@ window.renderQuestion = function() {
   const example = document.getElementById('exampleSentence');
   const mascot = document.getElementById('exerciseMascot');
 
-  mascot.src = 'IMG_2558.png';
+  mascot.src = 'assets/mascot/study.png';
 
   if (mode === 'reverse') {
     const language = word.language === 'fr'
@@ -288,7 +288,7 @@ window.renderQuestion = function() {
       example.classList.add('hidden');
     }
 
-    mascot.src = 'IMG_2560.png';
+    mascot.src = 'assets/mascot/think.png';
 
   } else {
     document.getElementById('modeLabel').textContent =
@@ -313,7 +313,7 @@ window.renderQuestion = function() {
     }
 
     if (mode === 'choice') {
-      mascot.src = 'IMG_2560.png';
+      mascot.src = 'assets/mascot/think.png';
     }
   }
 

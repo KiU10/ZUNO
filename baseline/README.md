@@ -27,6 +27,9 @@ node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json -
 
 The snapshot script runs the data and logic files in the order `index.html`
 loads them and builds the same inventories as the generator.
+Files that moved since the baseline was taken are listed in
+`asset-moves.json`; the snapshot reads them from their new place and reports
+them under their baseline path, so their content is still compared.
 `--ignore-code-assets` lets `.html` and `.js` files differ from the baseline
 (they changed when the app was unpacked); vocabulary, units, examples,
 accepted answers, localStorage keys, duplicates, images and stylesheets must

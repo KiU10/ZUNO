@@ -7,29 +7,41 @@ repository, so it also works offline.
 ## Files
 
 ```text
-index.html            page markup, loads everything below in this order
-css/app.css           base styles
-games.css             arcade styles
-animations.css        animations
-css/navigation.css    sidebar, learning pages, XP page, admin page
+index.html              page markup; loads everything below in this order
+sw.js                   service worker (must stay next to index.html)
 
-data/en.js            English: general vocabulary, units, examples, accepted answers
-data/fr.js            French: general vocabulary, examples, accepted answers
-data/de.js            German example sentences (used when asking German → English)
+css/app.css             base styles
+css/games.css           arcade styles
+css/animations.css      animations
+css/navigation.css      sidebar, learning pages, XP page, admin page
 
-js/core.js            app state, progress (localStorage), lessons, stats
-js/enhancements.js    improved questions/answer checking, extra units; overrides parts of core.js
-js/speech.js          audio button (speech synthesis)
-js/navigation.js      sidebar navigation, language choice, XP page, admin
-zuno-ai.js            answer checking with synonyms, shared suggestions (Supabase)
-zuno-examples.js      example-sentence lookup and generation
-progress.js           XP, streak, lesson completion
-games.js              ZUNO Arcade
-js/offline.js         registers sw.js
-sw.js                 service worker: caches all files for offline use
+data/en.js              English: general vocabulary, units, examples, accepted answers
+data/fr.js              French: general vocabulary, examples, accepted answers
+data/de.js              German example sentences (used when asking German → English)
 
-IMG_2557.png … IMG_2562.png, app-icon.png   mascot and icon
+js/core.js              app state, progress (localStorage), lessons, stats
+js/enhancements.js      improved questions/answer checking, extra units; overrides parts of core.js
+js/speech.js            audio button (speech synthesis)
+js/navigation.js        sidebar navigation, language choice, XP page, admin
+js/actions.js           connects buttons (data-call="…") to their functions
+js/zuno-ai.js           answer checking with synonyms and typo tolerance, shared suggestions (Supabase)
+js/zuno-examples.js     example-sentence lookup and generation
+js/progress.js          XP, streak, lesson completion
+js/games.js             ZUNO Arcade
+js/offline.js           registers sw.js
+
+assets/mascot/          mascot: welcome, study, celebrate, think, sleep, thumbs-up
+assets/icons/           app icon (app-icon.png is the full-size original, not loaded)
+
+baseline/               data-integrity check (see baseline/README.md)
+docs/                   documentation
 ```
+
+Buttons in `index.html` have no `onclick`; they name their function in
+`data-call` (and an optional argument in `data-arg`), and `js/actions.js`
+calls it. New functions must be added to its allow list. This keeps all
+JavaScript in files, so the Content Security Policy in `index.html` can
+forbid inline scripts.
 
 The data files contain only data. They fill `window.ZUNO_DATA.en`,
 `.fr` and `.de` and must be loaded before `js/core.js`.

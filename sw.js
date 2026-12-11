@@ -7,15 +7,15 @@
    Neue Datei in der App? -> unten in FILES eintragen.
 ========================================= */
 
-const CACHE = "zuno-v1";
+const CACHE = "zuno-v2";
 
 const FILES = [
   "./",
   "index.html",
   "css/app.css",
+  "css/games.css",
+  "css/animations.css",
   "css/navigation.css",
-  "games.css",
-  "animations.css",
   "data/en.js",
   "data/fr.js",
   "data/de.js",
@@ -23,18 +23,20 @@ const FILES = [
   "js/enhancements.js",
   "js/speech.js",
   "js/navigation.js",
+  "js/actions.js",
+  "js/zuno-ai.js",
+  "js/zuno-examples.js",
+  "js/progress.js",
+  "js/games.js",
   "js/offline.js",
-  "zuno-ai.js",
-  "zuno-examples.js",
-  "progress.js",
-  "games.js",
-  "app-icon.png",
-  "IMG_2557.png",
-  "IMG_2558.png",
-  "IMG_2559.png",
-  "IMG_2560.png",
-  "IMG_2561.png",
-  "IMG_2562.png"
+  "assets/icons/icon-32.png",
+  "assets/icons/icon-180.png",
+  "assets/mascot/welcome.png",
+  "assets/mascot/study.png",
+  "assets/mascot/celebrate.png",
+  "assets/mascot/think.png",
+  "assets/mascot/sleep.png",
+  "assets/mascot/thumbs-up.png"
 ];
 
 self.addEventListener("install", event => {

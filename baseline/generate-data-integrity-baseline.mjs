@@ -397,7 +397,8 @@ export function buildDataInventories({
   coreExamples,
   patchSnapshot,
   examplesSnapshot,
-  aiSnapshot
+  aiSnapshot,
+  assets = inventoryAssets()
 }) {
   const general = generalEntries(coreSnapshot.languageDatabases);
   const additionalEnglish = patchSnapshot.zunoNonaVocabulary.map(entry => ({
@@ -504,7 +505,7 @@ export function buildDataInventories({
         default: null
       }
     ],
-    assets: inventoryAssets()
+    assets
   };
 
   const unitEntries = units.flatMap(unit =>
