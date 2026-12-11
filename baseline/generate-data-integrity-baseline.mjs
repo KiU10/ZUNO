@@ -6,7 +6,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "zuno-data-integrity.json");
 
 const SOURCES = {
@@ -21,7 +21,7 @@ const LOCAL_MODULES = [
   "progress.js"
 ];
 
-const ASSET_FILES = [
+export const ASSET_FILES = [
   "app-icon.png",
   "IMG_2557.png",
   "IMG_2558.png",
@@ -38,11 +38,11 @@ const ASSET_FILES = [
   "progress.js"
 ];
 
-function sha256(value) {
+export function sha256(value) {
   return crypto.createHash("sha256").update(value).digest("hex");
 }
 
-function canonical(value) {
+export function canonical(value) {
   if (Array.isArray(value)) {
     return "[" + value.map(canonical).join(",") + "]";
   }
@@ -56,11 +56,11 @@ function canonical(value) {
   return JSON.stringify(value);
 }
 
-function hashData(value) {
+export function hashData(value) {
   return sha256(canonical(value));
 }
 
-function normalizeKey(value) {
+export function normalizeKey(value) {
   return String(value ?? "")
     .toLowerCase()
     .normalize("NFC")
@@ -139,7 +139,7 @@ function createElement(id = "") {
   return element;
 }
 
-function createContext() {
+export function createContext() {
   const elements = new Map();
   const storage = new Map();
 
@@ -264,7 +264,7 @@ function createContext() {
   return { context, storage };
 }
 
-function instrumentBeforeIifeEnd(source, expression, name) {
+export function instrumentBeforeIifeEnd(source, expression, name) {
   const marker = "})();";
   const position = source.lastIndexOf(marker);
 
@@ -367,7 +367,7 @@ function findDuplicates(entries, label) {
     }));
 }
 
-function inventoryAssets() {
+export function inventoryAssets() {
   return ASSET_FILES.map(relativePath => {
     const absolutePath = path.join(ROOT, relativePath);
     const content = fs.readFileSync(absolutePath);
@@ -390,52 +390,15 @@ async function fetchText(url) {
   return response.text();
 }
 
-async function main() {
-  const [coreHtml, patchHtml] = await Promise.all([
-    fetchText(SOURCES.core),
-    fetchText(SOURCES.patch)
-  ]);
-
-  const coreScript = extractScript(coreHtml);
-  const patchScript = extractPatch(patchHtml);
-  const examplesScript = fs.readFileSync(path.join(ROOT, "zuno-examples.js"), "utf8");
-  const aiScript = fs.readFileSync(path.join(ROOT, "zuno-ai.js"), "utf8");
-  const { context } = createContext();
-  const sandbox = vm.createContext(context);
-
-  const coreWithSnapshot =
-    coreScript +
-    "\nglobalThis.__coreSnapshot={languageDatabases,unitVocabulary,exampleSentences,state};";
-
-  const patchWithSnapshot =
-    patchScript +
-    "\nglobalThis.__patchSnapshot={zunoCuratedExamples,zunoAnswerAlternatives,zunoNonaVocabulary};";
-
-  const examplesWithSnapshot = instrumentBeforeIifeEnd(
-    examplesScript,
-    "__examplesSnapshot={exampleSentences,frenchExampleSentences,germanExamples,vocabulary};",
-    "zuno-examples.js"
-  );
-
-  const aiWithSnapshot = instrumentBeforeIifeEnd(
-    aiScript,
-    "__aiSnapshot={synonymData,translationData,frenchSynonymData,frenchTranslationData};",
-    "zuno-ai.js"
-  );
-
-  new vm.Script(coreWithSnapshot, { filename: "historical-core.js" }).runInContext(sandbox);
-  const coreSnapshot = context.__coreSnapshot;
-  const coreExamples = exampleEntries(coreSnapshot.exampleSentences);
-
-  new vm.Script(patchWithSnapshot, { filename: "historical-patch.js" }).runInContext(sandbox);
-  const patchSnapshot = context.__patchSnapshot;
-
-  new vm.Script(examplesWithSnapshot, { filename: "zuno-examples.js" }).runInContext(sandbox);
-  const examplesSnapshot = context.__examplesSnapshot;
-
-  new vm.Script(aiWithSnapshot, { filename: "zuno-ai.js" }).runInContext(sandbox);
-  const aiSnapshot = context.__aiSnapshot;
-
+/* Builds the inventories from the runtime data objects. Shared with
+   snapshot-static-app.mjs, which feeds it the data of the unpacked app. */
+export function buildDataInventories({
+  coreSnapshot,
+  coreExamples,
+  patchSnapshot,
+  examplesSnapshot,
+  aiSnapshot
+}) {
   const general = generalEntries(coreSnapshot.languageDatabases);
   const additionalEnglish = patchSnapshot.zunoNonaVocabulary.map(entry => ({
     id: null,
@@ -593,6 +556,63 @@ async function main() {
     hashes
   });
 
+  return { inventories, duplicateReport, hashes };
+}
+
+async function main() {
+  const [coreHtml, patchHtml] = await Promise.all([
+    fetchText(SOURCES.core),
+    fetchText(SOURCES.patch)
+  ]);
+
+  const coreScript = extractScript(coreHtml);
+  const patchScript = extractPatch(patchHtml);
+  const examplesScript = fs.readFileSync(path.join(ROOT, "zuno-examples.js"), "utf8");
+  const aiScript = fs.readFileSync(path.join(ROOT, "zuno-ai.js"), "utf8");
+  const { context } = createContext();
+  const sandbox = vm.createContext(context);
+
+  const coreWithSnapshot =
+    coreScript +
+    "\nglobalThis.__coreSnapshot={languageDatabases,unitVocabulary,exampleSentences,state};";
+
+  const patchWithSnapshot =
+    patchScript +
+    "\nglobalThis.__patchSnapshot={zunoCuratedExamples,zunoAnswerAlternatives,zunoNonaVocabulary};";
+
+  const examplesWithSnapshot = instrumentBeforeIifeEnd(
+    examplesScript,
+    "__examplesSnapshot={exampleSentences,frenchExampleSentences,germanExamples,vocabulary};",
+    "zuno-examples.js"
+  );
+
+  const aiWithSnapshot = instrumentBeforeIifeEnd(
+    aiScript,
+    "__aiSnapshot={synonymData,translationData,frenchSynonymData,frenchTranslationData};",
+    "zuno-ai.js"
+  );
+
+  new vm.Script(coreWithSnapshot, { filename: "historical-core.js" }).runInContext(sandbox);
+  const coreSnapshot = context.__coreSnapshot;
+  const coreExamples = exampleEntries(coreSnapshot.exampleSentences);
+
+  new vm.Script(patchWithSnapshot, { filename: "historical-patch.js" }).runInContext(sandbox);
+  const patchSnapshot = context.__patchSnapshot;
+
+  new vm.Script(examplesWithSnapshot, { filename: "zuno-examples.js" }).runInContext(sandbox);
+  const examplesSnapshot = context.__examplesSnapshot;
+
+  new vm.Script(aiWithSnapshot, { filename: "zuno-ai.js" }).runInContext(sandbox);
+  const aiSnapshot = context.__aiSnapshot;
+
+  const { inventories, duplicateReport, hashes } = buildDataInventories({
+    coreSnapshot,
+    coreExamples,
+    patchSnapshot,
+    examplesSnapshot,
+    aiSnapshot
+  });
+
   const baseline = {
     schemaVersion: 1,
     sources: {
@@ -623,7 +643,9 @@ async function main() {
   console.log(`Complete baseline hash: ${hashes.complete}`);
 }
 
-main().catch(error => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

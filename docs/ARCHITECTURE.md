@@ -1,30 +1,85 @@
-# ZUNO 2.0 architecture
+# ZUNO architecture
 
-## Current static architecture
-The project is intentionally lightweight and static. This makes it easy to preview locally and keeps it compatible with GitHub Pages.
+ZUNO is a static web app (HTML, CSS, JavaScript) served by GitHub Pages.
+There is no build step and no backend; everything the app needs is in this
+repository, so it also works offline.
 
-## Core runtime structure
-- `index.html`: complete app shell, UI layout, style block, and app logic.
-- `IMG_2557.png` to `IMG_2562.png`: mascot assets used for states such as welcome, study, celebration, thinking, sleep, and positive feedback.
-- `localStorage`: stores progression metadata like XP, streak, learned items and per-language stats.
+## Files
 
-## Why this structure is safe
-- No deployment to the live `main` branch.
-- No backend service dependency.
-- The app can work as a local static preview or through a simple local HTTP server.
-- All core logic remains contained to one document, improving reliability when preserving the original project.
+```text
+index.html            page markup, loads everything below in this order
+css/app.css           base styles
+games.css             arcade styles
+animations.css        animations
+css/navigation.css    sidebar, learning pages, XP page, admin page
 
-## Data model
-- `languageDatabases` stores general vocabulary by language and level.
-- `unitVocabulary` stores unit-based phrase sets and sections.
-- `exampleSentences` gives context examples for words used in exercise screens.
-- `state` holds the active lesson, score, XP, and per-word learning progress.
+data/en.js            English: general vocabulary, units, examples, accepted answers
+data/fr.js            French: general vocabulary, examples, accepted answers
+data/de.js            German example sentences (used when asking German → English)
 
-## Progress safety design
-- Existing keys are read defensively before use.
-- Missing or malformed JSON is handled with a fallback value.
-- Learn status is merged without overwriting prior entries.
-- Completed lessons are recorded once and session counters are guarded against double-counting.
+js/core.js            app state, progress (localStorage), lessons, stats
+js/enhancements.js    improved questions/answer checking, extra units; overrides parts of core.js
+js/speech.js          audio button (speech synthesis)
+js/navigation.js      sidebar navigation, language choice, XP page, admin
+zuno-ai.js            answer checking with synonyms, shared suggestions (Supabase)
+zuno-examples.js      example-sentence lookup and generation
+progress.js           XP, streak, lesson completion
+games.js              ZUNO Arcade
+js/offline.js         registers sw.js
+sw.js                 service worker: caches all files for offline use
 
-## Recommended next step
-For a fuller modular version, we can move the vocabulary and logic into `data/` and `js/` files while keeping the same storage contract and UI structure.
+IMG_2557.png … IMG_2562.png, app-icon.png   mascot and icon
+```
+
+The data files contain only data. They fill `window.ZUNO_DATA.en`,
+`.fr` and `.de` and must be loaded before `js/core.js`.
+
+## Adding vocabulary
+
+- General vocabulary: one line per word in `general` in `data/en.js` or
+  `data/fr.js`, format `word|translation|level`.
+- A new English unit: add an entry like `unitAcrossCultures2` to
+  `data/en.js`, register it in the `Object.assign(unitVocabulary, …)` call
+  and the unit list at the end of `js/enhancements.js`.
+- Accepted alternative answers: `answerAlternatives`, `synonyms` or
+  `translations` in the language file.
+
+Word IDs are derived from the position of a word (`general-en-12`,
+`school-en-unit1-2-5`). Progress in localStorage is stored by these IDs, so
+**add new words at the end** of a list or section; inserting or removing in
+the middle shifts the IDs of the words after it.
+
+After changing data, run the data check (see `baseline/README.md`). It is
+expected to fail when vocabulary was added on purpose; then regenerate the
+baseline.
+
+## Offline
+
+`sw.js` uses "network first": online, every file is loaded fresh (new
+versions show up immediately); offline, the last loaded copy is used.
+When a new file is added to the app, add it to `FILES` in `sw.js`.
+Opening `index.html` directly from disk (file://) works too, without the
+service worker.
+
+Shared synonym suggestions (Supabase) need a connection; offline the app
+uses the built-in answer lists only.
+
+## Progress storage
+
+Progress lives in the browser's localStorage under these keys, unchanged
+since the original app: `zuno_xp`, `zuno_streak`, `zuno_learned`,
+`zuno_stats`, `zuno_sessions`, `zuno_last_lesson_day`,
+`zuno_ai_pending_synonyms_v1`, `zunoArcadeHighscores`,
+`zuno_admin_streak_snapshot_v1`. localStorage belongs to the site address
+(`https://kiu10.github.io`), so progress carries over as long as the app is
+served from there.
+
+## History
+
+Until December 2026 `index.html` was a loader: on every start it downloaded
+two old commits of itself from raw.githubusercontent.com (`3ade709`, the
+app, and `e91adbe`, a patch), changed them by text replacement and replaced
+the page with the result. That needed a connection and broke whenever the
+replaced text did not match. The app was unpacked into the files above; the
+data check in `baseline/` confirms that no vocabulary, example or accepted
+answer was lost.
