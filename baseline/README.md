@@ -35,6 +35,17 @@ them under their baseline path, so their content is still compared.
 accepted answers, localStorage keys, duplicates, images and stylesheets must
 still match exactly.
 
+`--allow-additions` is for intentional additions such as new vocabulary or
+example sentences. Everything in the baseline must still be there unchanged
+(entries with an id or key are matched by it, other lists must keep the
+baseline as their beginning). New entries, new keys and words appended at the
+end of a list are allowed and reported as a note. A removed, changed or
+inserted-in-the-middle entry still fails, because word IDs depend on position.
+
+```bash
+node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions
+```
+
 ## Reproducibility
 
 The generator uses no packages or installation. It reads the pinned historical
