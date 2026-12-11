@@ -29,12 +29,14 @@ js/zuno-examples.js     example-sentence lookup and generation
 js/progress.js          XP, streak, lesson completion
 js/games.js             ZUNO Arcade
 js/offline.js           registers sw.js
+js/version.js           version shown in the footer (placeholder; written on deploy)
 
 assets/mascot/          mascot: welcome, study, celebrate, think, sleep, thumbs-up
 assets/icons/           app icon (app-icon.png is the full-size original, not loaded)
 
 baseline/               data-integrity check (see baseline/README.md)
-docs/                   documentation
+docs/                   documentation; docs/prompts/ has the prompt for reading vocabulary from book photos
+.github/                deploy workflow and its scripts
 ```
 
 Buttons in `index.html` have no `onclick`; they name their function in
@@ -55,6 +57,13 @@ The data files contain only data. They fill `window.ZUNO_DATA.en`,
   and the unit list at the end of `js/enhancements.js`.
 - Accepted alternative answers: `answerAlternatives`, `synonyms` or
   `translations` in the language file.
+- French textbook vocabulary: read the pages with the prompt in
+  `docs/prompts/franzoesisch-vokabeln-ocr.md`; the resulting JSON is then
+  imported into `data/fr.js`.
+
+Known gap: `examples` in `data/de.js` (German example sentences from the old
+patch) are not shown anywhere; the app only uses `extraExamples`. They are
+kept so no data is lost.
 
 Word IDs are derived from the position of a word (`general-en-12`,
 `school-en-unit1-2-5`). Progress in localStorage is stored by these IDs, so
@@ -64,6 +73,23 @@ the middle shifts the IDs of the words after it.
 After changing data, run the data check (see `baseline/README.md`). It is
 expected to fail when vocabulary was added on purpose; then regenerate the
 baseline.
+
+## Publishing and version
+
+`.github/workflows/pages.yml` publishes the app on every push to `main`
+(GitHub Pages source: "GitHub Actions"). It
+
+1. checks the files (`.github/scripts/check-site.mjs`): all scripts parse,
+   every loaded file exists and is in the offline list of `sw.js`,
+2. copies `index.html`, `sw.js`, `css/`, `data/`, `js/` and `assets/`
+   (without the full-size icon) into the site,
+3. writes the build number, date and commit into `js/version.js` and a
+   per-version cache name into `sw.js`
+   (`.github/scripts/write-version.mjs`).
+
+The footer then shows e.g. `ZUNO · Version 42 · 11.12.2026 · abc1234`;
+a local copy shows `ZUNO · Entwicklungsversion`. The version number is the
+workflow's run number and counts up with every deploy. Forks do not deploy.
 
 ## Offline
 
