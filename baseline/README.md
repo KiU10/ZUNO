@@ -52,6 +52,16 @@ but every word must keep as many sentences as before; vocabulary, units and
 accepted answers are still checked as usual. It can be combined with
 `--allow-additions`.
 
+`--allow-renamed-titles` is for the neutral unit and section titles that
+replaced the textbook's chapter titles. Titles may then differ; unit keys,
+sections and words are still checked as usual.
+
+Current state of the app:
+
+```bash
+node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions --allow-reworded-examples --allow-renamed-titles
+```
+
 ## Reproducibility
 
 The generator uses no packages or installation. It reads the pinned historical

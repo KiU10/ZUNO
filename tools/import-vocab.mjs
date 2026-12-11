@@ -16,10 +16,15 @@
     formuliert sind ("pruefung" enthält "selbst formuliert"). Sätze aus dem
     Buch bleiben draußen, weil das Repo öffentlich ist.
   - Einträge mit "unsicher": true werden nicht übernommen, sondern gemeldet.
+  - Die Kapitel- und Abschnittstitel des Buchs werden nicht übernommen.
+    Neue Units heißen "Unité N", Abschnitte bekommen einen neutralen Namen
+    aus ihrem Key (z. B. "Wiederholung", "Atelier A", "Überblick"). Ein
+    eigenes kurzes Thema kann man danach in data/fr-units.js ergänzen
+    (z. B. "Unité 3 · Paris").
 
   Danach prüfen:
     node baseline/snapshot-static-app.mjs /tmp/zuno-candidate.json
-    node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions
+    node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions --allow-reworded-examples --allow-renamed-titles
 */
 
 import fs from "node:fs";
@@ -61,6 +66,21 @@ const clean = value => String(value ?? "")
   .replace(/\s+/g, " ")
   .trim();
 
+/* Neutrale Titel statt der Überschriften aus dem Buch */
+function unitTitle(key) {
+  const number = key.match(/\d+/);
+  return number ? `Unité ${Number(number[0])}` : "Unité";
+}
+
+function sectionTitle(key, index) {
+  if (/^rappel/i.test(key)) return "Wiederholung";
+  const atelier = key.match(/^atelier(\w+)$/i);
+  if (atelier) return `Atelier ${atelier[1].toUpperCase()}`;
+  if (/^dico/i.test(key)) return "Extra";
+  if (/^blick/i.test(key)) return "Überblick";
+  return `Abschnitt ${index + 1}`;
+}
+
 const isOwnSentence = entry =>
   /selbst formuliert/i.test(String(entry.pruefung || ""));
 
@@ -72,13 +92,17 @@ for (const unit of data.units) {
     throw new Error(`Ungültiger Unit-Key: ${unit.key}`);
   }
 
-  const targetUnit = units[unit.key] ||= { title: clean(unit.titel), sections: [] };
+  const targetUnit = units[unit.key] ||= { title: unitTitle(unit.key), sections: [] };
 
   for (const section of unit.abschnitte) {
     let targetSection = targetUnit.sections.find(item => item.key === section.key);
 
     if (!targetSection) {
-      targetSection = { key: section.key, title: clean(section.titel), words: [] };
+      targetSection = {
+        key: section.key,
+        title: sectionTitle(section.key, targetUnit.sections.length),
+        words: []
+      };
       targetUnit.sections.push(targetSection);
     }
 

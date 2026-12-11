@@ -151,6 +151,15 @@ function isRewordable(where) {
     (/\.sentences\[\d+\]$/.test(where) || /\.text$/.test(where));
 }
 
+/* With --allow-renamed-titles, unit and section titles may differ (they were
+   replaced by neutral titles on purpose); keys, sections and words may not. */
+let renamedTitles = false;
+let renamedCount = 0;
+
+function isRenamable(where) {
+  return renamedTitles && where.startsWith("units") && /\.title$/.test(where);
+}
+
 function missingParts(expected, actual, where, out) {
   if (out.length >= 20) return out;
 
@@ -200,6 +209,11 @@ function missingParts(expected, actual, where, out) {
       return out;
     }
 
+    if (isRenamable(where) && typeof expected === "string" && typeof actual === "string" && actual.trim()) {
+      renamedCount += 1;
+      return out;
+    }
+
     out.push(where + ": changed " + JSON.stringify(expected) + " -> " + JSON.stringify(actual));
   }
 
@@ -227,14 +241,21 @@ function compareInventory(baseline, candidate, ignoreCodeAssets, allowAdditions)
       continue;
     }
 
-    if (allowAdditions || (rewordedExamples && category === "examples")) {
+    if (allowAdditions ||
+        (rewordedExamples && category === "examples") ||
+        (renamedTitles && category === "units")) {
       const before = rewordedCount;
+      const renamedBefore = renamedCount;
       const missing = missingParts(expected, actual, category, []);
 
       missing.forEach(item => fail(item));
 
       if (rewordedCount > before) {
         console.log(`Note: ${category}: ${rewordedCount - before} sentences reworded (allowed).`);
+      }
+
+      if (renamedCount > renamedBefore) {
+        console.log(`Note: ${category}: ${renamedCount - renamedBefore} titles renamed (allowed).`);
       }
 
       if (!missing.length && allowAdditions && JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -280,6 +301,7 @@ if (!candidate) {
 }
 
 rewordedExamples = args.includes("--allow-reworded-examples");
+renamedTitles = args.includes("--allow-renamed-titles");
 
 compareInventory(
   baseline,

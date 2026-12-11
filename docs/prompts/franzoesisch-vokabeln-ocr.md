@@ -22,8 +22,8 @@ Arbeite in drei Schritten.
 SCHRITT 1 – ABSCHREIBEN (OCR)
 - Schreibe jede Vokabel genau so ab, wie sie im Buch steht, in der
   Reihenfolge des Buchs (Seite für Seite, Spalte für Spalte).
-- Übernimm die Abschnittsüberschriften (z. B. „Tu te rappelles?“,
-  „Atelier A“ … „Atelier D“, „Mon dico personnel“) und die Seitenzahlen.
+- Übernimm die Gliederung in Abschnitte und die Seitenzahlen. Die
+  Überschriften selbst werden nicht gebraucht.
 - Ein Eintrag = ein französischer Ausdruck mit seiner deutschen Bedeutung.
   Zeilenumbrüche innerhalb eines Eintrags gehören zusammen.
 - Lass nichts weg, auch keine kurzen Wörter, Wendungen oder Eigennamen.
@@ -59,11 +59,11 @@ Gib genau EINEN JSON-Codeblock in diesem Format aus:
   "units": [
     {
       "key": "unite1",
-      "titel": "Unité 1 · De l'ouest à l'est dans le Grand Est",
+      "titel": "Unité 1",
       "abschnitte": [
         {
           "key": "rappelles",
-          "titel": "Tu te rappelles?",
+          "titel": "Wiederholung",
           "seiten": "180–181",
           "woerter": [
             {
@@ -83,10 +83,12 @@ Gib genau EINEN JSON-Codeblock in diesem Format aus:
 
 Regeln für die Felder:
 - "key" der Unité: unite1, unite2, … (Nummer aus dem Buch).
-- "key" der Abschnitte: rappelles („Tu te rappelles?“), atelierA,
-  atelierB, atelierC, atelierD, dico („Mon dico personnel“). Gibt es
-  andere Abschnitte, bilde einen kurzen Schlüssel ohne Leer- und
-  Sonderzeichen und erwähne das unten.
+- "key" der Abschnitte: rappelles (Wiederholung am Anfang der Unité),
+  atelierA, atelierB, atelierC, atelierD (die Übungsbereiche A–D), dico
+  (Zusatzwortschatz am Ende). Gibt es andere Abschnitte, bilde einen
+  kurzen Schlüssel ohne Leer- und Sonderzeichen und erwähne das unten.
+- "titel": nur ein neutraler Name wie „Unité 3“ oder „Atelier B“, nicht
+  die Kapitelüberschrift des Buchs. Die App vergibt eigene Titel.
 - "fr": der französische Ausdruck mit Artikel, wie im Buch.
 - "de": die deutsche Bedeutung. Mehrere Bedeutungen mit "; " trennen
   (Semikolon und Leerzeichen). Klammern und Abkürzungen (jdn., etw.,
@@ -128,7 +130,12 @@ Nach dem JSON-Block, außerhalb davon, kurz auf Deutsch:
    - Wörter, die schon da sind (gleiches Französisch und Deutsch), werden
      übersprungen. Ein erneuter Import derselben Datei ist harmlos.
    - **Unsichere Einträge** meldet der Import am Ende, statt sie zu übernehmen.
-   - Hinweise (`"hinweis"`) und Seitenzahlen werden nicht übernommen.
+   - Hinweise (`"hinweis"`), Seitenzahlen und Titel werden nicht übernommen.
+     Neue Units heißen „Unité N“, Abschnitte z. B. „Wiederholung“,
+     „Atelier A“, „Überblick“. Ein eigenes kurzes Thema (nicht die
+     Kapitelüberschrift des Buchs) kann man danach in `data/fr-units.js`
+     ergänzen, z. B. „Unité 3 · Paris“. Titel ändern ist erlaubt, die
+     Reihenfolge der Wörter nicht.
    - Der Prompt liefert keine Beispielsätze. Eigene Sätze für die neuen
      Wörter kann Claude in der Code-Session schreiben („Schreib eigene
      Beispielsätze für die neuen Wörter“). Enthält eine ältere JSON-Datei
@@ -141,7 +148,7 @@ Nach dem JSON-Block, außerhalb davon, kurz auf Deutsch:
    ```
 
    ```bash
-   node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions
+   node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions --allow-reworded-examples --allow-renamed-titles
    ```
 
    Erwartet: `PASS` und „units has additions (allowed)“.
