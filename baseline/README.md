@@ -1,99 +1,76 @@
-# ZUNO data-integrity baseline
+# ZUNO data check
 
-This directory contains the read-only data-preservation baseline for the ZUNO3
-architecture migration.
+Makes sure that no vocabulary, example sentence, accepted answer or
+progress key gets lost when the app is changed.
 
 ## Files
 
-- `generate-data-integrity-baseline.mjs` recreates the baseline from the two
-  pinned historical HTML commits and the local modules of commit `01f1e70`.
-- `zuno-data-integrity.json` contains the exact inventories, source hashes,
-  category hashes, complete hash, and duplicate/inconsistency report.
-- `snapshot-static-app.mjs` builds a candidate snapshot from the unpacked,
-  static app (`data/`, `js/`, root modules), offline.
-- `validate-data-integrity.mjs` verifies the baseline and can compare a future
-  candidate snapshot with:
+- `zuno-data-integrity.json` – the reference: inventories of all learning
+  data, localStorage keys and images, with hashes and a duplicate report.
+- `snapshot-static-app.mjs` – takes a snapshot of the current app in the
+  same format (runs `data/` and `js/` in the order `index.html` loads them,
+  offline, no packages needed).
+- `validate-data-integrity.mjs` – checks the reference and compares a
+  snapshot with it.
+- `inventory.mjs` – shared helpers (DOM stub, building the inventories).
 
-  ```text
-  node baseline/validate-data-integrity.mjs --candidate path/to/candidate.json
-  ```
+## Checking a change
 
-## Checking the static app
-
-```text
+```bash
 node baseline/snapshot-static-app.mjs /tmp/zuno-candidate.json
-node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets
 ```
 
-The snapshot script runs the data and logic files in the order `index.html`
-loads them and builds the same inventories as the generator.
-Files that moved since the baseline was taken are listed in
-`asset-moves.json`; the snapshot reads them from their new place and reports
-them under their baseline path, so their content is still compared.
-`--ignore-code-assets` lets `.html` and `.js` files differ from the baseline
-(they changed when the app was unpacked); vocabulary, units, examples,
-accepted answers, localStorage keys, duplicates, images and stylesheets must
-still match exactly.
+```bash
+node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --allow-additions
+```
 
-`--allow-additions` is for intentional additions such as new vocabulary or
-example sentences. Everything in the baseline must still be there unchanged
-(entries with an id or key are matched by it, other lists must keep the
-baseline as their beginning). New entries, new keys and words appended at the
-end of a list are allowed and reported as a note. A removed, changed or
+Without flags everything must match exactly. `--allow-additions` is for new
+vocabulary or example sentences: everything in the reference must still be
+there unchanged (entries with an id or key are matched by it, other lists
+must keep the reference as their beginning). New entries and words appended
+at the end of a list pass and are reported as a note. A removed, changed or
 inserted-in-the-middle entry still fails, because word IDs depend on position.
 
-```bash
-node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions
-```
+For deliberate bigger changes there are two more flags:
 
-`--allow-reworded-examples` is for intentionally reworded example
-sentences (as in the copyright rewording). Sentence texts may then differ,
-but every word must keep as many sentences as before; vocabulary, units and
-accepted answers are still checked as usual. It can be combined with
-`--allow-additions`.
+- `--allow-reworded-examples`: sentence texts may differ, but every word
+  must keep as many sentences as before.
+- `--allow-renamed-titles`: unit and section titles may differ; keys,
+  sections and words may not.
 
-## Reproducibility
+## Accepting a change as the new reference
 
-The generator uses no packages or installation. It reads the pinned historical
-commits over HTTPS and executes them with a minimal DOM/storage stub so that
-the actual data objects, IDs, and runtime transformations are captured.
-The local modules and assets (`zuno-ai.js`, `zuno-examples.js`, images, …)
-are also read from a pinned commit (`01f1e70`, where the baseline was
-created), not from the working tree: they have since moved and changed.
-Running it rewrites `zuno-data-integrity.json` byte-identically:
+Only after an intended change has passed the check (with the flags above):
 
 ```bash
-node baseline/generate-data-integrity-baseline.mjs
-git diff --stat baseline/zuno-data-integrity.json   # no output = identical
+node baseline/snapshot-static-app.mjs baseline/zuno-data-integrity.json
 ```
 
-The candidate snapshot must use the same `schemaVersion` and `inventories`
-structure as `zuno-data-integrity.json`. It should contain exact migrated data,
-not normalized or rewritten values.
+Then commit the new reference together with the change.
+
+## History
+
+The first reference (December 2026) was built from the app as it was then
+loaded at runtime from two old commits (`3ade709` and `e91adbe`), to prove
+that unpacking the app lost nothing. After the example sentences were
+reworded and the textbook's chapter titles replaced by neutral ones, both
+checked against that first reference, the reference was renewed from the
+current app (complete hash
+`018b1d3c4aec57ab8620ef95e00e937daa8aae7e4bece7f667b41428f9571da7`).
+The first reference is still in the git history.
 
 ## Scope
 
-The baseline includes:
+- General English (100 entries) and French (76) vocabulary with IDs.
+- Textbook units, sections, word IDs and order: 5 English units
+  (300 words) and the French unités from `data/fr-units.js`.
+- English, French and German example sentences (German with highlight).
+- Accepted alternative answers (English, German, French).
+- localStorage key names, types and defaults. Every key in the reference
+  must still be used by the app, and the app may not use unknown keys.
+- Images under `assets/` (byte count and SHA-256).
+- Duplicate report. Eight English words appear in two units on purpose
+  (e.g. `to succeed (in)`, `the outback`, `ancestor`).
 
-- General English and French vocabulary, with IDs and normalized keys.
-- Additional English vocabulary from the historical patch.
-- Textbook units, sections, entry IDs, and ordering. The snapshot also
-  lists the French unités from `data/fr-units.js` (added after the baseline,
-  so they count as additions and are protected from then on).
-- Core, patched, and runtime example sentences.
-- German example text/highlight pairs.
-- Legacy, English, German, and French accepted-answer alternatives.
-- LocalStorage key names, expected storage types, parsed types, and defaults.
-- Referenced local assets with byte counts and SHA-256 hashes.
-- Duplicate and inconsistency reports. Eight English textbook entries appear
-  in two units on purpose (e.g. `to succeed (in)`, `the outback`, `ancestor`);
-  they are kept as they are in the book.
-
-At creation the baseline held 100 English and 76 French general words and
-300 English textbook entries in 5 units; complete hash
-`f6595fe2ce8d14a91a2d8d40035102670cb848720b888701920aab6ab55a7213`.
-
-The baseline does not include user-specific LocalStorage values, because those
-vary by browser and are not repository data. It also does not include remotely
-approved Supabase suggestions, because those values are dynamic and not
-available as a deterministic source artifact.
+Not included: values stored in a browser (they differ per user) and the
+shared Supabase suggestions (they change at runtime).

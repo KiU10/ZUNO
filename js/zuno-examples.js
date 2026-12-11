@@ -137,11 +137,6 @@
     });
   }
 
-  /* Additional English vocabulary */
-  if (typeof zunoNonaVocabulary !== "undefined") {
-    zunoNonaVocabulary.forEach(entry => registerPair("en", entry));
-  }
-
   /* French school units (data/fr-units.js) */
   Object.values(window.ZUNO_DATA.fr.units || {}).forEach(unit => {
     (unit.sections || []).forEach(section => {

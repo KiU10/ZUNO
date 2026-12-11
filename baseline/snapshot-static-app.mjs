@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 
 /*
-  Builds a candidate snapshot from the unpacked, static ZUNO app (data/,
-  js/ and the root modules) in the same format as zuno-data-integrity.json.
+  Takes a snapshot of the app's data (vocabulary, units, examples, accepted
+  answers, localStorage keys, images) in the format of
+  zuno-data-integrity.json.
 
   The data and logic files are executed in the same order as index.html
-  loads them, with the same DOM/storage stub the baseline generator uses.
-  Nothing is fetched.
+  loads them, with a minimal DOM/storage stub. Nothing is fetched.
 
-    node baseline/snapshot-static-app.mjs [output.json]
-    node baseline/validate-data-integrity.mjs --candidate output.json --ignore-code-assets
+    node baseline/snapshot-static-app.mjs /tmp/zuno-candidate.json
+    node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --allow-additions
+
+  Writing the snapshot to baseline/zuno-data-integrity.json makes the
+  current state the new reference (only after an intended change).
 */
 
 import fs from "node:fs";
@@ -17,13 +20,13 @@ import path from "node:path";
 import vm from "node:vm";
 
 import {
-  ASSET_FILES,
   ROOT,
   buildDataInventories,
   createContext,
+  exampleEntries,
   instrumentBeforeIifeEnd,
   sha256
-} from "./generate-data-integrity-baseline.mjs";
+} from "./inventory.mjs";
 
 const output = path.resolve(process.argv[2] || "zuno-candidate.json");
 const read = relativePath => fs.readFileSync(path.join(ROOT, relativePath), "utf8");
@@ -34,11 +37,23 @@ const scriptOrder = [...read("index.html").matchAll(/<script src="([^"]+)"><\/sc
 
 const snapshotAfter = {
   "js/core.js":
-    "\nglobalThis.__coreSnapshot={languageDatabases,unitVocabulary,exampleSentences,state};" +
-    "\nglobalThis.__coreExamplesAtLoad=JSON.parse(JSON.stringify(exampleSentences));",
-  "js/enhancements.js":
-    "\nglobalThis.__patchSnapshot={zunoCuratedExamples,zunoAnswerAlternatives,zunoNonaVocabulary};"
+    "\nglobalThis.__coreSnapshot={languageDatabases,unitVocabulary,exampleSentences,state};"
 };
+
+/* Data that was once added by a separate patch and is still listed as its
+   own source: curated examples, accepted alternatives, and the words
+   appended to the last section of unit1 (after its first 7 words). */
+const APPENDED_AFTER = 7;
+
+function patchSnapshotFrom(en) {
+  const sections = en.units.unit1.sections;
+
+  return {
+    curatedExamples: en.curatedExamples,
+    answerAlternatives: en.answerAlternatives,
+    appendedWords: sections[sections.length - 1].words.slice(APPENDED_AFTER)
+  };
+}
 
 const snapshotInsideIife = {
   "js/zuno-ai.js":
@@ -74,20 +89,28 @@ for (const file of scriptOrder) {
   new vm.Script(source, { filename: file }).runInContext(sandbox);
 }
 
-for (const name of ["__coreSnapshot", "__patchSnapshot", "__aiSnapshot", "__examplesSnapshot"]) {
+context.__patchSnapshot = patchSnapshotFrom(context.window.ZUNO_DATA.en);
+
+for (const name of ["__coreSnapshot", "__aiSnapshot", "__examplesSnapshot"]) {
   if (!context[name]) {
     throw new Error(`Snapshot ${name} missing – is the script still loaded by index.html?`);
   }
 }
 
-/* Assets under their baseline path; moved files are read from their new place. */
-const { moves } = JSON.parse(read("baseline/asset-moves.json"));
+/* Images: every file under assets/ must stay byte for byte the same. */
+function listFiles(directory) {
+  return fs.readdirSync(path.join(ROOT, directory), { withFileTypes: true })
+    .flatMap(entry => entry.isDirectory()
+      ? listFiles(path.join(directory, entry.name))
+      : [path.join(directory, entry.name).split(path.sep).join("/")])
+    .sort();
+}
 
-const assets = ASSET_FILES.map(baselinePath => {
-  const content = fs.readFileSync(path.join(ROOT, moves[baselinePath] || baselinePath));
+const assets = listFiles("assets").map(relativePath => {
+  const content = fs.readFileSync(path.join(ROOT, relativePath));
 
   return {
-    path: baselinePath,
+    path: relativePath,
     bytes: content.length,
     sha256: sha256(content)
   };
@@ -95,26 +118,13 @@ const assets = ASSET_FILES.map(baselinePath => {
 
 const { inventories, duplicateReport, hashes } = buildDataInventories({
   coreSnapshot: context.__coreSnapshot,
-  coreExamples: exampleEntriesFrom(context.__coreExamplesAtLoad),
+  coreExamples: exampleEntries(context.window.ZUNO_DATA.en.examples),
   patchSnapshot: context.__patchSnapshot,
   examplesSnapshot: context.__examplesSnapshot,
   aiSnapshot: context.__aiSnapshot,
   assets,
   frenchUnits: context.window.ZUNO_DATA.fr.units || {}
 });
-
-function exampleEntriesFrom(map) {
-  /* identical to exampleEntries() in the generator */
-  const normalizeKey = value => String(value ?? "")
-    .toLowerCase().normalize("NFC").trim()
-    .replace(/[’‘]/g, "'").replace(/\s+/g, " ");
-
-  return Object.entries(map).map(([key, sentences]) => ({
-    key,
-    normalizedKey: normalizeKey(key),
-    sentences: [...sentences]
-  })).sort((left, right) => left.normalizedKey.localeCompare(right.normalizedKey));
-}
 
 /* LocalStorage keys: every key the baseline lists must still be used by
    the app, and the app must not use keys the baseline does not know. */

@@ -10,11 +10,11 @@
 
 window.ZUNO_DATA.fr.units = {
   unite1: {
-    title: "Unité 1 · De l'ouest à l'est dans le Grand Est",
+    title: "Unité 1 · Grand Est",
     sections: [
       {
         key: "rappelles",
-        title: "Tu te rappelles?",
+        title: "Wiederholung",
         words: [
           ["la rentrée", "der Schul(jahres)beginn", "La rentrée est début septembre.", "Der Schuljahresbeginn ist Anfang September."],
           ["un voyage", "eine Reise", "Cet été, on fait un voyage dans le Grand Est.", "Diesen Sommer machen wir eine Reise in den Grand Est."],
@@ -138,7 +138,7 @@ window.ZUNO_DATA.fr.units = {
       },
       {
         key: "dico",
-        title: "Mon dico personnel · Organiser un jeu de piste",
+        title: "Extra · Schnitzeljagd",
         words: [
           ["un questionnaire", "ein Fragebogen", "Chaque groupe reçoit un questionnaire.", "Jede Gruppe bekommt einen Fragebogen."],
           ["remplir qc", "etw. ausfüllen", "Remplissez le questionnaire pendant la visite.", "Füllt den Fragebogen während der Besichtigung aus."],
@@ -164,11 +164,11 @@ window.ZUNO_DATA.fr.units = {
     ]
   },
   unite2: {
-    title: "Unité 2 · France – Allemagne: quelle histoire!",
+    title: "Unité 2 · Deutschland und Frankreich",
     sections: [
       {
         key: "rappelles",
-        title: "Tu te rappelles?",
+        title: "Wiederholung",
         words: [
           ["une chaîne de télévision", "ein Fernsehsender", "Arte est une chaîne de télévision franco-allemande depuis 1992.", "Arte ist seit 1992 ein deutsch-französischer Fernsehsender."],
           ["une émission", "eine Sendung", "Cette émission parle de la vie en Europe.", "Diese Sendung handelt vom Leben in Europa."],
@@ -311,7 +311,7 @@ window.ZUNO_DATA.fr.units = {
       },
       {
         key: "blickStatistik",
-        title: "Auf einen Blick · Parler d'une statistique",
+        title: "Überblick · Statistik",
         words: [
           ["un diagramme en bâtons", "ein Balkendiagramm", "Ce diagramme en bâtons montre les loisirs préférés des jeunes.", "Dieses Balkendiagramm zeigt die Lieblingshobbys der Jugendlichen."],
           ["un diagramme en colonnes", "ein Säulendiagramm", "Le diagramme en colonnes compare les trois pays.", "Das Säulendiagramm vergleicht die drei Länder."],
@@ -348,7 +348,7 @@ window.ZUNO_DATA.fr.units = {
       },
       {
         key: "blickRelations",
-        title: "Auf einen Blick · Les relations franco-allemandes",
+        title: "Überblick · Deutsch-französische Beziehungen",
         words: [
           ["les étapes d'une histoire commune", "die Etappen einer gemeinsamen Geschichte", "L'exposition montre les étapes d'une histoire commune.", "Die Ausstellung zeigt die Etappen einer gemeinsamen Geschichte."],
           ["traverser une période difficile", "eine schwierige Zeit durchmachen", "Pendant la crise, le pays a traversé une période difficile.", "In der Krise hat das Land eine schwierige Zeit durchgemacht."],

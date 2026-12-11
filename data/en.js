@@ -91,8 +91,8 @@ wonderful|wunderbar|B1`,
   /* Schulbuch-Units (Grundbestand). Weitere Units und Nachträge stehen weiter unten. */
   units: {
     acrossCultures: {
-      title: "Across cultures 1: The world speaks English",
-      sections: [{ title: "The world speaks English", words: [
+      title: "Kultur 1 · Englisch in der Welt",
+      sections: [{ title: "Wortschatz", words: [
         ["the English-speaking world", "die englischsprachige Welt"],
         ["English-speaking", "englischsprachig"],
         ["to communicate", "kommunizieren"],
@@ -145,9 +145,9 @@ wonderful|wunderbar|B1`,
       ]}]
     },
     unit1: {
-      title: "Unit 1: G'day Australia!",
+      title: "Unit 1 · Australien",
       sections: [
-        { title: "Check-in", words: [
+        { title: "Einstieg", words: [
           ["G'day!", "Guten Tag; Hallo; Hi"],
           ["Australia", "Australien"],
           ["Australian", "Australier/-in; australisch"],
@@ -159,7 +159,7 @@ wonderful|wunderbar|B1`,
           ["Aboriginal", "Aborigine; Ureinwohner/-in"],
           ["Aboriginal people", "die australischen Ureinwohner"]
         ]},
-        { title: "Station 1: Just me and my backpack", words: [
+        { title: "Station 1", words: [
           ["seashell", "Muschel"],
           ["the day after tomorrow", "übermorgen"],
           ["to overhear", "zufällig mithören"],
@@ -187,7 +187,7 @@ wonderful|wunderbar|B1`,
           ["way back", "vor langer Zeit; damals"],
           ["plain", "Ebene"]
         ]},
-        { title: "Station 2: When did your folks get here?", words: [
+        { title: "Station 2", words: [
           ["folks", "Eltern; Leute"],
           ["to apply (for)", "sich bewerben (um); beantragen"],
           ["application", "Bewerbung; Antrag"],
@@ -208,7 +208,7 @@ wonderful|wunderbar|B1`,
           ["background", "Hintergrund; Herkunft"],
           ["ancestor", "Vorfahr/-in"]
         ]},
-        { title: "Station 3: The land owns us", words: [
+        { title: "Station 3", words: [
           ["land", "Land"],
           ["ownership", "Besitz; Eigentum"],
           ["to own", "besitzen"],
@@ -230,7 +230,7 @@ wonderful|wunderbar|B1`,
           ["nature", "Natur"],
           ["history", "Geschichte"]
         ]},
-        { title: "Skills: How to give a group presentation", words: [
+        { title: "Methoden", words: [
           ["Californian", "kalifornisch; Kalifornier/-in"],
           ["smooth", "glatt; weich; geschmeidig"],
           ["transition", "Übergang"],
@@ -250,22 +250,201 @@ wonderful|wunderbar|B1`,
           ["to summarize", "zusammenfassen"],
           ["to make eye contact", "Blickkontakt herstellen"]
         ]},
-        { title: "Unit task: Who are the Aussies? A group presentation", words: [
+        { title: "Aufgabe", words: [
           ["responsible", "verantwortlich; verantwortungsvoll"],
           ["recent", "kürzlich; neueste/-r/-s; letzte/-r/-s"],
           ["overview", "Überblick"],
           ["to enable sb to do sth", "jmdm. ermöglichen, etw. zu tun"]
         ]},
-        { title: "Story: Nona and me", words: [
+        { title: "Geschichte", words: [
           ["determined", "(fest) entschlossen; entschieden; zielstrebig"],
           ["upright", "aufrecht"],
           ["walk", "Gang"],
           ["Miss", "Fräulein (Anrede)"],
           ["desperate", "verzweifelt; hoffnungslos; ausweglos"],
           ["to glow", "leuchten; glühen"],
-          ["to sigh", "seufzen"]
+          ["to sigh", "seufzen"],
+          /* Nachtrag: hinten angehängt, damit die Wort-IDs gleich bleiben */
+          ["primary school","Grundschule"],
+          ["turtle","Schildkröte"],
+          ["to catch sb (+ -ing)","jmdn. erwischen/ertappen, wie ..."],
+          ["previous","früher; vorherig; vorhergehend"],
+          ["to frown","die Stirn runzeln"],
+          ["to cling (to sb/sth)","sich an jmdm./etw. festhalten; festklammern"],
+          ["confusion","Verwirrung"],
+          ["bubble","Blase"],
+          ["ceiling","Zimmerdecke; Decke"],
+          ["fan","Ventilator"],
+          ["to sink","sinken"],
+          ["armchair","Sessel"],
+          ["feature","Gesichtszug"],
+          ["darling","Liebling"],
+          ["guilty","schuldig"],
+          ["to pop home","schnell zu Hause vorbeigehen"],
+          ["art print","Kunstdruck"],
+          ["shut","zu; geschlossen"],
+          ["grateful","dankbar"],
+          ["to dare","wagen"],
+          ["to keep in mind","beachten; im Gedächtnis behalten"]
         ]}
       ]
+    },
+    focusAotearoa: {
+      title: "Fokus 1 · Neuseeland",
+      sections: [{
+        title: "Wortschatz",
+        words: [
+          ["to emigrate","emigrieren; auswandern"],
+          ["Maori","Māori; Angehörige des indigenen Volkes Neuseelands"],
+          ["kiwi","Kiwi (flugunfähiger Vogel); Kiwi (Frucht)"],
+          ["to breed","züchten"],
+          ["wool","Wolle"],
+          ["to limit (to)","limitieren auf; begrenzen auf; beschränken auf"],
+          ["boost","Auftrieb"],
+          ["dairy","Molkerei; Milchprodukte"],
+          ["Kiwi (infml)","Neuseeländer/-in (umgangssprachlich)"],
+          ["passion","Passion; Leidenschaft"],
+          ["gradual","allmählich"],
+          ["distant","entfernt; distanziert"],
+          ["i.e.","das heißt (d. h.)"],
+          ["temperate","gemäßigt"],
+          ["to separate","(sich) trennen"],
+          ["predator","Raubtier"],
+          ["parrot","Papagei"],
+          ["wealthy","wohlhabend; reich"],
+          ["to profit","profitieren"],
+          ["to export","exportieren; ausführen"],
+          ["profitable","profitabel; gewinnbringend"],
+          ["agriculture","Landwirtschaft"],
+          ["share","Anteil"],
+          ["machinery","Maschinen"],
+          ["proportion","Anteil; Verhältnis"],
+          ["renewable","erneuerbar; verlängerbar"],
+          ["governor-general","Generalgouverneur"],
+          ["ethnicity","ethnische Zugehörigkeit; Volkszugehörigkeit"],
+          ["geographic","geografisch"],
+          ["one-sided","einseitig"],
+          ["nun","Nonne"],
+          ["host","Gastgeber/-in; Talkmaster/-in"],
+          ["regional","regional"],
+          ["screen","Bildschirm"],
+          ["heritage","Erbe"],
+          ["indeed","in der Tat; tatsächlich; allerdings"],
+          ["generic term","Oberbegriff"],
+          ["to mourn","trauern"],
+          ["funeral","Beerdigung; Begräbnis"],
+          ["to indicate","anzeigen; angeben"],
+          ["ideal","Ideal"],
+          ["to incorporate","berücksichtigen; integrieren"],
+          ["needle","Nadel"],
+          ["ink","Tinte"],
+          ["unlike","anders als; im Gegensatz zu"],
+          ["gap year","ein Jahr Auszeit zwischen Schule und Ausbildung/Studium"],
+          ["mainstream","Masse; Durchschnitt; Massen-; Durchschnitts-"],
+          ["nowadays","heutzutage"],
+          ["to release","herausbringen; veröffentlichen"],
+          ["to condemn","verurteilen; missbilligen"],
+          ["point","Argument; Standpunkt"],
+          ["bone","Knochen"]
+        ]
+      }]
+    },
+    textSmart1: {
+      title: "Textarbeit 1 · Textanalyse",
+      sections: [
+        {
+          title: "Station 1 · Sachtext",
+          words: [
+            ["fairy tale","Märchen"],
+            ["entire","gesamt; ganz; komplett"],
+            ["to dress up","sich verkleiden; sich herausputzen; sich feinmachen"],
+            ["amount (of)","Menge"],
+            ["Japanese","japanisch; Japanisch; Japaner/-in"],
+            ["to strive (for/to)","(an)streben; sich bemühen (um)"],
+            ["effort","Bemühung; Mühe"],
+            ["to defend","verteidigen"],
+            ["to aim to do sth","etw. anstreben; abzielen auf etw."],
+            ["to put forward","vorbringen"],
+            ["to intend","beabsichtigen; intendieren"],
+            ["objective","objektiv"],
+            ["complex","komplexe/-r/-s"],
+            ["plain","klar; schlicht; einfach; deutlich"],
+            ["concise","präzise; kurz; prägnant"],
+            ["scientific","wissenschaftlich; naturwissenschaftlich"],
+            ["imagery","Bilder; Bildsprache; Metaphorik"],
+            ["quote","Zitat"],
+            ["to conclude","enden; schließen; schlussfolgern"],
+            ["at the end of the day","unterm Strich; letztendlich"]
+          ]
+        },
+        {
+          title: "Station 2 · Literarischer Text",
+          words: [
+            ["miracle","Wunder"],
+            ["label","Etikett; Beschriftung"],
+            ["to grant","zusichern; gewähren"],
+            ["to acquire sth","etw. erwerben; sich etw. aneignen"],
+            ["desire","Wunsch; Sehnsucht; Verlangen"],
+            ["purse","Geldbeutel"],
+            ["identical","identisch; gleich"],
+            ["to suffer (from)","leiden (unter)"],
+            ["trauma","Trauma; seelischer Schock"],
+            ["rare","rar; selten"],
+            ["handsome","attraktiv; gut aussehend"],
+            ["to deny","leugnen; abstreiten; verweigern"],
+            ["sensible","vernünftig"],
+            ["flesh","Fleisch"],
+            ["weary","müde; überdrüssig"],
+            ["regret","Bedauern; Reue"],
+            ["to identify","aufzeigen; (sich) identifizieren"],
+            ["meaningful","aussagekräftig; bedeutsam; wichtig"]
+          ]
+        }
+      ]
+    },
+    acrossCultures2: {
+      title: "Kultur 2 · Toleranz",
+      sections: [{
+        title: "Wortschatz",
+        words: [
+          ["tolerance","Toleranz"],
+          ["to adapt to sth","sich etw. anpassen"],
+          ["to integrate","(sich) integrieren; sich einfügen; einbinden"],
+          ["various","verschieden; verschiedenartig"],
+          ["prejudice","Vorurteil"],
+          ["tight","eng"],
+          ["to date","ausgehen mit"],
+          ["race","Rasse"],
+          ["shallow","oberflächlich; seicht; flach"],
+          ["judgement","Urteil; Beurteilung; Meinung"],
+          ["to be prejudiced against sb/sth","voreingenommen sein gegenüber jmdm./etw."],
+          ["gender","Geschlecht"],
+          ["stereotype","Klischee; Stereotyp"],
+          ["to provoke","provozieren; hervorrufen"],
+          ["willingly","gern; freiwillig"],
+          ["to offend","beleidigen; verletzen"],
+          ["minority","Minderheit"],
+          ["diversity","Vielfalt; Verschiedenheit"],
+          ["pedestrian zone","Fußgängerzone"],
+          ["kiss","Kuss"],
+          ["respectful","respektvoll"],
+          ["to judge a book by its cover","jdn./etw. nach dem Äußeren beurteilen"],
+          ["privacy","Privatsphäre"],
+          ["to draw the line (at)","bei etw. die Grenze ziehen"],
+          ["It's none of our business!","Das geht uns nichts an!"],
+          ["to bring up","zur Sprache bringen"],
+          ["same-sex","gleichgeschlechtlich"],
+          ["lesbian","lesbisch; Lesbe"],
+          ["straight (infml)","heterosexuell"],
+          ["to come out","sich outen"],
+          ["curious","neugierig"],
+          ["sensitive","sensibel; empfindsam; heikel"],
+          ["problematic","problematisch; schwierig"],
+          ["to embarrass","in Verlegenheit bringen"],
+          ["rumour","Gerücht"],
+          ["to take sth the wrong way","etw. falsch auffassen; etw. in den falschen Hals bekommen"]
+        ]
+      }]
     }
   },
 
@@ -563,194 +742,6 @@ wonderful|wunderbar|B1`,
       'a family member from long ago',
       'a person you are descended from'
     ]
-  },
-
-  /* Unit 1, „Story: Nona and me“: Nachtrag, wird an den Abschnitt angehängt (Doppelte werden übersprungen) */
-  nonaVocabulary: [
-    ["primary school","Grundschule"],
-    ["turtle","Schildkröte"],
-    ["to catch sb (+ -ing)","jmdn. erwischen/ertappen, wie ..."],
-    ["previous","früher; vorherig; vorhergehend"],
-    ["to frown","die Stirn runzeln"],
-    ["to cling (to sb/sth)","sich an jmdm./etw. festhalten; festklammern"],
-    ["confusion","Verwirrung"],
-    ["bubble","Blase"],
-    ["ceiling","Zimmerdecke; Decke"],
-    ["fan","Ventilator"],
-    ["to sink","sinken"],
-    ["armchair","Sessel"],
-    ["feature","Gesichtszug"],
-    ["darling","Liebling"],
-    ["guilty","schuldig"],
-    ["to pop home","schnell zu Hause vorbeigehen"],
-    ["art print","Kunstdruck"],
-    ["shut","zu; geschlossen"],
-    ["grateful","dankbar"],
-    ["to dare","wagen"],
-    ["to keep in mind","beachten; im Gedächtnis behalten"]
-  ],
-
-  /* Unit: Focus 1: Aotearoa */
-  unitFocusAotearoa: {
-    title: "Focus 1: Aotearoa, the 'land of the long white cloud'",
-    sections: [{
-      title: "The land of the long white cloud",
-      words: [
-        ["to emigrate","emigrieren; auswandern"],
-        ["Maori","Māori; Angehörige des indigenen Volkes Neuseelands"],
-        ["kiwi","Kiwi (flugunfähiger Vogel); Kiwi (Frucht)"],
-        ["to breed","züchten"],
-        ["wool","Wolle"],
-        ["to limit (to)","limitieren auf; begrenzen auf; beschränken auf"],
-        ["boost","Auftrieb"],
-        ["dairy","Molkerei; Milchprodukte"],
-        ["Kiwi (infml)","Neuseeländer/-in (umgangssprachlich)"],
-        ["passion","Passion; Leidenschaft"],
-        ["gradual","allmählich"],
-        ["distant","entfernt; distanziert"],
-        ["i.e.","das heißt (d. h.)"],
-        ["temperate","gemäßigt"],
-        ["to separate","(sich) trennen"],
-        ["predator","Raubtier"],
-        ["parrot","Papagei"],
-        ["wealthy","wohlhabend; reich"],
-        ["to profit","profitieren"],
-        ["to export","exportieren; ausführen"],
-        ["profitable","profitabel; gewinnbringend"],
-        ["agriculture","Landwirtschaft"],
-        ["share","Anteil"],
-        ["machinery","Maschinen"],
-        ["proportion","Anteil; Verhältnis"],
-        ["renewable","erneuerbar; verlängerbar"],
-        ["governor-general","Generalgouverneur"],
-        ["ethnicity","ethnische Zugehörigkeit; Volkszugehörigkeit"],
-        ["geographic","geografisch"],
-        ["one-sided","einseitig"],
-        ["nun","Nonne"],
-        ["host","Gastgeber/-in; Talkmaster/-in"],
-        ["regional","regional"],
-        ["screen","Bildschirm"],
-        ["heritage","Erbe"],
-        ["indeed","in der Tat; tatsächlich; allerdings"],
-        ["generic term","Oberbegriff"],
-        ["to mourn","trauern"],
-        ["funeral","Beerdigung; Begräbnis"],
-        ["to indicate","anzeigen; angeben"],
-        ["ideal","Ideal"],
-        ["to incorporate","berücksichtigen; integrieren"],
-        ["needle","Nadel"],
-        ["ink","Tinte"],
-        ["unlike","anders als; im Gegensatz zu"],
-        ["gap year","ein Jahr Auszeit zwischen Schule und Ausbildung/Studium"],
-        ["mainstream","Masse; Durchschnitt; Massen-; Durchschnitts-"],
-        ["nowadays","heutzutage"],
-        ["to release","herausbringen; veröffentlichen"],
-        ["to condemn","verurteilen; missbilligen"],
-        ["point","Argument; Standpunkt"],
-        ["bone","Knochen"]
-      ]
-    }]
-  },
-
-  /* Unit: Text Smart 1 */
-  unitTextSmart1: {
-    title: "Text Smart 1: Text analysis",
-    sections: [
-      {
-        title: "Station 1: Analysis of a factual text",
-        words: [
-          ["fairy tale","Märchen"],
-          ["entire","gesamt; ganz; komplett"],
-          ["to dress up","sich verkleiden; sich herausputzen; sich feinmachen"],
-          ["amount (of)","Menge"],
-          ["Japanese","japanisch; Japanisch; Japaner/-in"],
-          ["to strive (for/to)","(an)streben; sich bemühen (um)"],
-          ["effort","Bemühung; Mühe"],
-          ["to defend","verteidigen"],
-          ["to aim to do sth","etw. anstreben; abzielen auf etw."],
-          ["to put forward","vorbringen"],
-          ["to intend","beabsichtigen; intendieren"],
-          ["objective","objektiv"],
-          ["complex","komplexe/-r/-s"],
-          ["plain","klar; schlicht; einfach; deutlich"],
-          ["concise","präzise; kurz; prägnant"],
-          ["scientific","wissenschaftlich; naturwissenschaftlich"],
-          ["imagery","Bilder; Bildsprache; Metaphorik"],
-          ["quote","Zitat"],
-          ["to conclude","enden; schließen; schlussfolgern"],
-          ["at the end of the day","unterm Strich; letztendlich"]
-        ]
-      },
-      {
-        title: "Station 2: Analysis of a fictional text",
-        words: [
-          ["miracle","Wunder"],
-          ["label","Etikett; Beschriftung"],
-          ["to grant","zusichern; gewähren"],
-          ["to acquire sth","etw. erwerben; sich etw. aneignen"],
-          ["desire","Wunsch; Sehnsucht; Verlangen"],
-          ["purse","Geldbeutel"],
-          ["identical","identisch; gleich"],
-          ["to suffer (from)","leiden (unter)"],
-          ["trauma","Trauma; seelischer Schock"],
-          ["rare","rar; selten"],
-          ["handsome","attraktiv; gut aussehend"],
-          ["to deny","leugnen; abstreiten; verweigern"],
-          ["sensible","vernünftig"],
-          ["flesh","Fleisch"],
-          ["weary","müde; überdrüssig"],
-          ["regret","Bedauern; Reue"],
-          ["to identify","aufzeigen; (sich) identifizieren"],
-          ["meaningful","aussagekräftig; bedeutsam; wichtig"]
-        ]
-      }
-    ]
-  },
-
-  /* Unit: Across Cultures 2 */
-  unitAcrossCultures2: {
-    title: "Across Cultures 2: The language of tolerance",
-    sections: [{
-      title: "The language of tolerance",
-      words: [
-        ["tolerance","Toleranz"],
-        ["to adapt to sth","sich etw. anpassen"],
-        ["to integrate","(sich) integrieren; sich einfügen; einbinden"],
-        ["various","verschieden; verschiedenartig"],
-        ["prejudice","Vorurteil"],
-        ["tight","eng"],
-        ["to date","ausgehen mit"],
-        ["race","Rasse"],
-        ["shallow","oberflächlich; seicht; flach"],
-        ["judgement","Urteil; Beurteilung; Meinung"],
-        ["to be prejudiced against sb/sth","voreingenommen sein gegenüber jmdm./etw."],
-        ["gender","Geschlecht"],
-        ["stereotype","Klischee; Stereotyp"],
-        ["to provoke","provozieren; hervorrufen"],
-        ["willingly","gern; freiwillig"],
-        ["to offend","beleidigen; verletzen"],
-        ["minority","Minderheit"],
-        ["diversity","Vielfalt; Verschiedenheit"],
-        ["pedestrian zone","Fußgängerzone"],
-        ["kiss","Kuss"],
-        ["respectful","respektvoll"],
-        ["to judge a book by its cover","jdn./etw. nach dem Äußeren beurteilen"],
-        ["privacy","Privatsphäre"],
-        ["to draw the line (at)","bei etw. die Grenze ziehen"],
-        ["It's none of our business!","Das geht uns nichts an!"],
-        ["to bring up","zur Sprache bringen"],
-        ["same-sex","gleichgeschlechtlich"],
-        ["lesbian","lesbisch; Lesbe"],
-        ["straight (infml)","heterosexuell"],
-        ["to come out","sich outen"],
-        ["curious","neugierig"],
-        ["sensitive","sensibel; empfindsam; heikel"],
-        ["problematic","problematisch; schwierig"],
-        ["to embarrass","in Verlegenheit bringen"],
-        ["rumour","Gerücht"],
-        ["to take sth the wrong way","etw. falsch auffassen; etw. in den falschen Hals bekommen"]
-      ]
-    }]
   },
 
   /* Englische Synonyme, die als richtige Antwort gelten */

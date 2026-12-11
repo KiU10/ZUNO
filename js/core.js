@@ -1,10 +1,15 @@
 /* =========================================
    ZUNO CORE
    Grundgerüst der App: Zustand, Fortschritt (localStorage),
-   Lektionen, Abfrage, Statistiken.
-   Früher Inline-Script aus Commit 3ade709, das beim Start von
-   raw.githubusercontent.com geladen wurde.
+   Lektionen, Abfrage, Antwortprüfung, Statistiken.
    Die Lerninhalte kommen aus data/*.js.
+
+   Erweiterungen hängen sich nicht mehr durch Überschreiben ein,
+   sondern werden hier direkt aufgerufen, wenn sie geladen sind:
+   - window.ZUNOAI (js/zuno-ai.js): genauere Prüfung, Tippfehler-
+     Hinweis, Vorschlag-Button
+   - window.ZUNOProgress (js/progress.js): XP-Anzeige, Streak,
+     Animationen
 ========================================= */
 
 const languageDatabases = {
@@ -14,7 +19,15 @@ const languageDatabases = {
 
 const unitVocabulary = window.ZUNO_DATA.en.units;
 
-const exampleSentences = window.ZUNO_DATA.en.examples;
+/* Grundbestand plus kuratierte Sätze (die gewinnen bei gleichem Wort) */
+const exampleSentences = Object.assign(
+  {},
+  window.ZUNO_DATA.en.examples,
+  window.ZUNO_DATA.en.curatedExamples
+);
+
+/* Weitere gültige englische Antworten (Abfrage Deutsch → Englisch) */
+const answerAlternatives = window.ZUNO_DATA.en.answerAlternatives;
 
 /* getExample, highlightWord: siehe js/zuno-examples.js */
 
@@ -57,8 +70,7 @@ function showOnly(id) {
 }
 
 function showDashboard() { showOnly('dashboard'); updateDashboard(); }
-function showGeneralSettings() { showOnly('settings'); }
-function showUnitSettings() { showOnly('unitSettings'); }
+/* showGeneralSettings, showUnitSettings: siehe js/navigation.js */
 function showStats() { renderStats(); showOnly('statsPage'); }
 
 function parseGeneralDatabase(lang) {
@@ -131,6 +143,7 @@ function updateDashboard() {
   else greeting.textContent = 'Guten Abend!';
   if (hour >= 22 || hour < 6) document.getElementById('dashboardMascot').src = 'assets/mascot/sleep.png';
   else document.getElementById('dashboardMascot').src = 'assets/mascot/welcome.png';
+  if (window.ZUNOProgress) window.ZUNOProgress.onDashboardUpdate();
 }
 
 function refreshUnitSections() {
@@ -145,6 +158,16 @@ function refreshUnitSections() {
   });
 }
 
+/* Auswahlliste der englischen Units aus den Daten aufbauen */
+function fillUnitSelect() {
+  const select = document.getElementById('unitSelect');
+  select.innerHTML = '';
+  Object.entries(unitVocabulary).forEach(([key, unit]) => {
+    select.add(new Option(unit.title, key));
+  });
+}
+
+fillUnitSelect();
 document.getElementById('unitSelect').addEventListener('change', refreshUnitSections);
 refreshUnitSections();
 
@@ -188,6 +211,7 @@ function startSession(words, isSchool, lang) {
   state.sessionLanguage = lang;
   state.answered = false;
   state.sessionFinished = false;
+  state._zunoStreakRecorded = false;
   showOnly('exercise');
   renderQuestion();
 }
@@ -196,7 +220,131 @@ function getModes() {
   return ['input', 'choice', 'reverse'];
 }
 
-/* renderQuestion: siehe js/enhancements.js */
+function renderQuestion() {
+  const word = state.session[state.index];
+
+  if (!word) {
+    return finishSession();
+  }
+
+  state.answered = false;
+
+  document.getElementById('questionCounter').textContent =
+    (state.index + 1) + ' / ' + state.session.length;
+
+  document.getElementById('lessonProgress').style.width =
+    (state.index / state.session.length * 100) + '%';
+
+  document.getElementById('feedbackArea').innerHTML = '';
+  document.getElementById('nextButton').classList.add('hidden');
+
+  const mode = getModes()[state.index % 3];
+  state.currentMode = mode;
+
+  const target = document.getElementById('targetWord');
+  const example = document.getElementById('exampleSentence');
+  const mascot = document.getElementById('exerciseMascot');
+
+  mascot.src = 'assets/mascot/study.png';
+
+  if (mode === 'reverse') {
+    const language = word.language === 'fr'
+      ? 'Französisch'
+      : 'Englisch';
+
+    document.getElementById('modeLabel').textContent =
+      'Wie heißt das auf ' + language + '?';
+
+    target.textContent = word.translation;
+
+    const germanExample = getGermanExample(word);
+
+    if (germanExample) {
+      example.innerHTML = zunoHighlightExample(
+        germanExample.text,
+        germanExample.highlight
+      );
+
+      example.classList.remove('hidden');
+    } else {
+      example.textContent = '';
+      example.classList.add('hidden');
+    }
+
+    mascot.src = 'assets/mascot/think.png';
+
+  } else {
+    document.getElementById('modeLabel').textContent =
+      mode === 'choice'
+        ? 'Wähle die richtige Übersetzung'
+        : 'Übersetze das Wort';
+
+    target.textContent = word.word;
+
+    const sentence = getExample(word.word);
+
+    if (sentence) {
+      example.innerHTML = highlightWord(
+        sentence,
+        word.word
+      );
+
+      example.classList.remove('hidden');
+    } else {
+      example.textContent = '';
+      example.classList.add('hidden');
+    }
+
+    if (mode === 'choice') {
+      mascot.src = 'assets/mascot/think.png';
+    }
+  }
+
+  renderAnswerArea(word);
+  addDontKnowButton(word);
+}
+
+/* „Weiß ich nicht“: zählt als falsch, das Wort kommt gleich noch einmal */
+function addDontKnowButton(word) {
+  const answerArea = document.getElementById('answerArea');
+
+  if (!answerArea || state.answered) return;
+  if (answerArea.querySelector('#zunoDontKnow')) return;
+
+  const button = document.createElement('button');
+
+  button.id = 'zunoDontKnow';
+  button.type = 'button';
+  button.textContent = 'Weiß ich nicht';
+  button.className = 'secondary-btn';
+
+  button.style.cssText = [
+    'display:block',
+    'width:100%',
+    'margin-top:10px',
+    'padding:12px 16px',
+    'border:1px solid #e5e2f2',
+    'border-radius:12px',
+    'background:#f7f6fc',
+    'color:#6252bd',
+    'font:inherit',
+    'font-weight:600',
+    'cursor:pointer'
+  ].join(';');
+
+  button.addEventListener('click', function() {
+    if (state.answered) return;
+
+    const currentWord = state.session[state.index];
+
+    // Das Wort wird für eine spätere Wiederholung vorgemerkt.
+    state.session.splice(state.index + 1, 0, currentWord);
+
+    checkAnswer('', currentWord);
+  });
+
+  answerArea.appendChild(button);
+}
 
 function renderAnswerArea(word) {
   const area = document.getElementById('answerArea');
@@ -264,7 +412,54 @@ const trickyGroups = [
   ['to resent sb/sth', 'to respect', 'to assist', 'to distract']
 ];
 
-/* makeOptions: siehe js/enhancements.js */
+/* Antwortoptionen: verwechselbare Wörter zuerst, dann zufällige */
+function makeOptions(correctWord) {
+  const correct = correctWord.translation;
+  const correctNormalized = normalize(correct);
+
+  const candidates = [];
+
+  {
+    trickyGroups.forEach(group => {
+      if (group.some(name =>
+        name.toLowerCase() === correctWord.word.toLowerCase()
+      )) {
+        group.forEach(name => {
+          const match = state.session.find(item =>
+            item !== correctWord &&
+            item.word.toLowerCase() === name.toLowerCase()
+          );
+
+          if (match) {
+            candidates.push(match.translation);
+          }
+        });
+      }
+    });
+  }
+
+  const pool = state.session
+    .filter(item => item !== correctWord)
+    .map(item => item.translation);
+
+  const all = [...candidates, ...shuffle(pool)];
+  const unique = [];
+  const seen = new Set([correctNormalized]);
+
+  all.forEach(option => {
+    const normalized = normalize(option);
+
+    if (!normalized || seen.has(normalized)) return;
+
+    seen.add(normalized);
+    unique.push(option);
+  });
+
+  return shuffle([
+    ...unique.slice(0, 3),
+    correct
+  ]);
+}
 
 function submitTypedAnswer() {
   const input = document.getElementById('answerInput');
@@ -275,7 +470,7 @@ function submitTypedAnswer() {
 }
 
 function normalize(text) {
-  return String(text)
+  return String(text ?? '')
     .normalize('NFKC')
     .toLowerCase()
     .trim()
@@ -289,7 +484,96 @@ function normalize(text) {
     .replace(/\s+/g, ' ');
 }
 
-/* answerMatches: siehe js/enhancements.js (Grundprüfung) und js/zuno-ai.js */
+/* Kleine Tippfehler zählen als richtig */
+function editDistance(a, b) {
+  const matrix = Array.from(
+    {length: b.length + 1},
+    () => []
+  );
+
+  for (let i = 0; i <= a.length; i++) {
+    matrix[0][i] = i;
+  }
+
+  for (let j = 0; j <= b.length; j++) {
+    matrix[j][0] = j;
+  }
+
+  for (let j = 1; j <= b.length; j++) {
+    for (let i = 1; i <= a.length; i++) {
+      matrix[j][i] = Math.min(
+        matrix[j][i - 1] + 1,
+        matrix[j - 1][i] + 1,
+        matrix[j - 1][i - 1] +
+          (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+  }
+
+  return matrix[b.length][a.length];
+}
+
+function closeEnough(submitted, expected) {
+  if (!submitted || !expected) return false;
+  if (submitted === expected) return true;
+
+  const maxDistance = expected.length >= 8 ? 2 : 1;
+
+  return editDistance(submitted, expected) <= maxDistance;
+}
+
+function answerMatches(answer, word) {
+  if (!word) return false;
+
+  const aiResult = window.ZUNOAI
+    ? window.ZUNOAI.matches(answer, word, state.currentMode)
+    : null;
+
+  if (aiResult !== null) return aiResult;
+
+  const expected = state.currentMode === 'reverse'
+    ? word.word
+    : word.translation;
+
+  const submitted = normalize(answer);
+
+  if (!submitted) return false;
+
+  const accepted = String(expected)
+    .split(';')
+    .map(normalize)
+    .filter(Boolean);
+
+  // Multiple Choice:
+  // Die komplette angezeigte Übersetzung ODER eine einzelne
+  // gültige Übersetzungsvariante wird akzeptiert.
+  if (state.currentMode === 'choice') {
+    return submitted === normalize(expected) ||
+      accepted.includes(submitted);
+  }
+
+  if (accepted.some(item =>
+    closeEnough(submitted, item)
+  )) {
+    return true;
+  }
+
+  if (state.currentMode === 'reverse') {
+    const alternatives =
+      answerAlternatives[String(word.word).toLowerCase()] || [];
+
+    if (alternatives.some(item =>
+      closeEnough(
+        submitted,
+        normalize(item)
+      )
+    )) {
+      return true;
+    }
+  }
+
+  return false;
+}
 
 function checkAnswer(answer, word) {
   if (state.answered) return;
@@ -324,6 +608,8 @@ function checkAnswer(answer, word) {
   feedback.innerHTML = `<div class="feedback ${isCorrect ? 'good' : 'bad'}">${isCorrect ? '✓ Richtig! +10 XP' : `✕ Nicht ganz. Richtig wäre: ${escapeHTML(correctAnswer)}`}</div>`;
   document.getElementById('exerciseMascot').src = isCorrect ? 'assets/mascot/thumbs-up.png' : 'assets/mascot/think.png';
   updateDashboard();
+  if (window.ZUNOAI) window.ZUNOAI.afterAnswer(answer, word, state.currentMode, isCorrect);
+  if (window.ZUNOProgress) window.ZUNOProgress.onAnswer(isCorrect);
 
   const isLastQuestion =
     state.index === state.session.length - 1;
@@ -369,6 +655,7 @@ function nextQuestion() {
 }
 
 function finishSession() {
+  if (window.ZUNOProgress) window.ZUNOProgress.onLessonFinished();
   if (state.sessionFinished) return;
   state.sessionFinished = true;
   const total = state.correct + state.wrong;

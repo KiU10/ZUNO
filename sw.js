@@ -22,7 +22,6 @@ const FILES = [
   "data/de.js",
   "js/version.js",
   "js/core.js",
-  "js/enhancements.js",
   "js/speech.js",
   "js/navigation.js",
   "js/actions.js",
