@@ -208,6 +208,21 @@
     }
   };
 
+  /* VERSION (js/version.js, beim Veröffentlichen erzeugt) */
+  function showVersion() {
+    const footer = document.getElementById("zunoVersion");
+    const version = window.ZUNO_VERSION;
+    if (!footer || !version) return;
+
+    footer.textContent = version.number === "dev"
+      ? "ZUNO · Entwicklungsversion"
+      : ["ZUNO · Version " + version.number, version.date, version.commit]
+          .filter(Boolean)
+          .join(" · ");
+  }
+
+  showVersion();
+
   document.addEventListener("DOMContentLoaded", refreshXPDisplays);
 
   if (ADMIN_MODE) {

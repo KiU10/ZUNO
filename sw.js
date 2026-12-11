@@ -19,6 +19,7 @@ const FILES = [
   "data/en.js",
   "data/fr.js",
   "data/de.js",
+  "js/version.js",
   "js/core.js",
   "js/enhancements.js",
   "js/speech.js",
