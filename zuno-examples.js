@@ -590,7 +590,7 @@
       "Je dis merci quand quelqu'un m'aide.",
       "Il a répondu merci avec un grand sourire."
     ],
-    aujourd'hui: [
+    "aujourd'hui": [
       "Aujourd'hui, nous avons un contrôle de français.",
       "Je n'ai pas beaucoup de temps aujourd'hui."
     ],
@@ -626,7 +626,7 @@
       "Je suis en train de faire mes devoirs.",
       "Ils sont en train de préparer le dîner."
     ],
-    parce que: [
+    "parce que": [
       "Je reste à la maison parce que je suis malade.",
       "Elle apprend le français parce qu'elle aime cette langue."
     ],
