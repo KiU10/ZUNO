@@ -51,6 +51,15 @@ node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json -
 The generator uses no packages or installation. It reads the pinned historical
 commits over HTTPS and executes them with a minimal DOM/storage stub so that
 the actual data objects, IDs, and runtime transformations are captured.
+The local modules and assets (`zuno-ai.js`, `zuno-examples.js`, images, …)
+are also read from a pinned commit (`01f1e70`, where the baseline was
+created), not from the working tree: they have since moved and changed.
+Running it rewrites `zuno-data-integrity.json` byte-identically:
+
+```bash
+node baseline/generate-data-integrity-baseline.mjs
+git diff --stat baseline/zuno-data-integrity.json   # no output = identical
+```
 
 The candidate snapshot must use the same `schemaVersion` and `inventories`
 structure as `zuno-data-integrity.json`. It should contain exact migrated data,

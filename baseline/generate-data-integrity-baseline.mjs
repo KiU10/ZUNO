@@ -14,6 +14,11 @@ const SOURCES = {
   patch: "https://raw.githubusercontent.com/KiU10/ZUNO/e91adbeb9ffd118ca3eeccee2fc6db094dbb6bad/index.html"
 };
 
+/* Stand der Dateien, aus denen die Baseline erzeugt wurde ("Add ZUNO data
+   integrity baseline"). Die Dateien wurden seitdem verschoben und geändert;
+   der Generator liest sie deshalb aus diesem Commit statt aus dem Ordner. */
+const BASELINE_FILES = "https://raw.githubusercontent.com/KiU10/ZUNO/01f1e703ed387f2c6469b38d28ce0cfca1610276/";
+
 const LOCAL_MODULES = [
   "zuno-ai.js",
   "zuno-examples.js",
@@ -367,10 +372,11 @@ function findDuplicates(entries, label) {
     }));
 }
 
-export function inventoryAssets() {
+export function inventoryAssets(
+  readFile = relativePath => fs.readFileSync(path.join(ROOT, relativePath))
+) {
   return ASSET_FILES.map(relativePath => {
-    const absolutePath = path.join(ROOT, relativePath);
-    const content = fs.readFileSync(absolutePath);
+    const content = readFile(relativePath);
 
     return {
       path: relativePath,
@@ -378,6 +384,16 @@ export function inventoryAssets() {
       sha256: sha256(content)
     };
   });
+}
+
+async function fetchBytes(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${url}: HTTP ${response.status}`);
+  }
+
+  return Buffer.from(await response.arrayBuffer());
 }
 
 async function fetchText(url) {
@@ -574,8 +590,15 @@ async function main() {
 
   const coreScript = extractScript(coreHtml);
   const patchScript = extractPatch(patchHtml);
-  const examplesScript = fs.readFileSync(path.join(ROOT, "zuno-examples.js"), "utf8");
-  const aiScript = fs.readFileSync(path.join(ROOT, "zuno-ai.js"), "utf8");
+  const baselineFiles = new Map(await Promise.all(
+    [...new Set([...ASSET_FILES, ...LOCAL_MODULES])].map(async relativePath =>
+      [relativePath, await fetchBytes(BASELINE_FILES + relativePath)]
+    )
+  ));
+  const readBaselineFile = relativePath => baselineFiles.get(relativePath);
+
+  const examplesScript = readBaselineFile("zuno-examples.js").toString("utf8");
+  const aiScript = readBaselineFile("zuno-ai.js").toString("utf8");
   const { context } = createContext();
   const sandbox = vm.createContext(context);
 
@@ -617,7 +640,8 @@ async function main() {
     coreExamples,
     patchSnapshot,
     examplesSnapshot,
-    aiSnapshot
+    aiSnapshot,
+    assets: inventoryAssets(readBaselineFile)
   });
 
   const baseline = {
@@ -632,7 +656,7 @@ async function main() {
         sha256: sha256(patchHtml)
       },
       localModules: Object.fromEntries(LOCAL_MODULES.map(relativePath => {
-        const content = fs.readFileSync(path.join(ROOT, relativePath));
+        const content = readBaselineFile(relativePath);
         return [relativePath, {
           sha256: sha256(content),
           bytes: content.length
