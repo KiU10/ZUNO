@@ -92,6 +92,8 @@ function getAllSchoolWords() {
       });
     });
   });
+  /* Französische Unités (js/french-units.js) zählen beim Fortschritt mit */
+  if (window.ZUNOFrench) words.push(...window.ZUNOFrench.getAllWords());
   return words;
 }
 
@@ -222,7 +224,9 @@ function renderAnswerArea(word) {
     const input = document.createElement('input');
     input.type = 'text';
     input.id = 'answerInput';
-    input.placeholder = state.currentMode === 'reverse' ? 'Englisches Wort eingeben …' : 'Deutsche Übersetzung eingeben …';
+    input.placeholder = state.currentMode === 'reverse'
+      ? (word.language === 'fr' ? 'Französisches Wort eingeben …' : 'Englisches Wort eingeben …')
+      : 'Deutsche Übersetzung eingeben …';
     input.autocomplete = 'off';
     input.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') submitTypedAnswer();

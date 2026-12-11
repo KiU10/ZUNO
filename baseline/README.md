@@ -62,7 +62,9 @@ The baseline includes:
 
 - General English and French vocabulary, with IDs and normalized keys.
 - Additional English vocabulary from the historical patch.
-- Textbook units, sections, entry IDs, and ordering.
+- Textbook units, sections, entry IDs, and ordering. The snapshot also
+  lists the French unités from `data/fr-units.js` (added after the baseline,
+  so they count as additions and are protected from then on).
 - Core, patched, and runtime example sentences.
 - German example text/highlight pairs.
 - Legacy, English, German, and French accepted-answer alternatives.

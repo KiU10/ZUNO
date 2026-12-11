@@ -297,7 +297,7 @@ function generalEntries(languageDatabases) {
   });
 }
 
-function unitInventory(unitVocabulary) {
+function unitInventory(unitVocabulary, language = "en") {
   return Object.entries(unitVocabulary).map(([unitKey, unit]) => ({
     key: unitKey,
     title: unit.title,
@@ -305,11 +305,11 @@ function unitInventory(unitVocabulary) {
       index: sectionIndex,
       title: section.title,
       words: section.words.map(([word, translation], wordIndex) => ({
-        id: `school-en-${unitKey}-${sectionIndex}-${wordIndex}`,
+        id: `school-${language}-${unitKey}-${sectionIndex}-${wordIndex}`,
         key: normalizeKey(word),
         word,
         translation,
-        language: "en"
+        language
       }))
     }))
   }));
@@ -398,7 +398,8 @@ export function buildDataInventories({
   patchSnapshot,
   examplesSnapshot,
   aiSnapshot,
-  assets = inventoryAssets()
+  assets = inventoryAssets(),
+  frenchUnits = {}
 }) {
   const general = generalEntries(coreSnapshot.languageDatabases);
   const additionalEnglish = patchSnapshot.zunoNonaVocabulary.map(entry => ({
@@ -416,7 +417,12 @@ export function buildDataInventories({
     french: general.filter(entry => entry.language === "fr")
   };
 
-  const units = unitInventory(coreSnapshot.unitVocabulary);
+  /* Französische Unités gibt es erst seit dem Auspacken; die Baseline
+     hat keine, daher bleibt sie unverändert reproduzierbar. */
+  const units = [
+    ...unitInventory(coreSnapshot.unitVocabulary),
+    ...unitInventory(frenchUnits, "fr")
+  ];
   const acceptedAnswers = {
     legacy: mapEntries(patchSnapshot.zunoAnswerAlternatives),
     englishSynonyms: mapEntries(aiSnapshot.synonymData),

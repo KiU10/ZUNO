@@ -433,6 +433,14 @@
         )
       );
 
+      Object.values(window.ZUNO_DATA.fr.units || {}).forEach(unit =>
+        (unit.sections || []).forEach(section =>
+          (section.words || []).forEach(([word, translation]) =>
+            add(word, translation)
+          )
+        )
+      );
+
       Object.values(languageDatabases).forEach(database =>
         String(database).split(/\r?\n/).forEach(line => {
           const [word, translation] = line.split("|");

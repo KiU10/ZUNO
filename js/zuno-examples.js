@@ -142,6 +142,13 @@
     zunoNonaVocabulary.forEach(entry => registerPair("en", entry));
   }
 
+  /* French school units (data/fr-units.js) */
+  Object.values(window.ZUNO_DATA.fr.units || {}).forEach(unit => {
+    (unit.sections || []).forEach(section => {
+      (section.words || []).forEach(entry => registerPair("fr", entry));
+    });
+  });
+
   /* French school vocabulary, if added by another module */
   [
     window.zunoFrenchVocabulary,
@@ -182,6 +189,39 @@
   });
 
   window.zunoFrenchExamples = frenchExampleSentences;
+
+  /* Selbst formulierte Sätze aus data/fr-units.js:
+     [französisch, deutsch, Beispiel FR, Beispiel DE].
+     Wörter, die es schon im allgemeinen Wortschatz gibt, behalten ihre
+     bisherigen Sätze. Für die übrigen gilt: nur echte Sätze, keine
+     Platzhalter (siehe nach dem Auffüllen unten). */
+  const frenchGermanExamples = {};
+  const frenchUnitSentences = new Map();
+
+  const generalFrenchKeys = new Set([
+    ...Object.keys(frenchExampleSentences),
+    ...String(languageDatabases.fr || "").split(/\r?\n/)
+      .map(line => normalizeKey(line.split("|")[0]))
+      .filter(Boolean)
+  ]);
+
+  Object.values(window.ZUNO_DATA.fr.units || {}).forEach(unit => {
+    (unit.sections || []).forEach(section => {
+      (section.words || []).forEach(([word, , exampleFr, exampleDe]) => {
+        const key = normalizeKey(word);
+
+        if (exampleDe && !frenchGermanExamples[key]) {
+          frenchGermanExamples[key] = exampleDe;
+        }
+
+        if (generalFrenchKeys.has(key)) return;
+
+        if (!frenchUnitSentences.get(key)) {
+          frenchUnitSentences.set(key, exampleFr || "");
+        }
+      });
+    });
+  });
 
   /* =========================================
      6. EXAMPLE GENERATORS
@@ -368,6 +408,11 @@
     }
   });
 
+  frenchUnitSentences.forEach((sentence, key) => {
+    if (sentence) frenchExampleSentences[key] = [sentence];
+    else delete frenchExampleSentences[key];
+  });
+
   /* =========================================
      9. GERMAN EXAMPLES
   ========================================= */
@@ -420,6 +465,21 @@
       : { word: String(input || "") };
 
     const key = normalizeKey(word.word);
+
+    /* Französische Unités: nur echte Sätze, keine Platzhalter */
+    if (word.language === "fr" && word.school) {
+      const text = frenchGermanExamples[key];
+      if (!text) return null;
+
+      const variants = window.ZUNOFrench
+        ? window.ZUNOFrench.germanVariants(word.translation)
+        : [String(word.translation || "")];
+
+      return {
+        text,
+        highlight: window.ZUNOFrench ? window.ZUNOFrench.findHighlight(text, variants) : ""
+      };
+    }
 
     if (!germanExamples[key]) {
       germanExamples[key] = generateGermanExamples(word);
@@ -577,6 +637,16 @@
       );
     }
 
+    /* Französische Wörter: Varianten und Wortstamm („illuminer qc“ → „illumine“) */
+    if (window.ZUNOFrench && frenchVocabulary.has(normalizeKey(word))) {
+      const found = window.ZUNOFrench.findHighlight(
+        text,
+        window.ZUNOFrench.frenchVariants(word)
+      );
+
+      if (found) return window.zunoHighlightExample(text, found);
+    }
+
     return escapeHTML(text);
   };
 
@@ -661,6 +731,7 @@
     );
 
   const frenchInvalid = [...vocabulary.fr.entries()]
+    .filter(([key]) => !frenchUnitSentences.has(key))
     .filter(([key]) =>
       !frenchExampleSentences[key] ||
       frenchExampleSentences[key].length !== 2
