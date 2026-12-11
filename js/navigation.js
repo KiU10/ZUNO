@@ -6,10 +6,14 @@
 (() => {
   "use strict";
 
-  const ADMIN_PASSWORD = "iLoveKiU";
+  /* Der Admin-Bereich ist nur über die Adresse erreichbar:
+     https://kiu10.github.io/ZUNO/?admin
+     Das ist kein Schutz (auf einer öffentlichen Seite kann nichts
+     geheim bleiben), sondern hält ihn nur aus der normalen
+     Navigation heraus. Er ändert nur Daten im eigenen Browser. */
+  const ADMIN_MODE = new URLSearchParams(window.location.search).has("admin");
   const STREAK_SNAPSHOT_KEY = "zuno_admin_streak_snapshot_v1";
 
-  let adminUnlocked = false;
   let selectedLanguage = "en";
 
   function refreshXPDisplays() {
@@ -163,16 +167,7 @@
   };
 
   window.showAdminPage = function() {
-    if (!adminUnlocked) {
-      const entered = prompt("Admin-Passwort:");
-
-      if (entered !== ADMIN_PASSWORD) {
-        if (entered !== null) alert("Falsches Passwort.");
-        return;
-      }
-
-      adminUnlocked = true;
-    }
+    if (!ADMIN_MODE) return;
 
     showOnly("adminPage");
     updateStreakStatus();
@@ -214,5 +209,14 @@
   };
 
   document.addEventListener("DOMContentLoaded", refreshXPDisplays);
+
+  if (ADMIN_MODE) {
+    document.addEventListener("DOMContentLoaded", () => {
+      const button = document.querySelector('[data-zuno-nav="admin"]');
+      if (button) button.hidden = false;
+
+      zunoNavigate("admin");
+    });
+  }
   window.addEventListener("load", refreshXPDisplays);
 })();

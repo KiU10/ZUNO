@@ -397,6 +397,89 @@
   }
 
   /* =========================================
+     TIPPFEHLER-TOLERANZ
+     Beim Eintippen darf ein Buchstabe falsch sein, fehlen oder
+     zu viel sein – aber erst bei Lösungen ab 4 Buchstaben, damit
+     kurze Wörter wie „to“/„do“ nicht verwechselt werden.
+     Kein Tippfehler ist es, wenn die Eingabe selbst eine andere
+     Vokabel der App ist („present“ statt „prevent“).
+     Multiple Choice bleibt exakt.
+  ========================================= */
+
+  const TYPO_MIN_LENGTH = 4;
+  let lastTypo = null;
+  let knownAnswers = null;
+
+  /* Alle Wörter und Übersetzungen der App, normalisiert. */
+  function getKnownAnswers() {
+    if (knownAnswers) return knownAnswers;
+
+    const known = new Set();
+
+    const add = (word, translation) => {
+      [word, String(word ?? "").replace(/^to\s+/i, "")]
+        .concat(String(translation ?? "").split(";"))
+        .map(normalize)
+        .filter(Boolean)
+        .forEach(value => known.add(value));
+    };
+
+    try {
+      Object.values(unitVocabulary).forEach(unit =>
+        (unit.sections || []).forEach(section =>
+          (section.words || []).forEach(([word, translation]) =>
+            add(word, translation)
+          )
+        )
+      );
+
+      Object.values(languageDatabases).forEach(database =>
+        String(database).split(/\r?\n/).forEach(line => {
+          const [word, translation] = line.split("|");
+          add(word, translation);
+        })
+      );
+    } catch (_) {}
+
+    knownAnswers = known;
+    return known;
+  }
+
+  function withinOneEdit(a, b) {
+    if (a === b) return true;
+    if (Math.abs(a.length - b.length) > 1) return false;
+
+    let i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+
+    if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+    if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+    return a.slice(i) === b.slice(i + 1);
+  }
+
+  /* Exakt oder mit einem Tippfehler in candidates enthalten?
+     Bei einem Tippfehler wird die richtige Schreibweise gemerkt. */
+  function matchesWithTypo(submitted, candidates) {
+    const list = [...candidates];
+
+    if (list.includes(submitted)) return true;
+
+    if (getKnownAnswers().has(submitted)) return false;
+
+    const close = list.find(candidate =>
+      candidate.length >= TYPO_MIN_LENGTH &&
+      withinOneEdit(submitted, candidate)
+    );
+
+    if (close) {
+      lastTypo = close;
+      return true;
+    }
+
+    return false;
+  }
+
+  /* =========================================
      7. ENGLISH ANSWER CHECKING
   ========================================= */
 
@@ -407,7 +490,7 @@
 
     if (!submitted) return false;
 
-    return acceptedEnglishAnswers(word.word).has(submitted);
+    return matchesWithTypo(submitted, acceptedEnglishAnswers(word.word));
   }
 
   /* =========================================
@@ -480,7 +563,7 @@
 
     /* Ein Teil („Hintergrund“) oder die ganze Lösung wie angezeigt
        („Hintergrund; Herkunft“). */
-    if (candidates.includes(submitted)) return true;
+    if (matchesWithTypo(submitted, candidates)) return true;
 
     /* Mehrere richtige Teile, mit ; oder , getrennt, in beliebiger
        Reihenfolge („Herkunft, Hintergrund“). */
@@ -490,7 +573,7 @@
       .filter(Boolean);
 
     return parts.length > 1 &&
-      parts.every(part => candidates.includes(part));
+      parts.every(part => matchesWithTypo(part, candidates));
   }
 
   /* =========================================
@@ -520,7 +603,7 @@
 
     if (!submitted) return false;
 
-    return getFrenchAcceptedAnswers(word).has(submitted);
+    return matchesWithTypo(submitted, getFrenchAcceptedAnswers(word));
   }
 
   /* =========================================
@@ -1086,10 +1169,14 @@
         ? Number(currentState.wrong) || 0
         : 0;
 
+      lastTypo = null;
+
       const result = previousCheckAnswer.apply(
         this,
         arguments
       );
+
+      showTypoHint(wasAnswered, word, mode);
 
       const updatedState = getCurrentState();
 
@@ -1111,6 +1198,24 @@
 
       return result;
     };
+  }
+
+  /* Richtig, aber mit Tippfehler: richtige Schreibweise anzeigen. */
+  function showTypoHint(wasAnswered, word, mode) {
+    const hadTypo = lastTypo !== null;
+    lastTypo = null;
+
+    const feedback = document.getElementById("feedbackArea");
+    const good = feedback && feedback.querySelector(".feedback.good");
+
+    if (!hadTypo || wasAnswered || !good || !word) return;
+
+    const hint = document.createElement("div");
+    hint.className = "small";
+    hint.style.marginTop = "6px";
+    hint.textContent = "Kleiner Tippfehler – richtig geschrieben: " +
+      (mode === "reverse" ? word.word : word.translation);
+    good.appendChild(hint);
   }
 
   /* =========================================

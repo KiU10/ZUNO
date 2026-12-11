@@ -64,6 +64,23 @@ service worker.
 Shared synonym suggestions (Supabase) need a connection; offline the app
 uses the built-in answer lists only.
 
+## Answer checking
+
+Typed answers (English → German, German → English, German → French) may
+contain one typo (one letter wrong, missing or extra) if the expected answer
+has at least 4 letters. A typo does not count if the typed text is itself
+another word of the app (e.g. "present" for "prevent"). Multiple choice is
+always exact. The feedback then shows the correct spelling.
+
+## Admin area
+
+The admin area opens only via `https://kiu10.github.io/ZUNO/?admin`; there
+is no password. This is not protection – nothing in a public static page can
+be secret – it just keeps the area out of the normal navigation. It only
+changes data in the browser it runs in. Anything that must really be
+protected (the shared synonym suggestions) has to be secured with Row Level
+Security in Supabase.
+
 ## Progress storage
 
 Progress lives in the browser's localStorage under these keys, unchanged
