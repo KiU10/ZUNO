@@ -6,7 +6,7 @@ architecture migration.
 ## Files
 
 - `generate-data-integrity-baseline.mjs` recreates the baseline from the two
-  pinned historical HTML commits and the current local modules.
+  pinned historical HTML commits and the local modules of commit `01f1e70`.
 - `zuno-data-integrity.json` contains the exact inventories, source hashes,
   category hashes, complete hash, and duplicate/inconsistency report.
 - `snapshot-static-app.mjs` builds a candidate snapshot from the unpacked,
@@ -85,7 +85,13 @@ The baseline includes:
 - Legacy, English, German, and French accepted-answer alternatives.
 - LocalStorage key names, expected storage types, parsed types, and defaults.
 - Referenced local assets with byte counts and SHA-256 hashes.
-- Duplicate and inconsistency reports.
+- Duplicate and inconsistency reports. Eight English textbook entries appear
+  in two units on purpose (e.g. `to succeed (in)`, `the outback`, `ancestor`);
+  they are kept as they are in the book.
+
+At creation the baseline held 100 English and 76 French general words and
+300 English textbook entries in 5 units; complete hash
+`f6595fe2ce8d14a91a2d8d40035102670cb848720b888701920aab6ab55a7213`.
 
 The baseline does not include user-specific LocalStorage values, because those
 vary by browser and are not repository data. It also does not include remotely
