@@ -17,6 +17,7 @@ css/navigation.css      sidebar, learning pages, XP page, admin page
 
 data/en.js              English: general vocabulary, units, examples, accepted answers
 data/fr.js              French: general vocabulary, examples, accepted answers
+data/fr-units.js        French textbook vocabulary by unité (written by tools/import-vocab.mjs)
 data/de.js              German example sentences (used when asking German → English)
 
 js/core.js              app state, progress (localStorage), lessons, stats
@@ -24,6 +25,7 @@ js/enhancements.js      improved questions/answer checking, extra units; overrid
 js/speech.js            audio button (speech synthesis)
 js/navigation.js        sidebar navigation, language choice, XP page, admin
 js/actions.js           connects buttons (data-call="…") to their functions
+js/french-units.js      practising French by unité, accepted spelling variants
 js/zuno-ai.js           answer checking with synonyms and typo tolerance, shared suggestions (Supabase)
 js/zuno-examples.js     example-sentence lookup and generation
 js/progress.js          XP, streak, lesson completion
@@ -35,6 +37,7 @@ assets/mascot/          mascot: welcome, study, celebrate, think, sleep, thumbs-
 assets/icons/           app icon (app-icon.png is the full-size original, not loaded)
 
 baseline/               data-integrity check (see baseline/README.md)
+tools/import-vocab.mjs  imports vocabulary JSON from the OCR prompt into data/fr-units.js
 docs/                   documentation; docs/prompts/ has the prompt for reading vocabulary from book photos
 .github/                deploy workflow and its scripts
 ```
@@ -58,20 +61,23 @@ The data files contain only data. They fill `window.ZUNO_DATA.en`,
 - Accepted alternative answers: `answerAlternatives`, `synonyms` or
   `translations` in the language file.
 - French textbook vocabulary: read the pages with the prompt in
-  `docs/prompts/franzoesisch-vokabeln-ocr.md`; the resulting JSON is then
-  imported into `data/fr.js`.
+  `docs/prompts/franzoesisch-vokabeln-ocr.md`, save the JSON and run
+  `node tools/import-vocab.mjs datei.json`. It only appends to
+  `data/fr-units.js` (re-running it is harmless), keeps only example
+  sentences marked as self-written (book sentences stay out, the repo is
+  public) and skips entries marked `"unsicher": true`. Units and sections
+  appear in the app automatically.
 
 German example sentences: `extraExamples` in `data/de.js` take precedence;
 `examples` fills in the words `extraExamples` does not cover.
 
 Word IDs are derived from the position of a word (`general-en-12`,
-`school-en-unit1-2-5`). Progress in localStorage is stored by these IDs, so
+`school-en-unit1-2-5`, `school-fr-unite1-2-5`). Progress in localStorage is stored by these IDs, so
 **add new words at the end** of a list or section; inserting or removing in
 the middle shifts the IDs of the words after it.
 
-After changing data, run the data check (see `baseline/README.md`). It is
-expected to fail when vocabulary was added on purpose; then regenerate the
-baseline.
+After changing data, run the data check (see `baseline/README.md`) with
+`--allow-additions`: new words pass, removed or changed ones fail.
 
 ## Publishing and version
 
@@ -108,6 +114,13 @@ contain one typo (one letter wrong, missing or extra) if the expected answer
 has at least 4 letters. A typo does not count if the typed text is itself
 another word of the app (e.g. "present" for "prevent"). Multiple choice is
 always exact. The feedback then shows the correct spelling.
+
+French unités also accept the spelling variants of the book notation
+(`js/french-units.js`): brackets (`der Schul(jahres)beginn` → Schulbeginn or
+Schuljahresbeginn), slashes (`un Allemand/une Allemande` → either form),
+placeholders (`illuminer qc` → illuminer, `etw. beleuchten` → beleuchten) and
+German without the article (`eine Reise` → Reise). The French article stays
+required, so the gender is learned with the word.
 
 ## Admin area
 

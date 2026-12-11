@@ -114,9 +114,12 @@ Nach dem JSON-Block, außerhalb davon, kurz auf Deutsch:
 1. JSON prüfen: Format, Pflichtfelder, doppelte Einträge, Zeichen
    (Apostrophe, Leerzeichen), unsichere Einträge auflisten.
 2. Unsichere Einträge mit dem Buch abgleichen (Mensch).
-3. Vokabeln in `data/fr.js` übernehmen und das Üben nach Unités einbauen
-   (der Button „Training starten“ ist bisher nur ein Platzhalter).
-4. Datenprüfung: Alle bisherigen Vokabeln müssen unverändert bleiben.
+3. Übernehmen mit `node tools/import-vocab.mjs datei.json` nach
+   `data/fr-units.js`. Neue Unités und Abschnitte erscheinen automatisch in
+   der Auswahl „Nach Unités üben“. Beispielsätze aus dem Buch werden dabei
+   ausgelassen, nur selbst formulierte übernommen.
+4. Datenprüfung mit `--allow-additions`: Alle bisherigen Vokabeln müssen
+   unverändert bleiben.
 
 Wichtig für später: Der Lernfortschritt hängt an der Position eines Worts
 in seinem Abschnitt. Neue Vokabeln werden deshalb ans Ende eines Abschnitts

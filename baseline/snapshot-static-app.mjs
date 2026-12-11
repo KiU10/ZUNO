@@ -55,6 +55,7 @@ const sandbox = vm.createContext(context);
 const uiOnly = new Set([
   "js/speech.js",
   "js/navigation.js",
+  "js/french-units.js",
   "js/progress.js",
   "js/games.js",
   "js/offline.js"
@@ -98,7 +99,8 @@ const { inventories, duplicateReport, hashes } = buildDataInventories({
   patchSnapshot: context.__patchSnapshot,
   examplesSnapshot: context.__examplesSnapshot,
   aiSnapshot: context.__aiSnapshot,
-  assets
+  assets,
+  frenchUnits: context.window.ZUNO_DATA.fr.units || {}
 });
 
 function exampleEntriesFrom(map) {
