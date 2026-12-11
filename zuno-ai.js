@@ -472,12 +472,25 @@
       .split(";")
       .map(item => item.trim());
 
-    const candidates = [
+    const candidates = unique([
+      word.translation,
       ...original,
       ...getTranslationAlternatives(word)
-    ].flatMap(germanVariants);
+    ].flatMap(germanVariants));
 
-    return unique(candidates).includes(submitted);
+    /* Ein Teil („Hintergrund“) oder die ganze Lösung wie angezeigt
+       („Hintergrund; Herkunft“). */
+    if (candidates.includes(submitted)) return true;
+
+    /* Mehrere richtige Teile, mit ; oder , getrennt, in beliebiger
+       Reihenfolge („Herkunft, Hintergrund“). */
+    const parts = String(answer)
+      .split(/[;,]/)
+      .map(normalize)
+      .filter(Boolean);
+
+    return parts.length > 1 &&
+      parts.every(part => candidates.includes(part));
   }
 
   /* =========================================
