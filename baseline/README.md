@@ -1,0 +1,46 @@
+# ZUNO data-integrity baseline
+
+This directory contains the read-only data-preservation baseline for the ZUNO3
+architecture migration.
+
+## Files
+
+- `generate-data-integrity-baseline.mjs` recreates the baseline from the two
+  pinned historical HTML commits and the current local modules.
+- `zuno-data-integrity.json` contains the exact inventories, source hashes,
+  category hashes, complete hash, and duplicate/inconsistency report.
+- `validate-data-integrity.mjs` verifies the baseline and can compare a future
+  candidate snapshot with:
+
+  ```text
+  node baseline/validate-data-integrity.mjs --candidate path/to/candidate.json
+  ```
+
+## Reproducibility
+
+The generator uses no packages or installation. It reads the pinned historical
+commits over HTTPS and executes them with a minimal DOM/storage stub so that
+the actual data objects, IDs, and runtime transformations are captured.
+
+The candidate snapshot must use the same `schemaVersion` and `inventories`
+structure as `zuno-data-integrity.json`. It should contain exact migrated data,
+not normalized or rewritten values.
+
+## Scope
+
+The baseline includes:
+
+- General English and French vocabulary, with IDs and normalized keys.
+- Additional English vocabulary from the historical patch.
+- Textbook units, sections, entry IDs, and ordering.
+- Core, patched, and runtime example sentences.
+- German example text/highlight pairs.
+- Legacy, English, German, and French accepted-answer alternatives.
+- LocalStorage key names, expected storage types, parsed types, and defaults.
+- Referenced local assets with byte counts and SHA-256 hashes.
+- Duplicate and inconsistency reports.
+
+The baseline does not include user-specific LocalStorage values, because those
+vary by browser and are not repository data. It also does not include remotely
+approved Supabase suggestions, because those values are dynamic and not
+available as a deterministic source artifact.
