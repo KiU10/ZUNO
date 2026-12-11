@@ -140,6 +140,17 @@ function entryId(item) {
   return undefined;
 }
 
+/* With --allow-reworded-examples, sentence texts may differ (the sentences
+   were reworded on purpose); every word must still have as many sentences. */
+let rewordedExamples = false;
+let rewordedCount = 0;
+
+function isRewordable(where) {
+  return rewordedExamples &&
+    where.startsWith("examples") &&
+    (/\.sentences\[\d+\]$/.test(where) || /\.text$/.test(where));
+}
+
 function missingParts(expected, actual, where, out) {
   if (out.length >= 20) return out;
 
@@ -184,6 +195,11 @@ function missingParts(expected, actual, where, out) {
   }
 
   if (expected !== actual) {
+    if (isRewordable(where) && typeof expected === "string" && typeof actual === "string" && actual.trim()) {
+      rewordedCount += 1;
+      return out;
+    }
+
     out.push(where + ": changed " + JSON.stringify(expected) + " -> " + JSON.stringify(actual));
   }
 
@@ -211,12 +227,17 @@ function compareInventory(baseline, candidate, ignoreCodeAssets, allowAdditions)
       continue;
     }
 
-    if (allowAdditions) {
+    if (allowAdditions || (rewordedExamples && category === "examples")) {
+      const before = rewordedCount;
       const missing = missingParts(expected, actual, category, []);
 
       missing.forEach(item => fail(item));
 
-      if (!missing.length && JSON.stringify(actual) !== JSON.stringify(expected)) {
+      if (rewordedCount > before) {
+        console.log(`Note: ${category}: ${rewordedCount - before} sentences reworded (allowed).`);
+      }
+
+      if (!missing.length && allowAdditions && JSON.stringify(actual) !== JSON.stringify(expected)) {
         console.log(`Note: ${category} has additions (allowed).`);
       }
 
@@ -228,8 +249,8 @@ function compareInventory(baseline, candidate, ignoreCodeAssets, allowAdditions)
     }
   }
 
-  /* With additions, new duplicates can appear legitimately. */
-  if (!allowAdditions &&
+  /* With additions or reworded sentences, the duplicate report changes legitimately. */
+  if (!allowAdditions && !rewordedExamples &&
       JSON.stringify(candidate.duplicates) !== JSON.stringify(baseline.duplicates)) {
     fail("Duplicate/inconsistency report differs from the baseline.");
   }
@@ -257,6 +278,8 @@ const candidate = readJson(path.resolve(candidatePath));
 if (!candidate) {
   process.exit(1);
 }
+
+rewordedExamples = args.includes("--allow-reworded-examples");
 
 compareInventory(
   baseline,

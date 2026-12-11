@@ -229,7 +229,12 @@ function renderAnswerArea(word) {
       : 'Deutsche Übersetzung eingeben …';
     input.autocomplete = 'off';
     input.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') submitTypedAnswer();
+      if (event.key !== 'Enter') return;
+      /* Bei falscher Antwort bekommt „Weiter“ den Fokus. Ohne
+         preventDefault würde derselbe Enter-Druck ihn gleich auslösen
+         und die Lösung überspringen. Ein zweites Enter geht weiter. */
+      event.preventDefault();
+      submitTypedAnswer();
     });
     area.appendChild(input);
     const button = document.createElement('button');

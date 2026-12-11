@@ -11,9 +11,10 @@
     Florians Fortschritt ab). Neue Abschnitte und Wörter kommen ans Ende.
   - Ein Wort, das im Abschnitt schon steht (gleiches Französisch und
     Deutsch), wird übersprungen. Ein erneuter Import ist also harmlos.
-  - Beispielsätze werden nur übernommen, wenn sie selbst formuliert sind
-    ("pruefung" enthält "selbst formuliert"). Sätze aus dem Buch bleiben
-    draußen, weil das Repo öffentlich ist.
+  - Der Prompt liefert keine Beispielsätze mehr. Enthält eine ältere Datei
+    noch beispiel_fr/beispiel_de, werden sie nur übernommen, wenn sie selbst
+    formuliert sind ("pruefung" enthält "selbst formuliert"). Sätze aus dem
+    Buch bleiben draußen, weil das Repo öffentlich ist.
   - Einträge mit "unsicher": true werden nicht übernommen, sondern gemeldet.
 
   Danach prüfen:

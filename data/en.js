@@ -271,214 +271,214 @@ wonderful|wunderbar|B1`,
 
   /* Englische Beispielsätze (Grundbestand) */
   examples: {
-    achieve: ["She worked hard to achieve her goal.", "You can achieve a lot with practice.", "Our team wants to achieve something special."],
-    actual: ["The actual reason was quite different.", "What is the actual cost of the trip?", "His actual job is more interesting than it sounds."],
-    admit: ["He had to admit that he was wrong.", "I admit that the task was difficult.", "She didn't want to admit her mistake."],
-    afford: ["We can't afford a new computer right now.", "Can you afford to buy those shoes?", "They could not afford the expensive hotel."],
-    although: ["Although it was raining, we went outside.", "Although she was tired, she kept studying.", "He smiled although he was nervous."],
-    "the day after tomorrow": ["We are leaving the day after tomorrow.", "The match is the day after tomorrow.", "I'll finish the project the day after tomorrow."],
-    "to overhear": ["I overheard them talking about the trip.", "She didn't mean to overhear the conversation.", "We overheard an interesting discussion."],
-    terrace: ["We had breakfast on the terrace.", "The terrace has a beautiful view.", "They sat outside on the terrace."],
-    hopefully: ["Hopefully, the weather will be better tomorrow.", "Hopefully, we can visit Australia one day.", "The bus will hopefully arrive soon."],
-    "to sting": ["Be careful, because some jellyfish can sting.", "A bee can sting if it feels threatened.", "The nettles may sting your skin."],
-    shark: ["A shark was swimming near the boat.", "Some sharks live close to the coast.", "The documentary was about a great white shark."],
-    "to prevent": ["The fence helps to prevent accidents.", "We should prevent plastic from entering the ocean.", "Good preparation can prevent mistakes."],
-    responsible: ["Everyone is responsible for their own work.", "She is responsible for organizing the presentation.", "Being responsible means keeping your promises."],
-    recent: ["Have you read the recent news?", "Recent changes have improved the app.", "The most recent episode was exciting."],
-    overview: ["The teacher gave us an overview of the topic.", "This chart provides an overview of the results.", "Let's start with a short overview."],
-    "to enable sb to do sth": ["The new system enables us to work faster.", "This app enables students to practise vocabulary.", "The map enables visitors to find the museum."],
-    determined: ["She was determined to finish the race.", "He remained determined despite the difficulties.", "They are determined to improve their English."],
-    upright: ["Please keep the box upright.", "The bottle must stay upright.", "He stood upright and looked ahead."],
-    desperate: ["They were desperate to find a solution.", "She felt desperate after losing her passport.", "It was a desperate attempt to save the project."],
-    "to glow": ["The stars seemed to glow in the dark.", "The screen began to glow.", "The windows glowed warmly at night."],
-    "to sigh": ["He sighed with relief.", "She sighed and closed the book.", "I heard him sigh quietly."],
-    "G'day!": ["G'day, mate! How are you?", "He smiled and said, 'G'day!'", "They greeted us with a friendly 'G'day!'"],
-    "box jellyfish": ["A box jellyfish can be dangerous.", "The warning sign showed a box jellyfish.", "They learned about the box jellyfish at the aquarium."],
-    "rip current": ["A rip current can pull swimmers away from the shore.", "The beach has warning signs about rip currents.", "Always follow the lifeguard's advice near a rip current."],
-    heatwave: ["The heatwave lasted for several days.", "People looked for shade during the heatwave.", "The heatwave made travelling difficult."],
-    plain: ["The cattle were grazing on the wide plain.", "A river crossed the grassy plain.", "The plain stretched as far as we could see."],
-    vocabulary: ["The teacher asked us to learn the new vocabulary.", "Reading every day can improve your vocabulary.", "I wrote the vocabulary in my notebook."],
-    "native speaker": ["A native speaker can help you practise pronunciation.", "She talked to a native speaker online.", "The class listened to a native speaker."],
-    "official language": ["English is an official language in Australia.", "The country has more than one official language.", "We learned about the official language."],
-    "to communicate": ["People use language to communicate.", "It is important to communicate clearly.", "They communicate in English."],
-    "to learn by heart": ["We have to learn these words by heart.", "She learned the poem by heart.", "I use flashcards to learn vocabulary by heart."],
-    "to make progress": ["You make progress when you practise regularly.", "Our group has made progress.", "She wants to make progress in English."],
-    "to be short of sth": ["We are short of time, so let's hurry.", "The team is short of players today.", "They were short of money during the trip."],
-    "to bump into sb": ["I bumped into an old friend in town.", "She didn't expect to bump into her teacher.", "We bumped into our neighbours at the station."],
-    "to apply for": ["He wants to apply for a summer job.", "She decided to apply for a place at the school.", "You can apply for the position online."],
-    "to immigrate": ["Their family decided to immigrate to Australia.", "Many people immigrate to find new opportunities.", "He plans to immigrate next year."],
-    "to emigrate": ["They chose to emigrate from their home country.", "Her grandparents emigrated many years ago.", "Some families emigrate for work."],
-    "to settle": ["They decided to settle near the coast.", "Her family settled in Australia.", "It took time to settle into the new school."],
-    ancestor: ["An ancestor lived here many generations ago.", "She learned about an ancestor in history class.", "Our ancestors passed down many traditions."],
-    community: ["The community worked together on the project.", "A strong community supports its members.", "They are an important part of the community."],
-    "to respect": ["We should respect other people's traditions.", "The students respect their teacher.", "It is important to respect nature."],
-    "to distract": ["Noise can distract you while you study.", "Please don't distract the speaker.", "The bright screen distracted me."],
-    handout: ["The teacher gave us a handout.", "Use the handout to follow the presentation.", "I wrote my notes on the handout."],
-    chart: ["The chart shows the results.", "We created a chart for our presentation.", "Look at the chart on the screen."],
-    graph: ["The graph shows how the numbers changed.", "She explained the graph to the class.", "The graph makes the results easier to understand."]
+    achieve: ["She worked really hard to achieve her goal.", "You can achieve a lot with regular practice.", "Our team wants to achieve something really special."],
+    actual: ["The actual reason was very different.", "What is the actual cost of the school trip?", "His actual job is more exciting than it sounds."],
+    admit: ["He had to admit that he had been wrong.", "I admit that the homework was difficult.", "She didn't want to admit her little mistake."],
+    afford: ["We can't afford a new laptop right now.", "Can you afford to buy those trainers?", "They could not afford the fancy hotel."],
+    although: ["Although it was raining, we played outside.", "Although she was tired, she kept reading.", "He smiled although he felt nervous."],
+    "the day after tomorrow": ["We are leaving for the coast the day after tomorrow.", "The final is the day after tomorrow.", "I'll hand in the project the day after tomorrow."],
+    "to overhear": ["I overheard them talking about the holiday.", "She didn't mean to overhear the phone call.", "We overheard a funny discussion."],
+    terrace: ["We had lunch on the terrace.", "The terrace has a wonderful view.", "They sat outside on the sunny terrace."],
+    hopefully: ["Hopefully, the weather will be nicer tomorrow.", "Hopefully, we can visit Australia next year.", "The train will hopefully arrive soon."],
+    "to sting": ["Watch out, because some jellyfish can sting.", "A bee can sting if it feels in danger.", "The nettles may sting your legs."],
+    shark: ["A shark was swimming close to the boat.", "Some sharks live near the beach.", "The film was about a great white shark."],
+    "to prevent": ["The railing helps to prevent accidents.", "We should prevent rubbish from entering the ocean.", "Careful preparation can prevent mistakes."],
+    responsible: ["Everyone is responsible for their own homework.", "She is responsible for planning the presentation.", "Being responsible means keeping your word."],
+    recent: ["Have you seen the recent news?", "Recent updates have improved the app.", "The most recent episode was really exciting."],
+    overview: ["The teacher gave us a quick overview of the topic.", "This table provides an overview of the results.", "Let's begin with a short overview."],
+    "to enable sb to do sth": ["The new system enables us to work more quickly.", "This app enables students to practise new words.", "The map enables visitors to find the old castle."],
+    determined: ["She was determined to finish the marathon.", "He remained determined despite all the problems.", "They are determined to improve their French."],
+    upright: ["Please keep the parcel upright.", "The jar must stay upright.", "He stood upright and looked straight ahead."],
+    desperate: ["They were desperate to find an answer.", "She felt desperate after losing her phone.", "It was a desperate attempt to rescue the project."],
+    "to glow": ["The stars seemed to glow in the night sky.", "The display began to glow.", "The windows glowed brightly at night."],
+    "to sigh": ["He sighed with great relief.", "She sighed and closed her diary.", "I heard him sigh softly."],
+    "G'day!": ["G'day, mate! How's it going?", "She smiled and said, 'G'day!'", "They welcomed us with a friendly 'G'day!'"],
+    "box jellyfish": ["A box jellyfish can be very dangerous.", "The warning sign showed a picture of a box jellyfish.", "They learned about the box jellyfish on a school trip."],
+    "rip current": ["A rip current can pull swimmers far from the shore.", "The bay has warning signs about rip currents.", "Always listen to the lifeguard near a rip current."],
+    heatwave: ["The heatwave lasted for over a week.", "People looked for cool places during the heatwave.", "The heatwave made the journey difficult."],
+    plain: ["The sheep were grazing on the wide plain.", "A small river crossed the grassy plain.", "The plain stretched as far as the eye could see."],
+    vocabulary: ["The teacher asked us to revise the new vocabulary.", "Reading every evening can improve your vocabulary.", "I wrote the vocabulary in my exercise book."],
+    "native speaker": ["A native speaker can help you work on your pronunciation.", "She chatted to a native speaker online.", "The class listened carefully to a native speaker."],
+    "official language": ["English is an official language in New Zealand.", "The country has more than one official language, like Canada.", "We talked about the official language in class."],
+    "to communicate": ["People use language to communicate with each other.", "It is important to communicate clearly in a team.", "They communicate in English at work."],
+    "to learn by heart": ["We have to learn these phrases by heart.", "She learned the song by heart.", "I use cards to learn vocabulary by heart."],
+    "to make progress": ["You make progress when you practise every day.", "Our group has made progress this week.", "She wants to make progress in Spanish."],
+    "to be short of sth": ["We are short of time, so let's be quick.", "The team is short of players this weekend.", "They were short of money during the holiday."],
+    "to bump into sb": ["I bumped into an old friend at the shopping centre.", "She didn't expect to bump into her coach.", "We bumped into our neighbours at the bus stop."],
+    "to apply for": ["He wants to apply for a holiday job.", "She decided to apply for a place at the college.", "You can apply for the job online."],
+    "to immigrate": ["Their family decided to immigrate to Canada.", "Many people immigrate to find new chances.", "He plans to immigrate in two years."],
+    "to emigrate": ["They chose to emigrate from their homeland.", "Her grandparents emigrated a long time ago.", "Some families emigrate to find work."],
+    "to settle": ["They decided to settle near the sea.", "Her family settled in New Zealand.", "It took a while to settle into the new class."],
+    ancestor: ["An ancestor lived in this village many generations ago.", "She found out about an ancestor in history lessons.", "Our ancestors passed down many old traditions."],
+    community: ["The community worked together on the garden.", "A strong community looks after its members.", "They are an important part of the local community."],
+    "to respect": ["We should respect other people's customs.", "The pupils respect their teacher.", "It is important to respect the environment."],
+    "to distract": ["Noise can distract you while you do homework.", "Please don't distract the presenter.", "The flashing screen distracted me."],
+    handout: ["The teacher gave everyone a handout.", "Use the handout to follow the talk.", "I made my notes on the handout."],
+    chart: ["The chart shows the survey results.", "We designed a chart for our presentation.", "Look at the chart on the board."],
+    graph: ["The graph shows how the prices changed.", "She explained the graph to her classmates.", "The graph makes the numbers easier to understand."]
   },
 
   /* Überarbeitete englische Beispielsätze; ersetzen gleichnamige Einträge aus `examples` */
   curatedExamples: {
     'to overhear': [
-      'I overheard my neighbours talking about their holiday.',
-      'She accidentally overheard an interesting conversation.',
-      'We overheard the announcement while waiting for the train.'
+      'I overheard my neighbours talking about their trip.',
+      'She accidentally overheard a strange conversation.',
+      'We overheard the announcement while waiting for the bus.'
     ],
     achieve: [
-      'She trained every day to achieve her goal.',
-      'Our team achieved an important victory.',
-      'You can achieve great things if you keep practising.'
+      'She trained hard every day to achieve her goal.',
+      'Our team achieved an important win.',
+      'You can achieve amazing things if you keep practising.'
     ],
     'to be short of sth': [
-      'We are short of time, so let us take the earlier bus.',
-      'The team is short of players before the final.',
-      'They were short of money, so they cooked at home.'
+      'We are short of time, so let us take the earlier train.',
+      'The team is short of players before the big match.',
+      'They were short of money, so they ate at home.'
     ],
     'to immigrate': [
-      'Her grandparents immigrated to Australia in the 1950s.',
-      'Many people immigrate to build a safer life.',
-      'The family immigrated together and settled near the coast.'
+      'Her grandparents immigrated to Australia in the 1960s.',
+      'Many people immigrate to build a better life.',
+      'The family immigrated together and settled near the beach.'
     ],
     'to emigrate': [
-      'They emigrated from Ireland to start over abroad.',
-      'He emigrated when he found work in another country.',
-      'Her family emigrated several generations ago.'
+      'They emigrated from Scotland to start a new life abroad.',
+      'He emigrated when he got a job in another country.',
+      'Her family emigrated many generations ago.'
     ],
     immigrant: [
-      'The museum recorded the stories of immigrant families.',
-      'As a young immigrant, he had to learn a new language.',
-      'The city welcomed immigrants from many countries.'
+      'The museum collected the stories of immigrant families.',
+      'As a young immigrant, she had to learn a new language.',
+      'The town welcomed immigrants from all over the world.'
     ],
     immigration: [
-      'The class discussed immigration and its effect on communities.',
-      'Immigration has shaped the history of the country.',
-      'The report explains recent changes to immigration.'
+      'The class talked about immigration and its effect on communities.',
+      'Immigration has shaped the history of the nation.',
+      'The article explains recent changes to immigration.'
     ],
     migration: [
-      'Bird migration begins when the weather turns cold.',
-      'The map shows the migration of families across the region.',
-      'Seasonal migration brings the animals to the coast.'
+      'Bird migration starts when the weather gets cold.',
+      'The map shows the migration of families across the continent.',
+      'Seasonal migration brings the whales to the coast.'
     ],
     'to apply (for)': [
-      'I want to apply for a weekend job at the bookshop.',
-      'She applied for a place on the exchange programme.',
-      'You need to apply before the closing date.'
+      'I want to apply for a Saturday job at the bookshop.',
+      'She applied for a place on the school exchange.',
+      'You need to apply before the deadline.'
     ],
     'to bump into sb': [
-      'I bumped into my cousin at the station.',
-      'We often bump into our neighbours at the market.',
-      'She bumped into an old friend on her way home.'
+      'I bumped into my aunt at the station.',
+      'We often bump into our neighbours at the supermarket.',
+      'She bumped into a former classmate on her way home.'
     ],
     'to learn by heart': [
-      'We had to learn the short poem by heart.',
-      'He learned the speech by heart before the presentation.',
-      'I learn new phrases by heart by saying them aloud.'
+      'We had to learn the funny poem by heart.',
+      'He learned his lines by heart before the play.',
+      'I learn new words by heart by repeating them aloud.'
     ],
     'to make progress': [
-      'After a month of practice, she made real progress.',
-      'You make progress when you keep trying.',
-      'The group has made progress on its project.'
+      'After a few weeks of practice, she made real progress.',
+      'You make progress when you don\'t give up.',
+      'The group has made progress on its presentation.'
     ],
     'to communicate': [
-      'The radio helps the rescue team communicate in the outback.',
-      'They communicate clearly even when the room is noisy.',
-      'A smile can help people communicate across languages.'
+      'The radio helps the rangers communicate in the outback.',
+      'They communicate clearly even when the hall is noisy.',
+      'A smile can help people communicate without words.'
     ],
     'to prevent': [
-      'A helmet can prevent serious head injuries.',
-      'The warning signs help prevent accidents near the water.',
-      'Good planning can prevent delays.'
+      'A helmet can prevent serious injuries.',
+      'The warning signs help prevent accidents near the river.',
+      'Careful planning can prevent delays.'
     ],
     'to assist': [
-      'A guide assisted the visitors at the wildlife centre.',
-      'The new ramp assists people who use wheelchairs.',
-      'Volunteers came to assist after the storm.'
+      'A ranger assisted the visitors at the wildlife park.',
+      'The new lift assists people who use wheelchairs.',
+      'Neighbours came to assist after the flood.'
     ],
     'to settle': [
-      'They settled in a small town near the sea.',
-      'It took a few weeks to settle into her new school.',
-      'The family settled near relatives after moving abroad.'
+      'They settled in a little town by the sea.',
+      'It took a few days to settle into her new school.',
+      'The family settled near their cousins after moving abroad.'
     ],
     'to be stuck': [
-      'Our car was stuck in the mud after the rain.',
-      'I got stuck on the last question in the quiz.',
-      'The hikers were stuck until the rescue team arrived.'
+      'Our van was stuck in the mud after the storm.',
+      'I got stuck on the last question of the test.',
+      'The climbers were stuck until help arrived.'
     ],
     'to respect': [
-      'Visitors should respect the signs on the sacred site.',
-      'We respect one another’s beliefs.',
-      'The students respect the local community’s traditions.'
+      'Visitors should respect the rules at the sacred site.',
+      'We respect each other\'s beliefs.',
+      'The pupils respect the local community’s customs.'
     ],
     'to distract': [
-      'Please put your phone away; it distracts everyone.',
-      'The loud music distracted me from my reading.',
-      'She closed the door to avoid being distracted.'
+      'Please put your phone away; it distracts the whole class.',
+      'The loud TV distracted me from my book.',
+      'She shut the door to avoid being distracted.'
     ],
     community: [
-      'The community organised a clean-up at the beach.',
-      'A close-knit community supported the new family.',
-      'The community centre offers free activities for children.'
+      'The community organised a clean-up in the park.',
+      'A close-knit community helped the new family.',
+      'The community centre offers free courses for children.'
     ],
     ancestor: [
-      'An ancestor of mine came to Australia long ago.',
-      'The old photograph showed one of her ancestors.',
-      'They learned how their ancestors lived from the museum exhibit.'
+      'An ancestor of mine came to New Zealand long ago.',
+      'The old picture showed one of her ancestors.',
+      'They learned how their ancestors lived from the exhibition.'
     ],
     'to glow': [
-      'The lighthouse began to glow as the sun went down.',
-      'Her lantern glowed in the dark tent.',
-      'The windows glowed warmly on the cold evening.'
+      'The lighthouse began to glow as night fell.',
+      'His torch glowed in the dark tent.',
+      'The windows glowed warmly on the winter evening.'
     ],
     'to sigh': [
-      'He sighed with relief when the missing dog came home.',
-      'She sighed and looked at the long list of chores.',
-      'I heard him sigh after the difficult exam.'
+      'He sighed with relief when the lost cat came home.',
+      'She sighed and looked at the long list of tasks.',
+      'I heard him sigh after the hard test.'
     ],
     'to sting': [
-      'A bee may sting if it feels threatened.',
-      'The jellyfish can sting swimmers near the shore.',
-      'The nettle stung his hand when he touched it.'
+      'A wasp may sting if it feels threatened.',
+      'The jellyfish can sting swimmers close to the beach.',
+      'The nettle stung her hand when she touched it.'
     ],
     'to succeed (in)': [
-      'She succeeded in finding the right track.',
-      'With practice, he succeeded in speaking more confidently.',
-      'The team succeeded in raising money for the shelter.'
+      'She succeeded in finding the right path.',
+      'With practice, he succeeded in speaking more fluently.',
+      'The class succeeded in raising money for the animal shelter.'
     ],
     'to manage (to do sth)': [
-      'We managed to catch the last bus.',
-      'He managed to finish the project before dinner.',
-      'Can you manage to carry both bags?'
+      'We managed to catch the last train.',
+      'He managed to finish his homework before dinner.',
+      'Can you manage to carry both boxes?'
     ],
     'to head (for/to)': [
-      'At sunrise, we headed for the coast.',
-      'They headed to the station after lunch.',
-      'The hikers headed for the shelter before the storm.'
+      'At dawn, we headed for the beach.',
+      'They headed to the bus stop after school.',
+      'The walkers headed for the hut before the storm.'
     ],
     'box jellyfish': [
-      'A box jellyfish drifted near the warning buoy.',
-      'The sign warns swimmers about box jellyfish.',
-      'The guide explained why box jellyfish can be dangerous.'
+      'A box jellyfish floated near the warning buoy.',
+      'The sign on the beach warns swimmers about box jellyfish.',
+      'The ranger explained why box jellyfish can be dangerous.'
     ],
     'rip current': [
-      'The lifeguard spotted a rip current near the rocks.',
-      'A rip current can pull swimmers away from the shore.',
-      'The beach is closed because of a strong rip current.'
+      'The lifeguard noticed a rip current near the rocks.',
+      'A rip current can pull swimmers far from the shore.',
+      'The beach is closed because of a dangerous rip current.'
     ],
     heatwave: [
-      'During the heatwave, the library stayed open late.',
-      'The heatwave dried out the garden.',
-      'People carried extra water during the heatwave.'
+      'During the heatwave, the pool stayed open late.',
+      'The heatwave dried out the fields.',
+      'People took extra water with them during the heatwave.'
     ],
     'native speaker': [
-      'A native speaker helped us practise the dialogue.',
-      'She spoke with a native speaker during her exchange.',
-      'The class asked a native speaker about local expressions.'
+      'A native speaker helped us rehearse the dialogue.',
+      'She talked with a native speaker during her stay abroad.',
+      'The class asked a native speaker about typical expressions.'
     ],
     'official language': [
-      'English is an official language in Australia.',
-      'The country recognises more than one official language.',
-      'They translated the notice into the official language.'
+      'English is an official language in New Zealand.',
+      'The nation recognises more than one official language.',
+      'They translated the sign into the official language.'
     ]
   },
 
@@ -1023,332 +1023,332 @@ wonderful|wunderbar|B1`,
   /* Weitere englische Beispielsätze */
   extraExamples: {
     communication: [
-      "Good communication helps a team work together.",
-      "Clear communication can prevent misunderstandings."
+      "Good communication helps a group work together.",
+      "Clear communication can prevent many misunderstandings."
     ],
     language: [
-      "Learning a new language takes time and practice.",
-      "Body language can communicate feelings without words."
+      "Learning a new language takes time and patience.",
+      "Body language can show feelings without words."
     ],
     "to speak": [
-      "She speaks three languages fluently.",
-      "We spoke to a local guide during our trip."
+      "She speaks four languages fluently.",
+      "We spoke to a friendly guide during our holiday."
     ],
     "to understand": [
-      "I finally understood the instructions.",
-      "It is important to understand different points of view."
+      "I finally understood the rules.",
+      "It is important to understand other points of view."
     ],
     "to translate": [
-      "He translated the article into German.",
-      "Can you translate this sentence for me?"
+      "He translated the letter into German.",
+      "Can you translate this text for me?"
     ],
     translation: [
-      "I checked the translation in a dictionary.",
-      "Some expressions are difficult to translate."
+      "I checked the translation in my dictionary.",
+      "Some idioms are difficult to translate."
     ],
     accent: [
-      "Her Australian accent was easy to recognise.",
-      "He speaks English with a slight German accent."
+      "Her Irish accent was easy to recognise.",
+      "He speaks English with a slight French accent."
     ],
     "to pronounce": [
-      "How do you pronounce this word?",
-      "She pronounced every word very clearly."
+      "How do you pronounce this name?",
+      "She pronounced every sentence very clearly."
     ],
     pronunciation: [
-      "Regular practice can improve your pronunciation.",
-      "The teacher corrected my pronunciation."
+      "Daily practice can improve your pronunciation.",
+      "The teacher helped me with my pronunciation."
     ],
     fluent: [
-      "She is fluent in English and French.",
-      "He became more fluent after living abroad."
+      "She is fluent in English and Spanish.",
+      "He became more fluent after a year abroad."
     ],
     "to improve": [
-      "Her English improved during the exchange.",
-      "You can improve your vocabulary by reading."
+      "Her English improved during her stay in London.",
+      "You can improve your vocabulary by reading books."
     ],
     "to apply (to)": [
-      "The rule applies to everyone in the class.",
-      "This discount applies to students."
+      "The rule applies to everyone in the school.",
+      "This offer applies to students."
     ],
     "civil rights": [
-      "The movement fought for equal civil rights.",
-      "Civil rights protect people's freedoms."
+      "The movement fought hard for equal civil rights.",
+      "Civil rights protect the freedoms of all people."
     ],
     segregation: [
-      "The law helped bring an end to segregation.",
-      "The museum explains the history of segregation."
+      "The new law helped bring an end to segregation.",
+      "The exhibition explains the history of segregation."
     ],
     "to be in progress": [
-      "The construction work is still in progress.",
-      "Several projects were in progress at the same time."
+      "The building work is still in progress.",
+      "Several projects were in progress at once."
     ],
     "to pass (on)": [
-      "She passed the message on to her classmates.",
-      "My grandfather passed on many family traditions."
+      "She passed the news on to her classmates.",
+      "My grandmother passed on many family recipes."
     ],
     "to head (for/to)": [
-      "We headed for the coast after breakfast.",
-      "The hikers are heading towards the mountain."
+      "We headed for the beach after breakfast.",
+      "The walkers are heading towards the hills."
     ],
     "to bring up": [
-      "She brought up an interesting question.",
-      "He did not want to bring up the problem."
+      "She brought up a clever question.",
+      "He did not want to bring up the topic."
     ],
     responsibility: [
-      "Everyone has a responsibility to protect nature.",
-      "Taking responsibility is part of growing up."
+      "Everyone has a responsibility to protect the planet.",
+      "Taking responsibility is part of growing older."
     ],
     "to take responsibility": [
-      "He took responsibility for his mistake.",
-      "We should take responsibility for our actions."
+      "He took responsibility for the mistake.",
+      "We should take responsibility for what we do."
     ],
     "to be responsible for": [
-      "She is responsible for organising the event.",
-      "Who was responsible for the decision?"
+      "She is responsible for organising the school party.",
+      "Who was responsible for the plan?"
     ],
     "the outback": [
-      "The Australian Outback covers a huge area.",
-      "We watched a documentary about life in the Outback."
+      "The Australian Outback covers an enormous area.",
+      "We watched a film about life in the Outback."
     ],
     "Australia Day": [
-      "Australia Day is celebrated on 26 January.",
-      "We discussed the different views on Australia Day."
+      "Australia Day takes place on 26 January.",
+      "We talked about the different opinions on Australia Day."
     ],
     mate: [
-      "He called his best friend his mate.",
-      "She went to the beach with her mates."
+      "He always called his best friend his mate.",
+      "She went to the beach with her mates on Saturday."
     ],
     barbecue: [
-      "We had a barbecue in the garden.",
-      "They invited their neighbours to a barbecue."
+      "We had a barbecue in the back garden.",
+      "They invited their friends to a barbecue."
     ],
     "to cancel": [
-      "They cancelled the match because of the rain.",
-      "I had to cancel my appointment."
+      "They cancelled the game because of the storm.",
+      "I had to cancel my dentist appointment."
     ],
     "to sweep": [
-      "The wind swept the leaves across the road.",
-      "She swept the floor after dinner."
+      "The wind swept the leaves across the street.",
+      "She swept the kitchen floor after dinner."
     ],
     opal: [
-      "The jewellery shop displayed a beautiful opal.",
-      "Australia is famous for its opals."
+      "The shop window displayed a beautiful opal.",
+      "Australia is well known for its opals."
     ],
     "to migrate": [
-      "Some birds migrate south for the winter.",
-      "Many families migrated to the city."
+      "Some birds migrate south for the cold months.",
+      "Many families migrated to the big cities."
     ],
     generation: [
-      "Each generation experiences a different world.",
-      "The tradition has been passed down for generations."
+      "Each generation grows up in a different world.",
+      "The custom has been passed down for generations."
     ],
     background: [
-      "She comes from a musical background.",
-      "His family background influenced his childhood."
+      "She comes from a sporty background.",
+      "His family background shaped his childhood."
     ],
     ownership: [
-      "The document proves ownership of the land.",
-      "The question of land ownership is complicated."
+      "The papers prove ownership of the farm.",
+      "The question of land ownership is difficult."
     ],
     "to own": [
-      "They own a small house near the coast.",
-      "My uncle owns a local restaurant."
+      "They own a small cottage near the coast.",
+      "My aunt owns a little café."
     ],
     traditional: [
-      "They wore traditional clothes at the festival.",
-      "The restaurant serves traditional food."
+      "They wore traditional costumes at the festival.",
+      "The café serves traditional dishes."
     ],
     culture: [
-      "Music is an important part of Australian culture.",
-      "Travelling allows us to experience another culture."
+      "Sport is an important part of Australian culture.",
+      "Travelling lets us experience another culture."
     ],
     custom: [
-      "It is a local custom to greet visitors warmly.",
-      "We learned about an unusual wedding custom."
+      "It is a local custom to welcome guests warmly.",
+      "We read about an unusual wedding custom."
     ],
     belief: [
-      "Everyone has the right to their own beliefs.",
-      "Her belief in the project never changed."
+      "Every person has the right to their own beliefs.",
+      "Her belief in the plan never changed."
     ],
     sacred: [
-      "The mountain is sacred to the local community.",
-      "Visitors should respect sacred places."
+      "The hill is sacred to the local community.",
+      "Tourists should respect sacred places."
     ],
     "to belong to": [
-      "This land belongs to the local community.",
-      "The book belongs to my sister."
+      "This forest belongs to the local community.",
+      "The bike belongs to my sister."
     ],
     "to protect": [
-      "We must protect endangered animals.",
-      "The rules protect the environment."
+      "We must protect rare animals.",
+      "The new rules protect the environment."
     ],
     history: [
-      "The museum tells the history of the region.",
-      "History helps us understand the present."
+      "The museum tells the history of the town.",
+      "History helps us understand today's world."
     ],
     presentation: [
-      "She gave a presentation about climate change.",
-      "The presentation included several useful graphs."
+      "She gave a presentation about the ocean.",
+      "The presentation included some helpful graphs."
     ],
     "to present": [
-      "He presented the results to the class.",
-      "They will present their project tomorrow."
+      "He presented the results to his classmates.",
+      "They will present their poster tomorrow."
     ],
     "to introduce": [
-      "The teacher introduced a new topic.",
-      "She introduced me to her friends."
+      "The teacher introduced a new unit.",
+      "She introduced me to her cousins."
     ],
     "to prepare": [
-      "We prepared everything before the presentation.",
-      "She is preparing for her English test."
+      "We prepared everything before the talk.",
+      "She is preparing for her maths test."
     ],
     "to explain": [
-      "Could you explain the question again?",
-      "The teacher explained the grammar rule."
+      "Could you explain the task again?",
+      "The teacher explained the new rule."
     ],
     "to summarize": [
-      "Can you summarize the article in three sentences?",
-      "She summarized the main points."
+      "Can you summarize the story in three sentences?",
+      "She summarized the most important points."
     ],
     "to make eye contact": [
-      "Good speakers make eye contact with their audience.",
-      "He made eye contact before answering."
+      "Good speakers make eye contact with the audience.",
+      "He made eye contact before he answered."
     ],
     "to enable sb to do sth": [
-      "The new app enables students to practise anywhere.",
-      "The bridge enabled people to cross the river."
+      "The new app enables students to practise on the go.",
+      "The ferry enabled people to cross the bay."
     ],
     "to frown": [
-      "She frowned when she read the message.",
-      "He frowned in confusion."
+      "She frowned when she read the text message.",
+      "He frowned because he was confused."
     ],
     "to sink": [
-      "The boat began to sink slowly.",
-      "The stone sank to the bottom of the lake."
+      "The ship began to sink slowly.",
+      "The coin sank to the bottom of the pond."
     ],
     "to keep in mind": [
-      "Keep in mind that the deadline is tomorrow.",
-      "We should keep the instructions in mind."
+      "Keep in mind that the test is tomorrow.",
+      "We should keep the safety rules in mind."
     ],
     wool: [
-      "The farmer sells wool from his sheep.",
-      "This jumper is made from soft wool."
+      "The farmer sells wool from his sheep at the market.",
+      "This scarf is made from soft wool."
     ],
     passion: [
-      "She has a passion for wildlife photography.",
-      "His passion for music started at a young age."
+      "She has a passion for nature photography.",
+      "His passion for football started when he was little."
     ],
     gradual: [
-      "The change was gradual rather than sudden.",
-      "There has been a gradual increase in temperature."
+      "The change was gradual, not sudden.",
+      "There has been a gradual rise in temperature."
     ],
     distant: [
-      "We could see a distant mountain.",
-      "The village is distant from the nearest city."
+      "We could see a distant island.",
+      "The farm is distant from the nearest town."
     ],
     temperate: [
-      "New Zealand has a mostly temperate climate.",
-      "Many plants grow well in temperate regions."
+      "New Zealand has a mainly temperate climate.",
+      "Many trees grow well in temperate regions."
     ],
     predator: [
-      "A shark is a predator.",
-      "The documentary showed how predators hunt."
+      "A crocodile is a predator.",
+      "The film showed how predators hunt at night."
     ],
     parrot: [
-      "The parrot repeated the same words.",
-      "Some parrots can imitate human speech."
+      "The parrot repeated the same word again and again.",
+      "Some parrots can copy human speech."
     ],
     wealthy: [
-      "The family became wealthy through farming.",
-      "Not every wealthy person lives a luxurious life."
+      "The family became wealthy through trade.",
+      "Not every wealthy person lives in luxury."
     ],
     agriculture: [
-      "Agriculture is important to the country's economy.",
-      "Modern agriculture uses advanced machinery."
+      "Agriculture is important for the region's economy.",
+      "Modern agriculture uses a lot of machines."
     ],
     renewable: [
-      "Solar energy is a renewable source of power.",
-      "The country is investing in renewable energy."
+      "Wind energy is a renewable source of power.",
+      "The country is investing more in renewable energy."
     ],
     heritage: [
-      "The building is part of the country's cultural heritage.",
-      "The museum protects the region's heritage."
+      "The castle is part of the country's cultural heritage.",
+      "The museum looks after the region's heritage."
     ],
     funeral: [
-      "Many people attended the funeral.",
-      "The family held a small funeral."
+      "Many people came to the funeral.",
+      "The family held a quiet funeral."
     ],
     "to mourn": [
-      "The family mourned their grandfather.",
-      "People gathered to mourn the victims."
+      "The family mourned their grandmother.",
+      "People came together to mourn the victims."
     ],
     "to release": [
-      "The band released a new song.",
-      "The organisation released its report yesterday."
+      "The singer released a new album.",
+      "The group released its report this morning."
     ],
     "fairy tale": [
-      "The story sounds like a fairy tale.",
-      "She read a fairy tale before going to sleep."
+      "The story sounds just like a fairy tale.",
+      "She read a fairy tale to her little brother."
     ],
     "to defend": [
-      "The player defended the goal.",
-      "She defended her opinion with strong arguments."
+      "The goalkeeper defended the goal.",
+      "She defended her opinion with good arguments."
     ],
     concise: [
-      "The report was short and concise.",
-      "Try to write a concise introduction."
+      "The text was short and concise.",
+      "Try to write a concise summary."
     ],
     scientific: [
-      "The article presents scientific evidence.",
-      "They carried out a scientific experiment."
+      "The article gives scientific evidence.",
+      "They did a scientific experiment in class."
     ],
     miracle: [
-      "Finding the lost dog felt like a miracle.",
-      "The doctors called the recovery a miracle."
+      "Finding the lost cat felt like a miracle.",
+      "The doctors called her recovery a miracle."
     ],
     identical: [
-      "The two pictures look almost identical.",
-      "They wore identical uniforms."
+      "The two photos look almost identical.",
+      "The twins wore identical jackets."
     ],
     rare: [
-      "It is rare to see this bird in the city.",
-      "The museum has a rare collection of coins."
+      "It is rare to see this animal in the city.",
+      "The museum has a rare collection of stamps."
     ],
     handsome: [
-      "The actor was described as handsome.",
-      "He wore a handsome suit to the ceremony."
+      "The singer was described as handsome.",
+      "He wore a handsome jacket to the party."
     ],
     tolerance: [
-      "Tolerance means respecting different opinions.",
-      "The lesson focused on tolerance and diversity."
+      "Tolerance means accepting different opinions.",
+      "The lesson was about tolerance and diversity."
     ],
     prejudice: [
-      "Prejudice can lead to unfair treatment.",
-      "The campaign aimed to challenge prejudice."
+      "Prejudice can lead to unfair behaviour.",
+      "The project aimed to fight prejudice."
     ],
     stereotype: [
-      "The film challenges a common stereotype.",
-      "A stereotype does not describe every person."
+      "The film questions a common stereotype.",
+      "A stereotype does not fit every person."
     ],
     diversity: [
-      "The city is known for its cultural diversity.",
-      "Diversity can make a community stronger."
+      "The city is famous for its cultural diversity.",
+      "Diversity can make a school stronger."
     ],
     privacy: [
-      "Everyone deserves privacy.",
-      "The app allows users to protect their privacy."
+      "Everyone deserves some privacy.",
+      "The settings help users protect their privacy."
     ],
     curious: [
-      "The curious child asked many questions.",
-      "I was curious about the unusual noise."
+      "The curious boy asked lots of questions.",
+      "I was curious about the strange sound."
     ],
     sensitive: [
-      "This is a sensitive topic.",
-      "He is sensitive to loud noises."
+      "This is a sensitive subject.",
+      "She is sensitive to bright light."
     ],
     rumour: [
-      "A rumour spread around the school.",
-      "The story turned out to be only a rumour."
+      "A rumour spread quickly around the school.",
+      "The story turned out to be just a rumour."
     ]
   }
 };

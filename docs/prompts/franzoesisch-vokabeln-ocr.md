@@ -27,6 +27,8 @@ SCHRITT 1 – ABSCHREIBEN (OCR)
 - Ein Eintrag = ein französischer Ausdruck mit seiner deutschen Bedeutung.
   Zeilenumbrüche innerhalb eines Eintrags gehören zusammen.
 - Lass nichts weg, auch keine kurzen Wörter, Wendungen oder Eigennamen.
+- Beispielsätze und längere Erklärtexte des Buchs (z. B. Landeskunde-
+  Kästen) NICHT abschreiben: Sie werden nicht gebraucht.
 
 SCHRITT 2 – PRÜFEN
 Prüfe jeden Eintrag auf Lesefehler und korrigiere nur diese:
@@ -69,8 +71,6 @@ Gib genau EINEN JSON-Codeblock in diesem Format aus:
               "de": "die Region; das Gebiet",
               "seite": 180,
               "hinweis": "",
-              "beispiel_fr": "",
-              "beispiel_de": "",
               "unsicher": false,
               "pruefung": ""
             }
@@ -91,10 +91,8 @@ Regeln für die Felder:
 - "de": die deutsche Bedeutung. Mehrere Bedeutungen mit "; " trennen
   (Semikolon und Leerzeichen). Klammern und Abkürzungen (jdn., etw.,
   qn, qc) wie im Buch.
-- "hinweis": Angaben wie Genus, Plural, unregelmäßige Formen, „ugs.“ –
-  nur wenn sie im Buch stehen, sonst "".
-- "beispiel_fr" / "beispiel_de": nur wenn das Buch einen Beispielsatz zu
-  genau diesem Eintrag zeigt, sonst "".
+- "hinweis": kurze Angaben wie Genus, Plural, unregelmäßige Formen,
+  „ugs.“ – nur wenn sie im Buch stehen, sonst "". Keine ganzen Sätze.
 - "seite": Seitenzahl als Zahl, falls erkennbar, sonst null.
 - "unsicher" / "pruefung": siehe Schritt 2. Bei Korrekturen eines
   Lesefehlers ebenfalls kurz in "pruefung" notieren, was geändert wurde.
@@ -111,8 +109,8 @@ Nach dem JSON-Block, außerhalb davon, kurz auf Deutsch:
 ## Neue Unité in die App übernehmen
 
 1. **JSON speichern**, z. B. als `unite3.json`. Die Datei **nicht ins Repo**
-   legen: Sie enthält Beispielsätze und Hinweise aus dem Buch, und das Repo
-   ist öffentlich.
+   legen: Sie ist ein Abbild der Vokabelliste des Buchs, und das Repo ist
+   öffentlich.
 2. **Unsichere Einträge klären.** Die KI listet sie nach dem JSON auf. Mit dem
    Buch abgleichen, im JSON korrigieren und `"unsicher"` auf `false` setzen.
    Einträge, die `"unsicher": true` bleiben, übernimmt der Import nicht.
@@ -130,10 +128,12 @@ Nach dem JSON-Block, außerhalb davon, kurz auf Deutsch:
    - Wörter, die schon da sind (gleiches Französisch und Deutsch), werden
      übersprungen. Ein erneuter Import derselben Datei ist harmlos.
    - **Unsichere Einträge** meldet der Import am Ende, statt sie zu übernehmen.
-   - **Beispielsätze** übernimmt er nur, wenn sie selbst formuliert sind
-     (`"pruefung"` enthält „selbst formuliert“). Sätze aus dem Buch bleiben
-     draußen.
    - Hinweise (`"hinweis"`) und Seitenzahlen werden nicht übernommen.
+   - Der Prompt liefert keine Beispielsätze. Eigene Sätze für die neuen
+     Wörter kann Claude in der Code-Session schreiben („Schreib eigene
+     Beispielsätze für die neuen Wörter“). Enthält eine ältere JSON-Datei
+     noch `beispiel_fr`/`beispiel_de`, übernimmt der Import nur Sätze, die
+     als „selbst formuliert“ markiert sind.
 4. **Prüfen**, dass keine bisherige Vokabel verloren ging:
 
    ```bash
