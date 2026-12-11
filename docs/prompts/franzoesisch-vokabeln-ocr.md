@@ -148,10 +148,16 @@ Nach dem JSON-Block, außerhalb davon, kurz auf Deutsch:
    ```
 
    ```bash
-   node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions --allow-reworded-examples --allow-renamed-titles
+   node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --allow-additions
    ```
 
    Erwartet: `PASS` und „units has additions (allowed)“.
+   Dann die neuen Wörter in die Referenz übernehmen, damit sie ab jetzt
+   ebenfalls geschützt sind:
+
+   ```bash
+   node baseline/snapshot-static-app.mjs baseline/zuno-data-integrity.json
+   ```
 5. **Committen und als Pull Request einreichen.** Neue Units und Bereiche
    erscheinen nach dem Veröffentlichen automatisch unter „Nach Unités üben“.
    Am Code muss dafür nichts geändert werden.

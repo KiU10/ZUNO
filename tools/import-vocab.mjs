@@ -24,7 +24,7 @@
 
   Danach prüfen:
     node baseline/snapshot-static-app.mjs /tmp/zuno-candidate.json
-    node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --ignore-code-assets --allow-additions --allow-reworded-examples --allow-renamed-titles
+    node baseline/validate-data-integrity.mjs --candidate /tmp/zuno-candidate.json --allow-additions
 */
 
 import fs from "node:fs";

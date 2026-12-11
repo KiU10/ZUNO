@@ -84,8 +84,7 @@ Word IDs are derived from the position of a word (`general-en-12`,
 the middle shifts the IDs of the words after it.
 
 After changing data, run the data check (see `baseline/README.md`) with
-`--allow-additions --allow-reworded-examples --allow-renamed-titles`: new
-words pass, removed or changed ones fail.
+`--allow-additions`: new words pass, removed or changed ones fail.
 
 ## Publishing and version
 
