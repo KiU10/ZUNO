@@ -15,58 +15,8 @@ const zunoCuratedExamples = window.ZUNO_DATA.en.curatedExamples;
 
 Object.assign(exampleSentences, zunoCuratedExamples);
 
-function getExample(word) {
-  const key = String(word).toLowerCase();
-
-  const examples = exampleSentences[key] || [
-    'We learned how to use "' + word + '" in class.',
-    'She used the word "' + word + '" in her sentence.',
-    'Can you think of an example with "' + word + '"?'
-  ];
-
-  const index = exampleRotations[key] || 0;
-  exampleRotations[key] = (index + 1) % examples.length;
-
-  return examples[index];
-}
-
-
-/* =========================================
-   DEUTSCHE BEISPIELSÄTZE
-========================================= */
-
-const zunoGermanExamples = window.ZUNO_DATA.de.examples;
-
-const zunoGermanRotations = {};
-
-function getGermanExample(word) {
-  const key = String(word.word).toLowerCase();
-  const examples = zunoGermanExamples[key];
-
-  if (!examples || !examples.length) return null;
-
-  const index = zunoGermanRotations[key] || 0;
-  zunoGermanRotations[key] = (index + 1) % examples.length;
-
-  return examples[index];
-}
-
-function zunoHighlightExample(sentence, highlight) {
-  const escaped = escapeHTML(sentence);
-
-  const parts = String(highlight).split(' ... ').map(part =>
-    part.replace(/[.*+?^()|[\]\\]/g, '\\$&')
-  );
-
-  try {
-    return escaped.replace(
-      new RegExp('(' + parts.join('.*?') + ')', 'i'),
-      '<mark>$1</mark>'
-    );
-  } catch (error) {
-    return escaped;
-  }
-}
+/* getExample, getGermanExample, zunoHighlightExample:
+   siehe js/zuno-examples.js */
 
 
 /* =========================================
@@ -366,72 +316,6 @@ function addDontKnowButton(word) {
 
   answerArea.appendChild(button);
 }
-
-
-/* =========================================
-   SPRACHAUSGABE
-========================================= */
-
-window.speakCurrentWord = function() {
-  if (
-    !('speechSynthesis' in window) ||
-    typeof SpeechSynthesisUtterance === 'undefined'
-  ) {
-    document.getElementById('feedbackArea').innerHTML =
-      '<div class="feedback bad" role="status">Die Sprachausgabe wird von diesem Browser nicht unterstützt.</div>';
-
-    return;
-  }
-
-  const word = state.session[state.index];
-
-  if (!word) return;
-
-  // Das Ausgangswort ist in allen Modi das englische
-  // oder französische Wort in word.word.
-  const text = word.word;
-
-  const lang = word.language === 'fr'
-    ? 'fr-FR'
-    : 'en-AU';
-
-  try {
-    window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(text);
-
-    utterance.lang = lang;
-    utterance.rate = 0.88;
-    utterance.pitch = 1;
-
-    const voices = window.speechSynthesis.getVoices();
-    const prefix = lang.slice(0, 2).toLowerCase();
-
-    const matching = voices.filter(voice =>
-      voice.lang &&
-      voice.lang.toLowerCase().startsWith(prefix)
-    );
-
-    let voice = matching.find(item =>
-      item.lang.toLowerCase() === lang.toLowerCase()
-    );
-
-    if (!voice && prefix === 'en') {
-      voice = matching.find(item =>
-        /en-au|australia/i.test(item.lang + ' ' + item.name)
-      );
-    }
-
-    if (voice) {
-      utterance.voice = voice;
-    }
-
-    window.speechSynthesis.speak(utterance);
-
-  } catch (error) {
-    console.warn('Speech synthesis unavailable', error);
-  }
-};
 
 
 /* =========================================

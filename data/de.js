@@ -7,7 +7,9 @@
 window.ZUNO_DATA = window.ZUNO_DATA || {};
 
 window.ZUNO_DATA.de = {
-  /* Deutsche Beispielsätze (für die Abfrage Deutsch → Englisch), Schlüssel = englisches Wort */
+  /* Deutsche Beispielsätze (für die Abfrage Deutsch → Englisch), Schlüssel = englisches Wort.
+     Hinweis: Diese Liste wird derzeit nicht angezeigt – die App nutzt nur
+     extraExamples (unten). Siehe docs/ARCHITECTURE.md. */
   examples: {
     achieve: [
       {text:'Sie erreichte ihr Ziel nach monatelangem Training.',highlight:'erreichte'},

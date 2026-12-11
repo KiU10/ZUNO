@@ -152,19 +152,7 @@
     alert("Die französischen Vokabeln werden im nächsten Schritt eingebunden.");
   };
 
-  window.showXPPage = function() {
-    showOnly("xpPage");
-    refreshXPDisplays();
-  };
-
-  window.showArcadePage = function() {
-    showOnly("arcadePage");
-    refreshXPDisplays();
-
-    if (typeof renderArcade === "function") {
-      renderArcade();
-    }
-  };
+  /* showXPPage, showArcadePage: siehe js/progress.js */
 
   window.showAdminPage = function() {
     if (!ADMIN_MODE) return;
@@ -207,6 +195,21 @@
       originalShowUnitSettings();
     }
   };
+
+  /* VERSION (js/version.js, beim Veröffentlichen erzeugt) */
+  function showVersion() {
+    const footer = document.getElementById("zunoVersion");
+    const version = window.ZUNO_VERSION;
+    if (!footer || !version) return;
+
+    footer.textContent = version.number === "dev"
+      ? "ZUNO · Entwicklungsversion"
+      : ["ZUNO · Version " + version.number, version.date, version.commit]
+          .filter(Boolean)
+          .join(" · ");
+  }
+
+  showVersion();
 
   document.addEventListener("DOMContentLoaded", refreshXPDisplays);
 

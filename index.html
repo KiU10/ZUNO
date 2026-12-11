@@ -8,6 +8,7 @@
        Buttons rufen ihre Funktion über data-call auf (js/actions.js). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://nmowzwrxcbvvzodmxlao.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>ZUNO</title>
+  <meta name="description" content="ZUNO – Vokabeltrainer für Englisch und Französisch, mit Schulbuch-Units, XP und Arcade." />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png" />
 
@@ -64,7 +65,7 @@
           <p>Ein paar Wörter. Ein bisschen Fortschritt. Jeden Tag.</p>
           <button class="primary-btn" type="button" data-call="zunoNavigate" data-arg="learning">Jetzt lernen</button>
         </div>
-        <img id="dashboardMascot" src="assets/mascot/welcome.png" alt="ZUNO Welcome Mascot" />
+        <img id="dashboardMascot" src="assets/mascot/welcome.png" alt="ZUNO-Maskottchen" />
       </div>
 
       <div class="panel">
@@ -125,7 +126,7 @@
       <div class="word-card">
         <div id="modeLabel" class="small" style="color:white;">Übersetze das Wort</div>
         <div class="target" id="targetWord">word</div>
-        <div class="mascot-row"><img id="exerciseMascot" src="assets/mascot/study.png" alt="ZUNO studying" /></div>
+        <div class="mascot-row"><img id="exerciseMascot" src="assets/mascot/study.png" alt="ZUNO-Maskottchen" /></div>
         <button class="secondary-btn" id="audioButton" type="button" data-call="speakCurrentWord">🔊 Anhören</button>
         <div class="example hidden" id="exampleSentence"></div>
       </div>
@@ -221,7 +222,7 @@
         <p>Bleib täglich dran, um deinen Fortschritt aufzubauen.</p>
       </div>
 
-      <button class="zuno-wide-button" data-call="showArcadePage">
+      <button type="button" class="zuno-wide-button" data-call="showArcadePage">
         🎮 Zur ZUNO Arcade <span>→</span>
       </button>
     </section>
@@ -246,14 +247,14 @@
       </div>
 
       <div class="zuno-language-grid">
-        <button class="zuno-language-card" data-call="zunoChooseLanguage" data-arg="en">
+        <button type="button" class="zuno-language-card" data-call="zunoChooseLanguage" data-arg="en">
           <span class="zuno-language-flag">🇬🇧</span>
           <span class="zuno-language-name">Englisch</span>
           <span class="zuno-language-description">English vocabulary</span>
           <span class="zuno-language-arrow">→</span>
         </button>
 
-        <button class="zuno-language-card" data-call="zunoChooseLanguage" data-arg="fr">
+        <button type="button" class="zuno-language-card" data-call="zunoChooseLanguage" data-arg="fr">
           <span class="zuno-language-flag">🇫🇷</span>
           <span class="zuno-language-name">Französisch</span>
           <span class="zuno-language-description">Vocabulaire français</span>
@@ -263,7 +264,7 @@
     </section>
 
     <section id="englishLearningPage" class="hidden zuno-page">
-      <button class="zuno-back-button" data-call="zunoNavigate" data-arg="learning">
+      <button type="button" class="zuno-back-button" data-call="zunoNavigate" data-arg="learning">
         ← Sprachauswahl
       </button>
 
@@ -278,7 +279,7 @@
           <span>🌍</span>
           <h3>Allgemein üben</h3>
           <p>Trainiere deinen allgemeinen englischen Wortschatz.</p>
-          <button class="zuno-card-button" data-call="zunoStartGeneral" data-arg="en">
+          <button type="button" class="zuno-card-button" data-call="zunoStartGeneral" data-arg="en">
             Allgemein üben
           </button>
         </article>
@@ -287,7 +288,7 @@
           <span>📚</span>
           <h3>Nach Units üben</h3>
           <p>Übe die Vokabeln aus deinem Englischbuch.</p>
-          <button class="zuno-card-button" data-call="zunoStartUnits" data-arg="en">
+          <button type="button" class="zuno-card-button" data-call="zunoStartUnits" data-arg="en">
             Units öffnen
           </button>
         </article>
@@ -295,7 +296,7 @@
     </section>
 
     <section id="frenchLearningPage" class="hidden zuno-page">
-      <button class="zuno-back-button" data-call="zunoNavigate" data-arg="learning">
+      <button type="button" class="zuno-back-button" data-call="zunoNavigate" data-arg="learning">
         ← Sprachauswahl
       </button>
 
@@ -310,7 +311,7 @@
           <span>🌍</span>
           <h3>Allgemein üben</h3>
           <p>Trainiere deinen allgemeinen französischen Wortschatz.</p>
-          <button class="zuno-card-button" data-call="zunoStartGeneral" data-arg="fr">
+          <button type="button" class="zuno-card-button" data-call="zunoStartGeneral" data-arg="fr">
             Allgemein üben
           </button>
         </article>
@@ -319,7 +320,7 @@
           <span>📚</span>
           <h3>Nach Unités üben</h3>
           <p>Übe die Vokabeln aus deinem Französischbuch.</p>
-          <button class="zuno-card-button" data-call="zunoStartUnits" data-arg="fr">
+          <button type="button" class="zuno-card-button" data-call="zunoStartUnits" data-arg="fr">
             Unités öffnen
           </button>
         </article>
@@ -327,7 +328,7 @@
     </section>
 
     <section id="frenchUnitSettings" class="hidden zuno-page">
-      <button class="zuno-back-button" data-call="zunoNavigate" data-arg="french">
+      <button type="button" class="zuno-back-button" data-call="zunoNavigate" data-arg="french">
         ← Französisch
       </button>
 
@@ -355,7 +356,7 @@
           <option value="dico">Mon dico personnel</option>
         </select>
 
-        <button class="zuno-card-button" data-call="startFrenchUnit">
+        <button type="button" class="zuno-card-button" data-call="startFrenchUnit">
           Training starten
         </button>
       </div>
@@ -376,11 +377,11 @@
         </p>
 
         <div class="zuno-admin-actions">
-          <button class="zuno-admin-button" data-call="zunoTestStreak">
+          <button type="button" class="zuno-admin-button" data-call="zunoTestStreak">
             +1 Streak
           </button>
 
-          <button class="zuno-admin-button secondary" data-call="zunoResetTestStreak">
+          <button type="button" class="zuno-admin-button secondary" data-call="zunoResetTestStreak">
             Reset Streak
           </button>
         </div>
@@ -399,17 +400,20 @@
       <div class="zuno-admin-card">
         <h2>🧪 System</h2>
         <p>Diese Seite ist für Tests und die Verwaltung der App gedacht.</p>
-        <button class="zuno-admin-button secondary" data-call="showDashboard">
+        <button type="button" class="zuno-admin-button secondary" data-call="showDashboard">
           Zurück zum Menü
         </button>
       </div>
     </section>
   </main>
 
+  <footer class="zuno-version" id="zunoVersion"></footer>
+
   <!-- Lerninhalte (reine Daten) -->
   <script src="data/en.js"></script>
   <script src="data/fr.js"></script>
   <script src="data/de.js"></script>
+  <script src="js/version.js"></script>
 
   <!-- App -->
   <script src="js/core.js"></script>

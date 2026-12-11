@@ -287,6 +287,15 @@ body > main {
   font-size: 13px;
 }
 
+.zuno-version {
+  max-width: 1120px;
+  margin: -40px auto 24px;
+  padding: 0 28px;
+  color: #a0a1ac;
+  font-size: 11px;
+  text-align: center;
+}
+
 .zuno-xp-trigger {
   border: 0;
   cursor: pointer;
